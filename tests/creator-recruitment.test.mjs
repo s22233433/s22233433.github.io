@@ -43,6 +43,19 @@ try{
  const html=fs.readFileSync('tw-creator-recruitment/index.html','utf8');assert.match(html,/index,follow,max-image-preview:large/);assert.doesNotMatch(html,/noindex/);assert.equal((html.match(/<h1[> ]/g)||[]).length,1);assert.match(html,/Douyin ≠ 國際版 TikTok/);for(const [key] of fields)assert.ok(html.includes('name="'+key+'"'),key);assert.match(html,/name="partner_sharing_consent" disabled/);assert.doesNotMatch(html,/name="privacy_consent"[^>]*checked/);assert.doesNotMatch(html,/JobPosting|5000名|四星公會/);assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/tw-creator-recruitment/'));
  assert.doesNotMatch(fs.readFileSync('web-assets/recruitment/form.mjs','utf8'),/localStorage|sessionStorage|generate_lead/);
  assert.equal(recruitment.privacyController,'榛菓行銷有限公司');
+ const guideRoute='/insights/taiwan-livestream-creator-guide/';
+ const guide=fs.readFileSync('.'+guideRoute+'index.html','utf8');
+ const canonical='https://zhenguocool.com'+guideRoute;
+ const sitemap=fs.readFileSync('sitemap.xml','utf8');
+ assert.equal(sitemap.split('<loc>'+canonical+'</loc>').length,2);
+ assert.ok(guide.includes('rel="canonical" href="'+canonical+'"'));
+ assert.doesNotMatch(guide,/hreflang=|noindex|JobPosting/);
+ assert.match(guide,/href="\/tw-creator-recruitment\/"/);
+ assert.ok(html.includes('href="'+guideRoute+'"'));
+ for(const page of ['insights/index.html','insights/tiktok-search-topic-workshop/index.html']){
+  assert.ok(fs.readFileSync(page,'utf8').includes('href="'+guideRoute+'"'),page+' guide discovery');
+ }
+
  assert.doesNotMatch(html,/WJ STARS|無界星馳|wj-stars|studio-scenario|tier-badge|25,000|45%|50%|草案|尚未公開招募|待審核/);
  assert.match(html,/180 天/);assert.match(html,/每日排程/);assert.match(html,/直播新手/);assert.match(html,/申請編號/);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
