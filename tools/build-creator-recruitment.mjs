@@ -28,7 +28,9 @@ export function buildCreatorRecruitment(root,analyticsVersion){
  if(config.approved&&(/待確認|待.*審核|draft/.test(config.privacyController+config.processingRegions+config.partnershipStatus+policyVersion)||config.partnerSharingEnabled))throw Error('Recruitment release review incomplete');
  const source=fs.readFileSync(path.join(root,'index.html'),'utf8');
  let header=source.match(/<header\b[\s\S]*?<\/header>/)[0].replaceAll('href="#','href="/#').replace(/href="(zh-tw|zh-cn|en)\//g,'href="/$1/');
- header=header.replace('<div class="nav-tools">','<button type="button" id="recruit-menu" aria-expanded="false" aria-controls="recruit-nav">選單</button><div class="nav-tools" id="recruit-nav">');
+ header=header
+  .replace(/<button class="home-menu"[^>]*>[^<]*<\/button>\s*/, '')
+  .replace(/<div class="nav-tools"(?: id="home-navigation")?>/,'<button type="button" id="recruit-menu" aria-expanded="false" aria-controls="recruit-nav">選單</button><div class="nav-tools" id="recruit-nav">');
  const footer=source.match(/<footer\b[\s\S]*?<\/footer>/)[0];
  const sourceCss=source.match(/<style>([\s\S]*?)<\/style>/)[1];
  const assets=path.join(root,'web-assets/recruitment');fs.mkdirSync(assets,{recursive:true});

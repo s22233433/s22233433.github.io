@@ -1258,15 +1258,19 @@
       .price-card .price-formula { font-size: clamp(20px, 5.3vw, 23px); }
     }
   </style>
+  <link rel="stylesheet" href="web-assets/home-editorial.css">
+  <link rel="stylesheet" href="web-assets/home-modern.css">
 </head>
 <body>
+  <a class="home-skip" href="#top" data-i18n="homeSkip">跳到主要內容</a>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="榛菓行銷首頁" data-i18n-aria-label="brandAria">
         <span data-i18n="brand">榛菓行銷</span>
         <small data-i18n="brandSmall">海內外創作者行銷專案團隊</small>
       </a>
-      <div class="nav-tools">
+      <button class="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" data-i18n="homeMenu" hidden>選單</button>
+      <div class="nav-tools" id="home-navigation">
         <nav aria-label="主要導覽" data-i18n-aria-label="navAria">
           <a href="#pain" data-i18n="navPain">卡關</a>
           <a href="#solution" data-i18n="navSolution">做法</a>
@@ -1289,11 +1293,10 @@
   </header>
 
   
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="reveal">
-          <span class="eyebrow">ZHENGUOCool</span>
           <h1><span data-i18n="heroTitleLineOne">海內外 KOL/KOC</span><span data-i18n="heroTitleLineTwo">行銷執行團隊</span></h1>
           <p data-i18n="heroBody">從創作者篩選、合作洽談、寄樣管理、腳本方向、內容審核到發布追蹤，協助品牌把海內外網紅合作真正做完。</p>
           <div class="hero-actions">
@@ -1302,7 +1305,19 @@
             <a class="button secondary" href="/tools/" data-track-event="product_click" data-track-location="hero" data-i18n="heroProducts">查看數據產品</a>
           </div>
         </div>
-        <aside class="hero-panel reveal" style="--delay:120ms">
+        <a class="home-hero-case" href="cases/liming-weiquan-cheer/" data-track-event="case_study_click" data-track-location="hero-featured-case">
+          <img src="web-assets/home-modern-liming-1200.webp"
+               srcset="web-assets/home-modern-liming-640.webp 640w, web-assets/home-modern-liming-1200.webp 1200w"
+               sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1440px) 44vw, 600px"
+               width="1200" height="906" fetchpriority="high" decoding="async" alt="">
+          <div class="home-hero-caption">
+            <strong data-i18n="gameCaseOneTitle">黎明再現 x 味全龍啦啦隊</strong>
+            <span data-i18n="gameCaseOneMeta">台灣市場｜遊戲活動推廣｜Instagram + 社群素材</span>
+          </div>
+        </a>
+      </div>
+      <div class="wrap">
+        <aside class="hero-panel">
           <div class="metric-stack">
             <div class="metric"><strong data-i18n="metricOneUnit">市場判斷</strong><span data-i18n="metricOne">台灣、美國、日本、韓國、東南亞依品牌目標切入。</span></div>
             <div class="metric"><strong data-i18n="metricTwoUnit">內容落地</strong><span data-i18n="metricTwo">YouTube、TikTok、Instagram 依平台語境拆合作形式。</span></div>
@@ -1477,7 +1492,7 @@
             </div>
           </article>
           <article class="featured-case reveal" style="--delay:90ms" data-case-tags="game">
-            <img loading="lazy" decoding="async" width="300" height="168" src="web-assets/game-lords-gacha.webp" alt="王國紀元與少女轉蛋合作案例" data-i18n-alt="gameCaseTwoAlt">
+            <img loading="lazy" decoding="async" width="1024" height="576" src="web-assets/home-case-lords-gacha.webp" alt="王國紀元與少女轉蛋合作案例" data-i18n-alt="gameCaseTwoAlt">
             
             <div class="featured-copy">
               <span>Featured 02</span>
@@ -1524,7 +1539,7 @@
             
 
             <article class="case-card reveal" style="--delay:110ms" data-case-tags="appliance">
-              <img loading="lazy" decoding="async" width="920" height="676" src="web-assets/image26.webp" alt="門市體驗貼文案例圖" data-i18n-alt="caseTwoAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-lg-store.webp" alt="門市體驗貼文案例圖" data-i18n-alt="caseTwoAlt">
               
             <div class="case-copy">
               <span>Case 02</span>
@@ -1540,7 +1555,7 @@
             
 
             <article class="case-card reveal" style="--delay:165ms" data-case-tags="appliance">
-              <img loading="lazy" decoding="async" width="920" height="765" src="web-assets/image23.webp" alt="家電新品曝光案例圖" data-i18n-alt="caseThreeAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-lg-fridge.webp" alt="家電新品曝光案例圖" data-i18n-alt="caseThreeAlt">
               
             <div class="case-copy">
               <span>Case 03</span>
@@ -1556,7 +1571,7 @@
             
 
             <article class="case-card reveal" style="--delay:220ms" data-case-tags="appliance short">
-              <img loading="lazy" decoding="async" width="920" height="760" src="web-assets/image22.webp" alt="生活家電內容案例圖" data-i18n-alt="caseFourAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-rice-cooker.webp" alt="生活家電內容案例圖" data-i18n-alt="caseFourAlt">
               
             <div class="case-copy">
               <span>Case 04</span>
@@ -1572,7 +1587,7 @@
             
 
             <article class="case-card reveal" style="--delay:275ms" data-case-tags="short">
-              <img loading="lazy" decoding="async" width="920" height="604" src="web-assets/image31.webp" alt="短影音擴散案例圖" data-i18n-alt="caseFiveAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-short-video.webp" alt="短影音擴散案例圖" data-i18n-alt="caseFiveAlt">
               
             <div class="case-copy">
               <span>Case 05</span>
@@ -1588,7 +1603,7 @@
             
 
             <article class="case-card reveal" style="--delay:330ms" data-case-tags="short planning">
-              <img loading="lazy" decoding="async" width="920" height="652" src="web-assets/image42.webp" alt="社群短片素材案例圖" data-i18n-alt="caseSixAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-social-clips.webp" alt="社群短片素材案例圖" data-i18n-alt="caseSixAlt">
               
             <div class="case-copy">
               <span>Case 06</span>
@@ -1604,7 +1619,7 @@
             
 
             <article class="case-card reveal" style="--delay:385ms" data-case-tags="livestream">
-              <img loading="lazy" decoding="async" width="920" height="490" src="web-assets/image44.webp" alt="直播合作案例圖" data-i18n-alt="caseSevenAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-livestream.webp" alt="直播合作案例圖" data-i18n-alt="caseSevenAlt">
               
             <div class="case-copy">
               <span>Case 07</span>
@@ -1620,7 +1635,7 @@
             
 
             <article class="case-card reveal" style="--delay:440ms" data-case-tags="beauty">
-              <img loading="lazy" decoding="async" width="761" height="920" src="web-assets/image43.webp" alt="美妝社群案例圖" data-i18n-alt="caseEightAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-beauty-grid.webp" alt="美妝社群案例圖" data-i18n-alt="caseEightAlt">
               
             <div class="case-copy">
               <span>Case 08</span>
@@ -1636,7 +1651,7 @@
             
 
             <article class="case-card reveal" style="--delay:495ms" data-case-tags="planning">
-              <img loading="lazy" decoding="async" width="920" height="613" src="web-assets/image58.webp" alt="影像製作支援案例圖" data-i18n-alt="caseNineAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-production.webp" alt="影像製作支援案例圖" data-i18n-alt="caseNineAlt">
               
             <div class="case-copy">
               <span>Case 09</span>
@@ -1651,7 +1666,7 @@
             </article>
 
             <article class="case-card reveal" style="--delay:550ms" data-case-tags="food short planning">
-              <img loading="lazy" decoding="async" width="1180" height="1043" src="web-assets/case-goodme-korean-kol.webp" alt="韓國 KOL 與古茗飲料合作案例圖" data-i18n-alt="caseTenAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-goodme.webp" alt="韓國 KOL 與古茗飲料合作案例圖" data-i18n-alt="caseTenAlt">
               
             <div class="case-copy">
               <span>Case 10</span>
@@ -1667,7 +1682,7 @@
             </article>
 
             <article class="case-card reveal" style="--delay:605ms" data-case-tags="food short">
-              <img loading="lazy" decoding="async" width="1180" height="1130" src="web-assets/case-popochacha-noodle.webp" alt="頂呱呱 POPOCHACHA 社群短影音合作案例圖" data-i18n-alt="caseElevenAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-popochacha.webp" alt="頂呱呱 POPOCHACHA 社群短影音合作案例圖" data-i18n-alt="caseElevenAlt">
               
             <div class="case-copy">
               <span>Case 11</span>
@@ -1682,7 +1697,7 @@
             </article>
 
             <article class="case-card reveal" style="--delay:660ms" data-case-tags="beauty short">
-              <img loading="lazy" decoding="async" width="1180" height="1024" src="web-assets/case-camay-curling-iron.webp" alt="凱夢捲髮棒男性造型合作案例圖" data-i18n-alt="caseTwelveAlt">
+              <img loading="lazy" decoding="async" width="930" height="600" src="web-assets/home-case-camay.webp" alt="凱夢捲髮棒男性造型合作案例圖" data-i18n-alt="caseTwelveAlt">
               
             <div class="case-copy">
               <span>Case 12</span>
@@ -1761,19 +1776,19 @@
       </div>
     </section>
 
-    <section id="answers" class="answers-section">
+    <section id="answers" class="answers-section" aria-labelledby="home-faq-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="answersTitle">品牌常問的合作答案</h2>
+          <h2 id="home-faq-title" data-i18n="answersTitle">品牌常問的合作答案</h2>
           <p data-i18n="answersBody">把成交前最常被問到的問題直接講清楚，方便品牌快速判斷合作方式。</p>
         </div>
-        <div class="answer-grid">
-          <article class="answer-card reveal" style="--delay:0ms"><h3 data-i18n="answerOneQuestion">如果沒有海外 KOL 經驗，可以合作嗎？</h3><p data-i18n="answerOneBody">可以。合作會先從市場、平台、預算、產品限制與內容方向整理起，再提供第一版創作者方向。</p></article>
-          <article class="answer-card reveal" style="--delay:80ms"><h3 data-i18n="answerTwoQuestion">可以保證曝光或銷售嗎？</h3><p data-i18n="answerTwoBody">不承諾保證曝光或銷售。榛菓會協助提高合作品質與執行可控性，結果仍受產品、內容、平台演算法、投放與通路影響。</p></article>
-          <article class="answer-card reveal" style="--delay:160ms"><h3 data-i18n="answerThreeQuestion">品牌需要先準備什麼？</h3><p data-i18n="answerThreeBody">建議準備產品介紹、目標市場、預算區間、希望合作的平台、活動時程、禁用詞或審稿規範。</p></article>
-          <article class="answer-card reveal" style="--delay:240ms"><h3 data-i18n="answerFourQuestion">可以只找台灣、日本、韓國或東南亞創作者嗎？</h3><p data-i18n="answerFourBody">可以。也可以依品牌目標拆成單一市場測試，或多市場分批執行。</p></article>
-          <article class="answer-card reveal" style="--delay:320ms"><h3 data-i18n="answerFiveQuestion">多久可以開始看到第一版名單？</h3><p data-i18n="answerFiveBody">在需求、預算與市場方向清楚後，通常可先整理第一版可討論名單；實際時間會依市場、條件與創作者回覆速度調整。</p></article>
-          <article class="answer-card reveal" style="--delay:400ms"><h3 data-i18n="answerSixQuestion">可以協助腳本方向與內容審核嗎？</h3><p data-i18n="answerSixBody">可以。合作可包含腳本方向、內容重點、初稿審核、修改溝通與發布前確認。</p></article>
+        <div class="home-faq">
+          <details name="home-faq" open><summary data-i18n="answerOneQuestion">如果沒有海外 KOL 經驗，可以合作嗎？</summary><p data-i18n="answerOneBody">可以。合作會先從市場、平台、預算、產品限制與內容方向整理起，再提供第一版創作者方向。</p></details>
+          <details name="home-faq"><summary data-i18n="answerTwoQuestion">可以保證曝光或銷售嗎？</summary><p data-i18n="answerTwoBody">不承諾保證曝光或銷售。榛菓會協助提高合作品質與執行可控性，結果仍受產品、內容、平台演算法、投放與通路影響。</p></details>
+          <details name="home-faq"><summary data-i18n="answerThreeQuestion">品牌需要先準備什麼？</summary><p data-i18n="answerThreeBody">建議準備產品介紹、目標市場、預算區間、希望合作的平台、活動時程、禁用詞或審稿規範。</p></details>
+          <details name="home-faq"><summary data-i18n="answerFourQuestion">可以只找台灣、日本、韓國或東南亞創作者嗎？</summary><p data-i18n="answerFourBody">可以。也可以依品牌目標拆成單一市場測試，或多市場分批執行。</p></details>
+          <details name="home-faq"><summary data-i18n="answerFiveQuestion">多久可以開始看到第一版名單？</summary><p data-i18n="answerFiveBody">在需求、預算與市場方向清楚後，通常可先整理第一版可討論名單；實際時間會依市場、條件與創作者回覆速度調整。</p></details>
+          <details name="home-faq"><summary data-i18n="answerSixQuestion">可以協助腳本方向與內容審核嗎？</summary><p data-i18n="answerSixBody">可以。合作可包含腳本方向、內容重點、初稿審核、修改溝通與發布前確認。</p></details>
         </div>
       </div>
     </section>
@@ -1785,7 +1800,7 @@
           <p data-i18n="contactBody">把品牌目標、預算區間、目標市場與希望合作的平台寄給我們，我們會整理第一版合作建議。</p>
           <div class="final-actions"><a class="button primary" href="#contact-form" data-track-event="quote_request_click" data-track-location="contact" data-i18n="finalCtaPrimary">立即取得初步合作建議</a><a class="button secondary on-dark" href="#cases" data-track-event="case_study_click" data-track-location="contact" data-i18n="finalCtaSecondary">查看過往案例</a></div>
         </div>
-        <div class="contact-card">
+        <div class="contact-card" id="contact-form">
           <form id="lead-form" class="lead-form" action="/api/contact" method="POST">
             <input type="hidden" name="utm_source" value="">
             <input type="hidden" name="utm_medium" value="">
@@ -1829,6 +1844,8 @@
                 "metaTitle": "榛菓行銷 | 海內外 KOL/KOC 行銷執行團隊",
                 "metaDescription": "榛菓行銷協助品牌完成海內外 KOL/KOC 合作，包含創作者篩選、合作洽談、寄樣、腳本方向、內容審核、發布追蹤與結案整理。",
                 "brandAria": "榛菓行銷首頁",
+                "homeSkip": "跳到主要內容",
+                "homeMenu": "選單",
                 "navAria": "主要導覽",
                 "langAria": "語言切換",
                 "brand": "榛菓行銷",
@@ -2178,6 +2195,8 @@
                 "metaTitle": "榛果营销 | 海内外 KOL/KOC 营销执行团队",
                 "metaDescription": "榛果营销协助品牌完成海内外 KOL/KOC 合作，包含创作者筛选、合作洽谈、寄样、脚本方向、内容审核、发布追踪与结案整理。",
                 "brandAria": "榛果营销首页",
+                "homeSkip": "跳到主要内容",
+                "homeMenu": "菜单",
                 "navAria": "主要导航",
                 "langAria": "语言切换",
                 "brand": "榛果营销",
@@ -2527,6 +2546,8 @@
                 "metaTitle": "Zhenguo Marketing | Overseas KOL/KOC Campaign Execution Team",
                 "metaDescription": "Zhenguo Marketing helps brands execute overseas KOL/KOC campaigns, including creator screening, negotiation, product seeding, script direction, content review, publishing follow-up, and campaign wrap-up.",
                 "brandAria": "Zhenguo Marketing home",
+                "homeSkip": "Skip to main content",
+                "homeMenu": "Menu",
                 "navAria": "Main navigation",
                 "langAria": "Language switcher",
                 "brand": "Zhenguo Marketing",
@@ -2550,7 +2571,7 @@
                 "productsTitle": "Data Products",
                 "productsBody": "Use products to organize public content signals before deciding the next research or collaboration step.",
                 "productPassiveBody": "Organize recent creator content from Instagram, TikTok, and Threads while keeping the data in your local Chrome browser.",
-                "productYoutubeTitle": "YouTube 影片平均",
+                "productYoutubeTitle": "YouTube Channel Metrics",
                 "productYoutubeBody": "Quickly read recent YouTube channel averages for views, likes, comments, and engagement.",
                 "productView": "View Product",
                 "productStore": "Open Chrome Web Store",
@@ -2875,6 +2896,22 @@
 };
 
     const currentLocale = document.documentElement.dataset.locale || "zh-Hant";
+    const homeMenu = document.querySelector(".home-menu");
+    const homeNavigation = document.querySelector("#home-navigation");
+    homeMenu.hidden = false;
+    const closeHomeMenu = () => homeMenu.setAttribute("aria-expanded", "false");
+    homeMenu.addEventListener("click", () => {
+      homeMenu.setAttribute("aria-expanded", String(homeMenu.getAttribute("aria-expanded") !== "true"));
+    });
+    homeNavigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeHomeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && homeMenu.getAttribute("aria-expanded") === "true") {
+        closeHomeMenu();
+        homeMenu.focus();
+      }
+    });
     const pageCopy = translations[currentLocale] || translations["zh-Hant"];
 
     document.querySelectorAll("[data-lang-link]").forEach((link) => {

@@ -7,12 +7,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const slug = "taiwan-influencer-marketing";
 const baseline = {
-  "index.html": "eac63790f5a7ff1b55e494eaae02a3b64c4f6b11c8f127db1ccc1893b9423881",
-  "zh-tw/index.html": "100036306a59f15142a227c614f0ac22b6e5c9639198f5a03cba292c451323db",
-  "zh-cn/index.html": "88a9b21a8877a8aa8bfda449c3e276c31b7da19fee893f0e8d3e749fe755cc50",
-  "en/index.html": "3a56b7b1db9897d9a9847b84d1493484bfb6e9d8f295395a7ec44f28e6538d17"
+  "index.html": "8d6f41da18c6653576182c6533b02cb100913e9e9300f6c3ed83383ecb850cbe",
+  "zh-tw/index.html": "465d4d1ca7582ae0ac4e2794e971979e884a7fc30bf3e3e504c7a72f451f5532",
+  "zh-cn/index.html": "fee7812b164ee16a0a21e6c273d051dd6b0f921a4d1701a4d92b941abf896851",
+  "en/index.html": "578f853d0c3eeb8a2601073d8c665400e5ffca51c45bce15df28eebfc6d6a29e"
 };
-// Approved launch scope freezes all homepage bytes at e2404f4.
+// Approved V2 homepage hashes.
 for (const [file, hash] of Object.entries(baseline)) {
   assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, `${file} must remain unchanged`);
 }

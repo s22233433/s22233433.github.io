@@ -48,3 +48,24 @@ footer { padding:24px 0 42px; color:var(--muted); border-top:1px solid var(--lin
 .product-gallery { padding:0 0 96px; }.gallery-head { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:end; margin-bottom:28px; }.gallery-head h2 { margin:0; color:var(--night); font-size:clamp(31px,4vw,52px); line-height:1.12; letter-spacing:-.045em; }.gallery-head p:last-child { max-width:470px; margin:0; color:var(--muted); }.gallery-head .section-label { grid-column:1/-1; margin-bottom:-18px; }.gallery-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }.gallery-grid .product-shot { border-radius:18px; }
 @media (max-width:860px) { .hero-shot { justify-self:center; transform:none; }.interface-proof { grid-template-columns:1fr; gap:28px; padding-bottom:66px; } }
 @media (max-width:860px) { .product-gallery { padding-bottom:66px; }.gallery-head,.gallery-grid { grid-template-columns:1fr; }.gallery-head .section-label { margin-bottom:0; }.gallery-head { gap:14px; } }
+
+/* ZhenguoCool V2 unified Night-Gold & Warm-Ivory chrome */
+:root { --v2-night:#171917; --v2-night-raised:#252822; --v2-night-edge:#50554a; --v2-night-muted:#c4c8b8; --v2-chalk:#fff9eb; --v2-gold:#f1ca67; --paper:#f7f4eb; --ink:#182d26; --muted:#515e54; --line:#d9d4c5; --card:#fffdf7; }
+body { background:var(--paper); color:var(--ink); }
+.passive-page { background:var(--paper); }
+.passive-page::before { opacity:.18; }
+.site-nav { width:100% !important; max-width:none !important; padding:0 max(20px, calc((100% - 1160px) / 2)); min-height:74px; background:var(--v2-night); color:var(--v2-chalk); border-bottom:1px solid var(--v2-night-edge); position:sticky; top:0; z-index:20; }
+.site-nav .brand { color:var(--v2-chalk); font-size:19px; letter-spacing:-.02em; }
+.site-nav .brand small { color:var(--v2-gold); letter-spacing:.14em; }
+.site-nav .back, .site-nav .passive-nav-links a { color:var(--v2-night-muted); font-weight:650; }
+.site-nav .back:hover, .site-nav .passive-nav-links a:hover, .site-nav .passive-nav-links a[aria-current="page"] { color:var(--v2-chalk); }
+.site-nav .locale-switcher { border-color:var(--v2-night-edge); background:var(--v2-night-raised); }
+.site-nav .locale-switcher a { color:var(--v2-night-muted); }
+.site-nav .locale-switcher a:hover, .site-nav .locale-switcher .is-active { background:var(--v2-gold); color:var(--v2-night); }
+.cta, .release { background:var(--v2-night); color:var(--v2-chalk); border:1px solid var(--v2-night-edge); }
+.cta p, .release p { color:var(--v2-night-muted); }
+.cta .button, .release .button { background:var(--v2-gold); border-color:var(--v2-gold); color:var(--v2-night); border-radius:6px; font-weight:800; box-shadow:none; }
+.cta .button:hover, .release .button:hover { background:#ffdd86; border-color:#ffdd86; color:var(--v2-night); }
+.button { border-radius:6px; }
+footer { border-top-color:var(--line); }
+@media (max-width:760px) { .site-nav { padding:10px 16px; min-height:62px; flex-wrap:wrap; gap:10px; } }
