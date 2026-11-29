@@ -147,8 +147,8 @@
     .brand small { display:block; color:var(--night-muted); font-size:11px; letter-spacing:.08em; font-weight:500; }
     .nav-links { display:flex; gap:clamp(12px, 1.4vw, 22px); align-items:center; color:var(--night-muted); font-size:14px; font-weight:650; }
     .nav-links a { display:inline-flex; align-items:center; min-height:40px; white-space:nowrap; transition:color .16s ease, background-color .16s ease; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color:var(--chalk); }
-    .nav-links a[aria-current="page"] { text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:6px; text-decoration-thickness:2px; }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color:var(--chalk); }
+    .nav-links a[aria-current="location"] { text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:6px; text-decoration-thickness:2px; }
     .nav-links .nav-cta { color:var(--night); background:var(--gold); border-radius:6px; padding:8px 16px; min-height:42px; font-weight:800; }
     .nav-links .nav-cta:hover { color:var(--night); background:#ffdd86; text-decoration:none; }
     .hero { padding:clamp(56px, 6.5vw, 92px) 0 clamp(48px, 5.5vw, 76px); background-color:var(--night); color:var(--chalk); background-image:repeating-radial-gradient(ellipse at 100% 0, transparent 0 33px, #f1ca6716 34px 35px, transparent 36px 66px); background-size:min(38vw, 530px) 192px; background-repeat:no-repeat; background-position:top right; border-bottom:1px solid var(--night-edge); }
@@ -219,7 +219,7 @@
       <nav class="nav-links" aria-label="主要導覽">
         <a href="/#services">服務</a>
         <a href="/#cases">案例</a>
-        <a href="/insights/" aria-current="page">指南</a>
+        <a href="/insights/" aria-current="location">指南</a>
         <a href="/tools/">數據產品</a>
         <a href="/careers/">人才招募</a>
         <a class="nav-cta" href="../../#contact-form" data-track-event="article_cta_click" data-track-location="nav">整理飲料品牌合作需求</a>

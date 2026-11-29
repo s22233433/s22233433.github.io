@@ -6,6 +6,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { policyVersion } from "../web-assets/recruitment/contract.mjs";
+import { onRequest as middleware } from "../functions/_middleware.js";
 
 // Set HOMEPAGE_PLAYWRIGHT to "playwright" or its installed entry point to run the browser checks.
 const root = path.resolve(import.meta.dirname, "..");
@@ -98,7 +99,7 @@ const entries = new Map(blocks.map(([, block]) => [
 ]));
 const altMap = (nodes) => Object.fromEntries(nodes.map((n) => [n.hreflang, n.href]));
 const absolute = (map) => Object.fromEntries(Object.entries(map).map(([lang, route]) => [lang, origin + route]));
-const restricted = new RegExp(["WJ[\\s_.-]*STARS", "無界星" + "馳", "无界星" + "驰", "studio-" + "scenario"].join("|"), "iu");
+const restricted = new RegExp([["WJ", "STARS"].join("[\\s_.-]*"), "無界星" + "馳", "无界星" + "驰", "studio-" + "scenario"].join("|"), "iu");
 
 function verifyReference(ref, base) {
   const url = new URL(ref, base);
@@ -143,6 +144,42 @@ test("sitemap routes, hreflang targets and robots", () => {
   assert.deepEqual(indexable.sort(), [...entries.keys()].sort(), "All self-canonical indexable pages are in the sitemap");
   assert.match(read("robots.txt"), /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/zhenguocool\.com\/sitemap\.xml\n$/);
   console.log(`${entries.size} unique sitemap URLs resolve to local indexable pages with matching canonicals`);
+});
+
+test("Pages middleware permits the sitemap and public tool assets and blocks internal files", async () => {
+  const downstream = new Response("Public file");
+  const request = (route) => middleware({ request: new Request(new URL(route, origin)), next: () => downstream });
+  const publicUrls = [...entries.keys(), "/tools/extensions.css"];
+  for (const route of publicUrls) {
+    assert.ok(fs.statSync(localFile(new URL(route, origin))).isFile(), route);
+    assert.equal(await request(route), downstream, route);
+  }
+  const protectedFiles = fs.globSync([
+    "tests/**/*", "tools/*.mjs", "docs/**/*", "workers/**/*", "migrations/**/*", "artifacts/**/*", "wrangler.toml"
+  ], { cwd: root }).filter((file) => fs.statSync(path.join(root, file)).isFile());
+  for (const file of protectedFiles) {
+    const response = await request("/" + file.split("/").map(encodeURIComponent).join("/"));
+    assert.equal(response.status, 404, file);
+    assert.equal(await response.text(), "Not Found", file);
+  }
+  console.log(`${entries.size} sitemap URLs + /tools/extensions.css passed through; ${protectedFiles.length} internal files returned 404`);
+});
+
+test("All site HTML pages have unique language controls and at most one current page", () => {
+  const pages = fs.globSync("**/*.html", { cwd: root, exclude: ["artifacts/**", "node_modules/**"] });
+  assert.ok(pages.length >= 217, "Full site HTML inventory");
+  for (const file of pages) {
+    const nodes = tags(read(file));
+    const locales = nodes.filter((node) => "data-lang-link" in node)
+      .map((node) => node["data-lang-link"].toLowerCase().replace(/^zh-(tw|hant)$/, "zh-hant").replace(/^zh-(cn|hans)$/, "zh-hans"));
+    assert.equal(new Set(locales).size, locales.length, file + " duplicate language control");
+    assert.ok(nodes.filter((node) => node["aria-current"] === "page").length <= 1, file + " multiple current pages");
+  }
+  for (const prefix of ["/", "/zh-tw/", "/zh-cn/", "/en/"]) {
+    const html = pageHTML(prefix + "careers/");
+    assert.equal([...html.matchAll(/>繁中<\/a>/g)].length, 1, prefix + "careers/");
+  }
+  console.log(`${pages.length} HTML pages verified for duplicate language controls and multiple aria-current="page"`);
 });
 
 test("page metadata, structured data, links, images, accessibility and disclosure", () => {
@@ -462,9 +499,9 @@ test("full build reproduces workspace output in an isolated copy", () => {
 });
 
 const browserModule = process.env.HOMEPAGE_PLAYWRIGHT;
-test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simulated form responses", {
+test("Chromium at 320px and 390px: rendered assets, menus, denied storage and simulated form responses", {
   skip: browserModule ? false : "Set HOMEPAGE_PLAYWRIGHT to run the browser regression",
-  timeout: 60000
+  timeout: 120000
 }, async () => {
   const { chromium } = await import(path.isAbsolute(browserModule) ? pathToFileURL(browserModule).href : browserModule);
   const executablePath = process.env.HOMEPAGE_CHROMIUM_EXECUTABLE;
@@ -477,7 +514,9 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
     });
     let contactPosts = 0;
     let acknowledge = false;
-    let recruitmentPosts = 0;
+    const recruitmentPosts = [];
+    let stallNextConfig = false;
+    let stalledConfig;
     const missing = [];
     await context.addInitScript(() => {
       const setItem = Storage.prototype.setItem;
@@ -486,27 +525,81 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
         return setItem.call(this, key, value);
       };
     });
+    await context.addInitScript(() => {
+      window.deniedSessionOperations = [];
+      Object.defineProperty(window, "sessionStorage", {
+        value: {
+          getItem() {
+            window.deniedSessionOperations.push("read");
+            throw new DOMException("Access denied", "SecurityError");
+          },
+          setItem() {
+            window.deniedSessionOperations.push("write");
+            throw new DOMException("Access denied", "SecurityError");
+          }
+        }
+      });
+      if (new URLSearchParams(location.search).get("ga_internal") === "1") {
+        window.deniedLocalOperations = [];
+        Object.defineProperty(window, "localStorage", {
+          value: {
+            getItem(key) {
+              if (key === "zg_internal_traffic") window.deniedLocalOperations.push("read");
+              throw new DOMException("Access denied", "SecurityError");
+            },
+            setItem(key) {
+              if (key === "zg_internal_traffic") window.deniedLocalOperations.push("write");
+              throw new DOMException("Access denied", "SecurityError");
+            }
+          }
+        });
+      }
+      if (location.pathname === "/tw-creator-recruitment/") {
+        const timeout = AbortSignal.timeout.bind(AbortSignal);
+        let shortenFirstConfigTimeout = innerWidth === 320;
+        AbortSignal.timeout = (duration) => {
+          if (shortenFirstConfigTimeout && duration === 10000) {
+            shortenFirstConfigTimeout = false;
+            return timeout(300);
+          }
+          return timeout(duration);
+        };
+        const randomUUID = crypto.randomUUID.bind(crypto);
+        window.recruitmentIds = [];
+        crypto.randomUUID = () => {
+          const id = randomUUID();
+          window.recruitmentIds.push(id);
+          return id;
+        };
+      }
+    });
     // Fulfil all site requests from disk and FormData/Turnstile responses from local mocks.
     await context.route("**/*", async (request) => {
       const url = new URL(request.request().url());
       if (url.hostname === "challenges.cloudflare.com") {
         return request.fulfill({ contentType: "text/javascript", body: `
-          function fixtureWidget(target) {
+          function fixtureWidget(target, compact = false) {
             const iframe = document.createElement("iframe");
             iframe.title = "Local security verification fixture";
-            iframe.style.cssText = "display:block;border:0;width:300px;height:65px";
+            iframe.style.cssText = "display:block;border:0;" + (compact ? "width:150px;height:140px" : "width:300px;height:65px");
             target.append(iframe);
           }
+          let verifyRecruitment;
           window.turnstile = {
-            reset() {},
+            reset() { setTimeout(verifyRecruitment, 0); },
             render(selector, options) {
-              fixtureWidget(document.querySelector(selector));
-              options.callback("local-fixture");
+              fixtureWidget(document.querySelector(selector), options.size === "compact");
+              verifyRecruitment = () => options.callback("local-fixture");
+              verifyRecruitment();
               return "fixture";
             }
           };
-          const widget = document.querySelector(".cf-turnstile");
-          if (widget) fixtureWidget(widget);
+          function mountImplicitWidget() {
+            const widget = document.querySelector(".cf-turnstile");
+            if (widget) fixtureWidget(widget);
+          }
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountImplicitWidget, { once: true });
+          else mountImplicitWidget();
           window.onRecruitTurnstile?.();
         ` });
       }
@@ -516,13 +609,20 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
         return request.fulfill({ json: { ok: acknowledge } });
       }
       if (url.pathname === "/api/creator-recruitment/config") {
+        if (stallNextConfig) {
+          stallNextConfig = false;
+          stalledConfig = request;
+          return;
+        }
         return request.fulfill({ json: { enabled: true, policy_version: policyVersion, sitekey: "fixture", started: "fixture" } });
       }
       if (url.pathname === "/api/creator-recruitment/submit") {
-        recruitmentPosts++;
-        assert.equal(request.request().postDataJSON().privacy_consent, true);
-        assert.equal(request.request().postDataJSON().partner_sharing_consent, false);
-        return request.fulfill({ status: 201, json: { ok: true, receipt: "LOCAL-FIXTURE" } });
+        const body = request.request().postDataJSON();
+        recruitmentPosts.push(body);
+        assert.equal(body.privacy_consent, true);
+        assert.equal(body.partner_sharing_consent, false);
+        if (recruitmentPosts.length === 1) return request.abort("timedout");
+        return request.fulfill({ status: 200, json: { ok: true, receipt: "LOCAL-FIXTURE" } });
       }
       const file = localFile(url);
       if (!fs.existsSync(file)) {
@@ -533,6 +633,8 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
     });
 
     const page = await context.newPage();
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
     const viewport = () => page.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -600,39 +702,121 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
       console.log(`${route} 390px / document 390px / body 390px, assets decoded`);
     }
 
-    const recruitMenu = page.locator("#recruit-menu");
-    await recruitMenu.click();
-    assert.equal(await recruitMenu.getAttribute("aria-expanded"), "true");
-    assert.deepEqual(await viewport(), { width: 390, scrollWidth: 390, bodyWidth: 390 }, "Recruitment expanded menu");
-    await page.locator("#recruit-nav a").first().focus();
-    await page.keyboard.press("Escape");
-    assert.equal(await recruitMenu.getAttribute("aria-expanded"), "false");
-    assert.equal(await recruitMenu.evaluate((el) => document.activeElement === el), true);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      stallNextConfig = width === 320;
+      await page.goto(origin + recruit);
+      const applicant = page.locator("#creator-form");
+      const apply = applicant.locator("button[type=submit]");
+      const name = applicant.locator('[name="name"]');
+      await name.fill("本機測試");
+      if (width === 320) {
+        const retry = page.locator("#retry-config");
+        await retry.waitFor({ state: "visible" });
+        assert.match(await page.locator("#form-status").textContent(), /逾時/);
+        assert.equal(await apply.isDisabled(), true);
+        assert.ok(stalledConfig, "The first config request stalled");
+        await stalledConfig.abort().catch(() => {});
+        await retry.click();
+        await retry.waitFor({ state: "hidden" });
+        assert.equal(await name.inputValue(), "本機測試");
+      }
 
-    // A simulated applicant must complete the form and explicitly consent.
-    await page.locator('.recruit-hero a[href="#application"]').click();
-    assert.equal(new URL(page.url()).hash, "#application");
-    const applicant = page.locator("#creator-form");
-    await page.locator("#recruit-turnstile iframe").waitFor();
-    assert.ok(await page.locator("#recruit-turnstile").evaluate((el) =>
-      el.querySelector("iframe").getBoundingClientRect().right <= el.getBoundingClientRect().right + 1));
-    const apply = applicant.locator("button[type=submit]");
-    await apply.click();
-    await page.locator("#form-errors").waitFor();
-    assert.equal(recruitmentPosts, 0);
-    for (const [name, value] of Object.entries({
-      name: "本機測試", age: "22", email: "test@example.com", social_urls: "https://example.com/creator"
-    })) await applicant.locator(`[name="${name}"]`).fill(value);
-    for (const [name, label] of Object.entries({
-      region: "臺北市", live_experience: "沒有", guild_history: "沒有", current_contract: "沒有"
-    })) await applicant.locator(`[name="${name}"]`).selectOption({ label });
-    await applicant.locator('[name="platforms"]').first().check();
-    await apply.click();
-    assert.equal(recruitmentPosts, 0);
-    await applicant.locator('[name="privacy_consent"]').check();
-    await apply.click();
-    await page.locator("#form-success").waitFor();
-    assert.match(await page.locator("#receipt").textContent(), /LOCAL-FIXTURE/);
+      const recruitMenu = page.locator("#recruit-menu");
+      await recruitMenu.click();
+      assert.equal(await recruitMenu.getAttribute("aria-expanded"), "true");
+      assert.deepEqual(await viewport(), { width, scrollWidth: width, bodyWidth: width }, "Recruitment expanded menu");
+      await page.locator("#recruit-nav a").first().focus();
+      await page.keyboard.press("Escape");
+      assert.equal(await recruitMenu.getAttribute("aria-expanded"), "false");
+      assert.equal(await recruitMenu.evaluate((el) => document.activeElement === el), true);
+      await page.locator('.recruit-hero a[href="#application"]').click();
+      assert.equal(new URL(page.url()).hash, "#application");
+      await page.locator("#recruit-turnstile iframe").waitFor();
+      assert.ok(await page.locator("#recruit-turnstile").evaluate((el) => {
+        const container = el.getBoundingClientRect();
+        const widget = el.querySelector("iframe").getBoundingClientRect();
+        return widget.left >= container.left && widget.right <= container.right + 1;
+      }));
+      assert.deepEqual(await viewport(), { width, scrollWidth: width, bodyWidth: width }, "Recruitment with verification widget");
+      assert.deepEqual(await page.evaluate(() => window.deniedSessionOperations), ["read"]);
+      assert.equal(await page.evaluate(() => typeof window.zgTrack), "function");
+      assert.deepEqual(pageErrors, []);
+
+      if (width === 320) {
+        await apply.click();
+        await page.locator("#form-errors").waitFor();
+        assert.equal(recruitmentPosts.length, 0);
+        for (const [field, value] of Object.entries({
+          age: "22", email: "test@example.com", social_urls: "https://example.com/creator"
+        })) await applicant.locator(`[name="${field}"]`).fill(value);
+        for (const [field, label] of Object.entries({
+          region: "臺北市", live_experience: "沒有", guild_history: "沒有", current_contract: "沒有"
+        })) await applicant.locator(`[name="${field}"]`).selectOption({ label });
+        await applicant.locator('[name="platforms"]').first().check();
+        await applicant.locator('[name="platforms"][value="尚未經營"]').check();
+        await applicant.locator("#add-social").click();
+        await applicant.locator("#social_urls-2").fill("http://example.com/insecure");
+        await apply.click();
+        for (const id of ["platforms", "social_urls-2"]) {
+          await page.locator(`#form-errors a[href="#${id}"]`).press("Enter");
+          assert.equal(await page.evaluate(() => document.activeElement.id), id);
+        }
+        await applicant.locator('[name="platforms"][value="尚未經營"]').uncheck();
+        await applicant.locator("#social_urls-2").fill("");
+        await apply.click();
+        assert.equal(recruitmentPosts.length, 0);
+        await applicant.locator('[name="privacy_consent"]').check();
+        await apply.click();
+        await page.waitForFunction(() => document.querySelector("#form-status").textContent.includes("尚未確認收件"));
+        assert.equal(await name.inputValue(), "本機測試");
+        await apply.click();
+        await page.locator("#form-success").waitFor();
+        assert.match(await page.locator("#receipt").textContent(), /LOCAL-FIXTURE/);
+        assert.deepEqual(await page.evaluate(() => window.recruitmentIds), [recruitmentPosts[0].request_id]);
+        assert.equal(recruitmentPosts.length, 2);
+        assert.deepEqual(recruitmentPosts[0], recruitmentPosts[1]);
+        assert.equal(recruitmentPosts[0].name, "本機測試");
+      }
+      console.log(`Recruitment ${width}px / document ${width}px / body ${width}px, Turnstile fits, denied sessionStorage raised no page errors`);
+    }
+
+    const googleAnalyticsRequests = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (/(^|\.)(googletagmanager|google-analytics)\.com$/.test(url.hostname)) googleAnalyticsRequests.push(url.href);
+    });
+    await page.goto(origin + "/?ga_debug=1");
+    assert.deepEqual(await page.evaluate(() => window.deniedSessionOperations), ["write"]);
+    assert.equal(await page.evaluate(() => typeof window.zgTrack), "function");
+    assert.ok(googleAnalyticsRequests.some((url) => url.includes("/gtag/js")), "Ordinary traffic requests the GA script");
+    console.log("Analytics initialized after sessionStorage write raised SecurityError");
+
+    for (const [route, deniedSessionOperation] of [["/", "write"], [recruit, "read"]]) {
+      googleAnalyticsRequests.length = 0;
+      await page.goto(origin + route + "?ga_internal=1&ga_debug=1");
+      const state = await page.evaluate(async () => {
+        await window.zgTrack("acceptance_probe");
+        return {
+          measurementConfigured: Boolean(window.ZG_GA_MEASUREMENT_ID),
+          gtag: typeof window.gtag,
+          events: window.dataLayer.filter((event) => ["page_view", "acceptance_probe"].includes(event.event))
+            .map((event) => [event.event, event.traffic_type]),
+          deniedSessionOperations: window.deniedSessionOperations,
+          deniedLocalOperations: window.deniedLocalOperations
+        };
+      });
+      assert.deepEqual(state, {
+        measurementConfigured: true,
+        gtag: "undefined",
+        events: [["page_view", "internal"], ["acceptance_probe", "internal"]],
+        deniedSessionOperations: [deniedSessionOperation],
+        deniedLocalOperations: ["write"]
+      }, route);
+      assert.deepEqual(googleAnalyticsRequests, [], route + " internal traffic must not request GA");
+      if (route === recruit) assert.equal(new URL(page.url()).search, "", "Recruitment still strips the query");
+      console.log(`${route} ga_internal=1 with denied sessionStorage ${deniedSessionOperation} and localStorage write: 0 Google Analytics requests`);
+    }
 
     await page.goto(origin + indexAlternates.ja);
     await page.locator(`main a[href="${tiktokJapanese}"]`).click();
@@ -670,7 +854,8 @@ test("Chromium at 390px: rendered assets, menu, CTAs, native validation and simu
       assert.equal(contactPosts, before + 2);
     }
     console.log("4 contact routes validated required fields, rejected an unacknowledged response and reached the locale thank-you despite denied storage");
-    console.log("Recruitment rejected incomplete or unconsented input and displayed a simulated receipt after consent");
+    console.log("Recruitment kept inputs and ID through a config timeout and a lost submit response, focused precise error targets, and displayed a simulated replay receipt");
+    assert.deepEqual(pageErrors, [], "Uncaught browser errors");
     assert.deepEqual(missing, [], "Local browser requests with missing assets");
   } finally {
     await browser.close();

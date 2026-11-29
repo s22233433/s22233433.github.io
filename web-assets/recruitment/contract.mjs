@@ -18,6 +18,12 @@ export const fields = [
  ['interview','是否願意參與線上說明或面談','select',false,['願意','希望先取得文字說明','尚待討論']],
  ['notes','其他補充說明','textarea',false,2000]
 ];
+export function isSocialUrl(value) {
+ try{
+  const url=new URL(value);
+  return value.length<=500&&url.protocol==='https:'&&!url.username&&!url.password;
+ }catch{return false;}
+}
 export function validate(body) {
  const errors={}, data={};
  if(!body||typeof body!=='object'||Array.isArray(body))return {errors:{form:'請重新整理後再試。'},data};
@@ -26,7 +32,7 @@ export function validate(body) {
   if(type==='multi'||type==='urls'){
    if(!Array.isArray(value)||value.some(x=>typeof x!=='string')||value.length>(type==='urls'?5:options.length)||new Set(value).size!==value.length){errors[key]=`${label}格式不正確。`;continue;}
    if(type==='multi'&&value.some(x=>!options.includes(x)))errors[key]=`請選擇有效的${label}。`;
-   if(type==='urls'&&value.some(x=>{try{const u=new URL(x);return x.length>500||u.protocol!=='https:'||!!u.username||!!u.password;}catch{return true;}}))errors[key]='社群連結限有效 HTTPS 網址，最多 5 個。';
+   if(type==='urls'&&value.some(x=>!isSocialUrl(x)))errors[key]='社群連結限有效 HTTPS 網址，最多 5 個。';
    if(value.includes('尚未經營')&&value.length>1)errors[key]='「尚未經營」不可與其他選項同選。';
    data[key]=value;continue;
   }
@@ -40,7 +46,8 @@ export function validate(body) {
   const s=value.trim();if((required&&!s)||s.length>(type==='select'?150:options)||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s))errors[key]=`請填寫有效的${label}，並確認字數。`;
   if(type==='select'&&s&&!options.includes(s))errors[key]=`請選擇有效的${label}。`;
   if(type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))errors[key]='請填寫有效 Email。';
-  if(type==='tel'&&s&&!/^[+\d() .-]{6,32}$/.test(s))errors[key]='請確認聯絡電話格式。';
+  if(type==='tel'&&s&&!/^\+?[\d() .-]+$/.test(s))errors[key]='請確認聯絡電話格式。';
+  if(type==='tel'&&s&&s.replace(/\D/g,'').length<7)errors[key]='聯絡電話至少需有 7 位數字。';
   data[key]=type==='email'?s.toLowerCase():s;
  }
  if(body.privacy_consent!==true)errors.privacy_consent='請閱讀並同意招募資料使用說明。';

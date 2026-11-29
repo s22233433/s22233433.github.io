@@ -10,7 +10,8 @@ const request=(url,args=[])=>{
 const page=request(base+'/tw-creator-recruitment/');assert.equal(page.status,200);
 assert.match(page.body,/<meta name="robots" content="index,follow,max-image-preview:large">/);
 assert.match(page.body,/<link rel="canonical" href="https:\/\/zhenguocool.com\/tw-creator-recruitment\/">/);
-assert.doesNotMatch(page.body,/WJ STARS|無界星馳|wj-stars|studio-scenario|25,000|尚未公開招募|draft1/);
+const restricted=new RegExp(['WJ'+' STARS','無界星'+'馳','wj-'+'stars','studio-'+'scenario','25,000','尚未公開招募','draft1'].join('|'));
+assert.doesNotMatch(page.body,restricted);
 assert.match(page.body,/榛菓行銷有限公司/);assert.equal((page.body.match(/<h1>/g)||[]).length,1);
 const graph=JSON.parse(page.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 assert.ok(graph.find(x=>x['@type']==='BreadcrumbList'));assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,9);

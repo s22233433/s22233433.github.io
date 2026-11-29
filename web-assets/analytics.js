@@ -5,18 +5,32 @@
   const pendingLeadKey = "zg_pending_generate_lead";
   const query = new URLSearchParams(location.search);
   const isLocal = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
-  const debugMode = query.get(debugKey) === "1" || sessionStorage.getItem(debugKey) === "1" || isLocal;
+  const debugRequested = query.get(debugKey) === "1";
+  const debugMode = (() => {
+    try {
+      if (debugRequested) sessionStorage.setItem(debugKey, "1");
+      return debugRequested || sessionStorage.getItem(debugKey) === "1" || isLocal;
+    } catch {
+      return debugRequested || isLocal;
+    }
+  })();
+  const internalPreference = query.get("ga_internal") ?? document.documentElement.dataset?.gaInternal;
   const internalTraffic = (() => {
     try {
-      if (query.get("ga_internal") === "1") localStorage.setItem(internalTrafficKey, "1");
-      if (query.get("ga_internal") === "0") localStorage.removeItem(internalTrafficKey);
+      if (internalPreference === "1") {
+        localStorage.setItem(internalTrafficKey, "1");
+        return true;
+      }
+      if (internalPreference === "0") {
+        localStorage.removeItem(internalTrafficKey);
+        return false;
+      }
       return localStorage.getItem(internalTrafficKey) === "1";
     } catch {
-      return false;
+      return internalPreference === "1";
     }
   })();
   const localeValue = (value) => ({ "zh-Hant": "zh-TW", "zh-Hans": "zh-CN" }[value] || value || "unknown");
-  if (query.get(debugKey) === "1") sessionStorage.setItem(debugKey, "1");
   window.dataLayer = window.dataLayer || [];
   const content = () => {
     const parts = location.pathname.split("/").filter(Boolean);
@@ -51,7 +65,7 @@
   const track = (event, details = {}) => {
     const payload = { ...page(), ...details, ...(internalTraffic ? { traffic_type: "internal" } : {}), ...(debugMode ? { debug_mode: true } : {}) };
     window.dataLayer.push({ event, ...payload });
-    if (!measurementId || !window.gtag) return Promise.resolve();
+    if (internalTraffic || !measurementId || !window.gtag) return Promise.resolve();
     return new Promise((resolve) => {
       window.gtag("event", event, { ...payload, event_callback: resolve, event_timeout: 1500 });
     });
@@ -59,7 +73,7 @@
 
   window.zgTrack = track;
   window.zgPagePayload = page;
-  if (measurementId) {
+  if (measurementId && !internalTraffic) {
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
     const script = document.createElement("script");
     script.async = true;
@@ -71,7 +85,7 @@
     document.head.append(script);
     window.gtag("js", new Date());
     if (debugMode) window.gtag("set", "debug_mode", true);
-    window.gtag("config", measurementId, { send_page_view: false, ...(internalTraffic ? { traffic_type: "internal" } : {}), ...(debugMode ? { debug_mode: true } : {}) });
+    window.gtag("config", measurementId, { send_page_view: false, ...(debugMode ? { debug_mode: true } : {}) });
   } else track("page_view");
 
   document.addEventListener("click", (event) => {

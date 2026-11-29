@@ -7,12 +7,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const slug = "taiwan-influencer-marketing";
 const baseline = {
-  "index.html": "6b55060bf8d517f81921c6f24f7a56612860cf01018533c1ed70b6b9fc4d59db",
-  "zh-tw/index.html": "3f62d703a5c598196f169162c2333140375ebb75f7f1927306f7720d6cbdccce",
-  "zh-cn/index.html": "d6eb6162d33b805811400a3d30dd81bfe7c67ddb078ecbb4bdd05d31af9e14de",
-  "en/index.html": "429639beaf483bffc340a9e8ea71fe23ee94b4bd465d99a54b0a397b3d2216d1"
+  "index.html": "458beeaf27c3a323dd8a929c922af3b9a2af0af2d01926c3570af3b823d3c6e7",
+  "zh-tw/index.html": "5361fb0ea800d49048f0e727e7156d52318384fc44be3cd234044e2bca550480",
+  "zh-cn/index.html": "073a0e2b546abf97a70a56df18f6efe5b764bdf66d2e18223436562a88424363",
+  "en/index.html": "dd94a748fd278786433a578395e765d1c1db99f32caa21c971523bc50efa247b"
 };
-// V2 homepage hashes after the A3-Part 1 source and generated output update.
+// Accepted Plan B homepage output from commit 64b0f2d.
 for (const [file, hash] of Object.entries(baseline)) {
   assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, `${file} must remain unchanged`);
 }

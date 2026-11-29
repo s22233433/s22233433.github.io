@@ -1225,12 +1225,12 @@ const subpageNavUi = {
   en: { navAria: "Main navigation", services: "Services", cases: "Cases", guides: "Guides", products: "Data Products", careers: "Careers" }
 };
 
-const renderSubpageHeader = (locale, prefix, { subtitle, ctaHref, ctaLabel, ctaAttrs = "", active = "" }) => {
+const renderSubpageHeader = (locale, prefix, { subtitle, ctaHref, ctaLabel, ctaAttrs = "", active = "", current = "page" }) => {
   const nav = subpageNavUi[locale.key];
   const homeHref = locale.isRoot ? "/" : `/${locale.dir}/`;
   const insightsHref = locale.key === "zh-Hant" ? "/insights/" : `/${locale.dir}/insights/`;
   const careersHref = locale.isRoot ? "/careers/" : `/${locale.dir}/careers/`;
-  const ariaCur = (key) => active === key ? ' aria-current="page"' : "";
+  const ariaCur = (key) => active === key ? ` aria-current="${current}"` : "";
   return `<header>
     <div class="wrap nav">
       <a class="brand" href="${homeHref}"><span>${escapeHtml(locale.label)}</span><small>${escapeHtml(subtitle)}</small></a>
@@ -1305,6 +1305,7 @@ const serviceCss = `
     @media (max-width: 920px) { .nav { flex-wrap:wrap; padding:12px 0; min-height:64px; gap:10px 16px; } .nav-links { flex-wrap:wrap; gap:6px 14px; font-size:13px; width:100%; } .nav-links .nav-cta { margin-left:auto; padding:7px 14px; min-height:38px; } }
     @media (max-width: 760px) { .wrap { width:min(1160px, calc(100% - 32px)); } .hero { background-size:50vw 120px; } .grid { grid-template-columns:1fr; } section { padding:48px 0; } h1 { font-size:clamp(32px, 8.8vw, 44px); line-height:1.15; overflow-wrap:anywhere; } }
 `;
+const sectionNavCss = serviceCss.replaceAll('.nav-links a[aria-current="page"]', '.nav-links a[aria-current="location"]');
 
 const serviceProductModules = {
   "kol-marketing": ["先整理近期內容，再決定優先洽談誰", "用相同口徑做第一輪創作者判讀", "開始 KOL 專案前，可先整理近期內容、互動與發布狀態；再把候選人帶進品牌目標、內容語境與執行條件的完整評估。", "Passive Analytics", "用 Passive Analytics 做第一輪判讀"],
@@ -1791,7 +1792,7 @@ const renderSeoPage = (page, locale) => {
   <script type="application/ld+json">
 ${JSON.stringify(seoPageSchema(page, locale), null, 2)}
   </script>
-  <style>${serviceCss}
+  <style>${sectionNavCss}
     .hero h1 { max-width:980px; font-size:clamp(34px, 4.4vw, 58px); line-height:1.14; }
     .answer { max-width:860px; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:18px 22px; background:var(--night-raised); font-size:clamp(16px, 1.5vw, 19px); color:var(--chalk); line-height:1.78; }
     .answer strong { color:var(--gold); }
@@ -1815,7 +1816,7 @@ ${JSON.stringify(seoPageSchema(page, locale), null, 2)}
   </style>
 </head>
 <body>
-  ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: contactHref, ctaLabel: copy.cta, ctaAttrs: ` data-track-event="${eventName}" data-track-location="nav"`, active: page.kind === "article" ? "guides" : "services" })}
+  ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: contactHref, ctaLabel: copy.cta, ctaAttrs: ` data-track-event="${eventName}" data-track-location="nav"`, active: page.kind === "article" ? "guides" : "services", current: "location" })}
   <main>
     <section class="hero">
       <div class="wrap">
@@ -1965,7 +1966,7 @@ const renderCareersPage = (locale) => {
   <script type="application/ld+json">
 ${JSON.stringify(buildCareerSchema(locale), null, 2)}
   </script>
-  <style>${serviceCss}
+  <style>${sectionNavCss}
     .career-note { max-width:780px; color:var(--muted); }
     .career-form { display:grid; gap:14px; max-width:760px; padding:28px; border:1px solid var(--line); border-radius:8px; background:#fff; box-shadow:0 16px 42px rgba(20,33,61,.06); }
     .career-form h2 { margin-bottom:0; }
@@ -1987,7 +1988,7 @@ ${JSON.stringify(buildCareerSchema(locale), null, 2)}
   </style>
 </head>
 <body>
-  ${renderSubpageHeader(locale, prefix, { subtitle: serviceUi[locale.key].brandSmall, ctaHref: "#career-form", ctaLabel: copy.heroCta, ctaAttrs: ' data-track-event="contact_click" data-track-location="careers-nav"', active: "careers" })}
+  ${renderSubpageHeader(locale, prefix, { subtitle: serviceUi[locale.key].brandSmall, ctaHref: "#career-form", ctaLabel: copy.heroCta, ctaAttrs: ' data-track-event="contact_click" data-track-location="careers-nav"', active: "careers", current: "location" })}
   <main>
     <section class="hero"><div class="wrap"><span class="eyebrow">${escapeHtml(copy.eyebrow)}</span><h1>${escapeHtml(copy.h1)}</h1><p>${escapeHtml(copy.intro)}</p><div class="actions"><a class="button primary" href="#career-form" data-track-event="contact_click" data-track-location="careers-hero">${escapeHtml(copy.heroCta)}</a></div></div></section>
     ${recruitment.approved ? `<section><div class="wrap"><h2>${locale.key === "en" ? "Interested in livestream creator partnerships?" : locale.key === "zh-Hans" ? "想了解直播主合作？" : "想了解直播主合作？"}</h2><p>${locale.key === "en" ? "Explore opportunities for Taiwan creators. Registration is available in Traditional Chinese." : locale.key === "zh-Hans" ? "年满18岁、对直播有兴趣的创作者，可至繁体中文专页了解条件与登记合作意愿。" : "年滿18歲、對直播有興趣的創作者，可至專頁了解條件與登記合作意願。"}</p><a class="button" href="/tw-creator-recruitment/">${locale.key === "en" ? "Taiwan livestream creator registration" : locale.key === "zh-Hans" ? "台湾直播主招募" : "台灣直播主招募"}</a></div></section>` : ""}
