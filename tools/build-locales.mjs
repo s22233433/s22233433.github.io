@@ -1937,7 +1937,8 @@ const renderCareersPage = (locale) => {
   const directions = copy.directions.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const steps = copy.process.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const faqs = copy.faqs.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
-  const languageLinks = allLocales.map((target) => `<a href="${careerUrl(target)}" data-lang-link="${target.key}"${target.key === locale.key ? ' aria-current="page"' : ""}>${target.key === "zh-Hant" ? "繁中" : target.key === "zh-Hans" ? "简中" : "EN"}</a>`).join(" ");
+  const careerLanguageLocales = locale.dir === "zh-tw" ? locales : seoLocales;
+  const languageLinks = careerLanguageLocales.map((target) => `<a href="${careerUrl(target)}" data-lang-link="${target.key}"${target.key === locale.key ? ' aria-current="page"' : ""}>${target.key === "zh-Hant" ? "繁中" : target.key === "zh-Hans" ? "简中" : "EN"}</a>`).join(" ");
   const scriptCopy = JSON.stringify({ fileError: copy.fileError, success: copy.success, error: copy.error });
   return `<!DOCTYPE html>
 <html lang="${locale.htmlLang}">

@@ -1,6 +1,6 @@
-# Exclude internal test, tooling, docs, and worker source files from Cloudflare Pages deployment
+# Exclude internal test, build script, docs, and worker source files from Cloudflare Pages deployment
 tests/
-tools/
+tools/*.mjs
 docs/
 workers/
 artifacts/
