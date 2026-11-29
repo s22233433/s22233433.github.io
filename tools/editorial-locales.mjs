@@ -10,6 +10,19 @@ export const blogLocales = [
   { key:'en', prefix:'en/', dataKey:'en', og:'en_US', label:'EN',
     ui:{site:'ZhenguoCool Journal',brand:'ZhenguoCool',brandSuffix:' Journal',company:'ZhenguoCool',home:'Company website',all:'All articles',skip:'Skip to content',nav:'Site navigation',languages:'Language',author:'ZhenguoCool Editorial',contents:'In this story',related:'Another angle worth exploring',back:'Back to all articles',intro:['Look a little closer.','There is more to the story.'],subtitle:['Observations on social media, creators and the work of making content.','From a comment thread to an everyday cup of tea.'],latest:'Latest stories',guides:'Decision guides',guideIntro:'Looking for a deeper look at markets and collaboration? Start with these guides.',footer:'A closer look at creators and the work behind content.',rights:'Original observations and illustrated field notes',indexTitle:'ZhenguoCool Journal: creator insights, content studies and practical notes',indexDescription:'Original observations, illustrated content studies and practical notes on social media and creators, alongside market and collaboration guides.',categories:{all:'All',observation:'Social observations',storytelling:'Content studies',tools:'Practical notes',guides:'Decision guides'},articlesUnit:'articles',guidesUnit:'guides',noJs:'All articles remain available without JavaScript. Enable it to filter by category.',read:'Read',order:'Newest first'} }
 ];
+
+export const japaneseGuideLocale = {
+  key: 'ja', prefix: 'ja/', og: 'ja_JP', label: '日本語', homePath: '/en/',
+  ui: {
+    site: '榛菓ジャーナル', brand: '榛菓', brandSuffix: 'ジャーナル', company: '榛菓行銷',
+    home: '公式サイト（英語）', all: '全ガイド', skip: '本文へ移動', nav: 'サイト案内', languages: '言語',
+    author: '榛菓編集部', contents: 'この記事の目次', back: 'ガイド一覧へ', guides: '実務ガイド',
+    guideIntro: '台湾向けの見積り、広告利用許諾、契約と納品の進め方を案件ごとに確認できます。',
+    footer: '台湾でのクリエイター施策とコンテンツ制作を支援する榛菓行銷の実務ガイド。', rights: '榛菓編集部による実務ガイド',
+    indexTitle: '台湾クリエイター施策の実務ガイド',
+    indexDescription: '日本企業の台湾進出に向けたクリエイター施策ガイド。KOLの見積り、Meta広告・二次利用、契約・源泉徴収・納品を確認できます。'
+  }
+};
 const english={...enCore,...enNews};
 export function translatePost(post, locale, baseCover) {
   if(locale.key==='zh-TW')return {...post,cover:baseCover};

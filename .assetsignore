@@ -1,0 +1,12 @@
+# Exclude internal test, tooling, docs, and worker source files from Cloudflare Pages deployment
+tests/
+tools/
+docs/
+workers/
+artifacts/
+migrations/
+.wrangler/
+.github/
+wrangler.toml
+_config.yml
+README.md

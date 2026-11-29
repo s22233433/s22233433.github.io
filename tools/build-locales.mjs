@@ -5,6 +5,7 @@ import { buildEditorialBlog } from "./editorial-blog.mjs";
 import { buildPublicTools } from "./build-public-tools.mjs";
 import { recruitment } from './recruitment-config.mjs';
 import { buildCreatorRecruitment } from "./build-creator-recruitment.mjs";
+import { tiktokJa } from "./tiktok-service-ja.mjs";
 import { caseHero, caseDecisions, caseHandover, taiwanDecisionModules, pricingDecisionModules, historicalPricing, decisionCss } from "./decision-page-modules.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -21,6 +22,14 @@ const locales = [
   { key: "en", dir: "en", htmlLang: "en", url: `${baseUrl}en/`, label: "Zhenguo Marketing" }
 ];
 const allLocales = [rootLocale, ...locales];
+const tiktokSlug = "tiktok-influencer-marketing";
+const japaneseServiceLocale = { key: "ja", dir: "ja", htmlLang: "ja", url: `${baseUrl}ja/`, label: "榛菓行銷" };
+const localizedServiceLocales = (page) => page.slug === tiktokSlug ? [...locales, japaneseServiceLocale] : locales;
+const homeAlternates = [...locales.map(({ htmlLang, url }) => [htmlLang, url]), ["x-default", baseUrl]];
+const taiwanHomeMeta = {
+  metaTitle: "台灣 KOL/KOC 行銷與跨境專案執行 | 榛菓行銷",
+  metaDescription: "榛菓行銷協助台灣品牌規劃本地與跨境創作者合作，從 KOL/KOC 篩選、寄樣和內容審核到上刊追蹤。查看案例、合作流程與費用，提交品牌需求。"
+};
 
 const coreServiceProfiles = {
   "influencer-marketing-agency": {
@@ -80,26 +89,30 @@ const servicePages = [
     }
   },
   {
-    slug: "tiktok-influencer-marketing",
+    slug: tiktokSlug,
     name: {
       "zh-Hant": "TikTok 網紅行銷",
       "zh-Hans": "TikTok 网红营销",
-      en: "TikTok Influencer Marketing"
+      en: "TikTok Influencer Marketing",
+      ja: tiktokJa.name
     },
     title: {
       "zh-Hant": "TikTok 網紅行銷服務 | 短影音創作者合作",
       "zh-Hans": "TikTok 网红营销服务 | 短视频创作者合作",
-      en: "TikTok Influencer Marketing Service | Short-Video Creator Campaigns"
+      en: "TikTok Influencer Marketing Service | Short-Video Creator Campaigns",
+      ja: tiktokJa.title
     },
     description: {
       "zh-Hant": "TikTok 網紅行銷服務協助品牌規劃短影音合作、創作者篩選、腳本方向、內容審核與發布追蹤，適合海外市場快速建立曝光與討論。",
       "zh-Hans": "TikTok 网红营销服务协助品牌规划短视频合作、创作者筛选、脚本方向、内容审核与发布追踪，适合海外市场快速建立曝光与讨论。",
-      en: "TikTok influencer marketing service for short-video creator screening, script direction, content review, publishing, and tracking in overseas markets."
+      en: "TikTok influencer marketing service for short-video creator screening, script direction, content review, publishing, and tracking in overseas markets.",
+      ja: tiktokJa.description
     },
     intro: {
       "zh-Hant": "TikTok 適合用快速、生活化、可複製的內容切入海外受眾。榛菓會依市場與產品特性，協助品牌找到適合的短影音創作者與內容角度。",
       "zh-Hans": "TikTok 适合用快速、生活化、可复制的内容切入海外受众。榛果会依市场与产品特性，协助品牌找到适合的短视频创作者与内容角度。",
-      en: "TikTok is useful for fast, everyday, repeatable content that reaches overseas audiences. Zhenguo helps brands select short-video creators and content angles by market and product context."
+      en: "TikTok is useful for fast, everyday, repeatable content that reaches overseas audiences. Zhenguo helps brands select short-video creators and content angles by market and product context.",
+      ja: tiktokJa.intro
     },
     faqOne: {
       "zh-Hant": ["TikTok 網紅合作費用如何計算？", "通常依創作者等級、影片支數、授權範圍、腳本修改需求與是否搭配投放而不同。"],
@@ -711,6 +724,24 @@ const caseUi = {
 };
 
 const serviceUi = {
+  ja: {
+    home: "公式サイト（英語）",
+    services: "サービス（英語）",
+    eyebrow: "台湾向けクリエイター施策",
+    overviewTitle: "サービス概要",
+    decisionTitle: "ご相談から納品までに確認すること",
+    decisionFitTitle: "施策が適しているケース",
+    decisionDeliverablesTitle: "主な納品物",
+    decisionPrepareTitle: "ご相談時に共有いただきたい情報",
+    deliverablesBody: "ご依頼範囲に応じて、候補者と選定理由、起用条件、原稿・動画の確認記録、投稿URL、納品素材、広告や二次利用の許諾状況をまとめます。",
+    preparationBody: "商品資料、台湾での販売先、予算、希望時期、サンプルの提供可否、表現上の注意点をご共有ください。広告を予定している場合は、配信アカウントと素材の利用範囲も確認します。",
+    processTitle: "施策の流れ",
+    faqTitle: "よくある質問",
+    ctaTitle: "台湾でのTikTok施策について相談する",
+    ctaBody: "対象商品と台湾での販売先、公開希望時期をお知らせください。条件に応じて、投稿内容やクリエイターの起用方針をご提案します。",
+    ctaPrimary: "お問い合わせ（英語フォーム）",
+    ctaSecondary: "台湾施策の実務ガイド"
+  },
   "zh-Hant": {
     home: "首頁",
     services: "服務",
@@ -900,9 +931,9 @@ const buildHomeSchema = (copy, locale) => ({
     {
       "@type": "WebSite",
       "@id": `${baseUrl}#website`,
-      url: locale.url,
-      name: locale.label,
-      inLanguage: locale.htmlLang,
+      url: baseUrl,
+      name: "ZhenguoCool",
+      inLanguage: locales.map(({ htmlLang }) => htmlLang),
       publisher: { "@id": `${baseUrl}#organization` }
     },
     {
@@ -916,19 +947,17 @@ const buildHomeSchema = (copy, locale) => ({
     },
     {
       "@type": "FAQPage",
-      "@id": `${locale.url}#faq`,
+      "@id": `${locale.url}#webpage`,
+      url: locale.url,
+      name: copy.metaTitle,
+      inLanguage: locale.htmlLang,
+      isPartOf: { "@id": `${baseUrl}#website` },
+      about: { "@id": `${locale.url}#service` },
       mainEntity: faqItems(copy).map(([question, answer]) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer }
       }))
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${locale.url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: locale.key === "en" ? "Home" : "首頁", item: locale.url }
-      ]
     }
   ]
 });
@@ -941,13 +970,14 @@ const setLanguageLinks = (html, locale, isRoot = false) => html
       nextAttrs = nextAttrs.replace(/href="zh-cn\/"/, 'href="../zh-cn/"');
       nextAttrs = nextAttrs.replace(/href="en\/"/, 'href="../en/"');
     }
-    if (key === locale.key) nextAttrs += ' aria-current="page"';
+    if (!isRoot && key === locale.key) nextAttrs += ' aria-current="page"';
     return `<a ${nextAttrs}>`;
   });
 
 const renderHomePage = (locale, isRoot = false) => {
-  const copy = translations[locale.key];
-  if (!copy) throw new Error(`Missing copy for ${locale.key}`);
+  const translation = translations[locale.key];
+  if (!translation) throw new Error(`Missing copy for ${locale.key}`);
+  const copy = locale.dir === "zh-tw" ? { ...translation, ...taiwanHomeMeta } : translation;
 
   let html = source;
   html = html
@@ -956,9 +986,11 @@ const renderHomePage = (locale, isRoot = false) => {
   // index.html is also the generated root locale, so remove prior generated guides before inserting them again.
   html = html.replace(/\s*<section id="guides" class="answers-section">[\s\S]*?<\/section>/g, "");
   html = html.replace(/<html lang="[^"]+" data-locale="[^"]+">/, `<html lang="${locale.htmlLang}" data-locale="${locale.key}">`);
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${copy.metaTitle}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(copy.metaTitle)}</title>`);
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(copy.metaDescription)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${locale.url}">`);
+  html = html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">(?:\s+<link rel="alternate" hreflang="[^"]+" href="[^"]+">)*/,
+    homeAlternates.map(([lang, url]) => `<link rel="alternate" hreflang="${lang}" href="${url}">`).join("\n  "));
   html = html.replace(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${escapeAttr(locale.label)}">`);
   html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(copy.metaTitle)}">`);
   html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(copy.metaDescription)}">`);
@@ -972,18 +1004,16 @@ const renderHomePage = (locale, isRoot = false) => {
   html = html.replace(/href="careers\//g, `href="${careerUrl(locale)}`);
   html = html.replace("</main>", `${renderHomeGuideIndex(locale)}\n  </main>`);
   html = html.replace(/<p data-creator-recruitment-entry>[\s\S]*?<\/p>/g, "");
-  if (recruitment.approved) html = html.replace("</footer>", `<p data-creator-recruitment-entry><a href="/tw-creator-recruitment/">${locale.key === "en" ? "Taiwan livestream creator opportunities (Chinese)" : locale.key === "zh-Hans" ? "台湾直播主招募与合作" : "台灣直播主招募與合作"}</a></p></footer>`);
+  if (recruitment.approved) html = html.replace("</footer>", `<p data-creator-recruitment-entry><a href="/tw-creator-recruitment/" hreflang="zh-TW">${locale.key === "en" ? "Taiwan livestream creator opportunities (Chinese)" : locale.key === "zh-Hans" ? "台湾直播主招募与合作" : "台灣直播主招募與合作"}</a></p></footer>`);
 
   if (locale.key === "en") {
     html = html
-      .replace('alt="Passive Analytics 匿名內容分析介面"', 'alt="Passive Analytics anonymized creator content analysis panel"')
-      .replace('aria-label="YouTube 影片平均介面示意"><strong>RECENT CHANNEL PERFORMANCE</strong><div><span>平均觀看<b>18.4K</b></span><span>平均互動率<b>4.8%</b></span><span>平均讚數<b>936</b></span><span>平均留言<b>42</b></span></div>', 'aria-label="YouTube Channel Metrics interface preview"><strong>RECENT CHANNEL PERFORMANCE</strong><div><span>Avg. Views<b>18.4K</b></span><span>Engagement<b>4.8%</b></span><span>Avg. Likes<b>936</b></span><span>Avg. Comments<b>42</b></span></div>')
+      .replace('<div><span>平均觀看<b>18.4K</b></span><span>平均互動率<b>4.8%</b></span><span>平均讚數<b>936</b></span><span>平均留言<b>42</b></span></div>', '<div><span>Avg. Views<b>18.4K</b></span><span>Engagement<b>4.8%</b></span><span>Avg. Likes<b>936</b></span><span>Avg. Comments<b>42</b></span></div>')
       .replace('<option>台灣</option><option>日本</option><option>韓國</option><option>美國</option><option>東南亞</option>', '<option value="台灣">Taiwan</option><option value="日本">Japan</option><option value="韓國">South Korea</option><option value="美國">United States</option><option value="東南亞">Southeast Asia</option>')
       .replace('<option>NT$50,000 以下</option><option>NT$50,000–150,000</option><option>NT$150,000–300,000</option><option>NT$300,000 以上</option>', '<option value="NT$50,000 以下">Under NT$50,000</option><option value="NT$50,000–150,000">NT$50,000–150,000</option><option value="NT$150,000–300,000">NT$150,000–300,000</option><option value="NT$300,000 以上">Over NT$300,000</option>');
   } else if (locale.key === "zh-Hans") {
     html = html
-      .replace('alt="Passive Analytics 匿名內容分析介面"', 'alt="Passive Analytics 匿名内容分析界面"')
-      .replace('aria-label="YouTube 影片平均介面示意"><strong>RECENT CHANNEL PERFORMANCE</strong><div><span>平均觀看<b>18.4K</b></span><span>平均互動率<b>4.8%</b></span><span>平均讚數<b>936</b></span><span>平均留言<b>42</b></span></div>', 'aria-label="YouTube 影片平均界面示意"><strong>RECENT CHANNEL PERFORMANCE</strong><div><span>平均观看<b>18.4K</b></span><span>平均互动率<b>4.8%</b></span><span>平均点赞<b>936</b></span><span>平均评论<b>42</b></span></div>')
+      .replace('<div><span>平均觀看<b>18.4K</b></span><span>平均互動率<b>4.8%</b></span><span>平均讚數<b>936</b></span><span>平均留言<b>42</b></span></div>', '<div><span>平均观看<b>18.4K</b></span><span>平均互动率<b>4.8%</b></span><span>平均点赞<b>936</b></span><span>平均评论<b>42</b></span></div>')
       .replace('<option>台灣</option><option>日本</option><option>韓國</option><option>美國</option><option>東南亞</option>', '<option value="台灣">台湾</option><option value="日本">日本</option><option value="韓國">韩国</option><option value="美國">美国</option><option value="東南亞">东南亚</option>');
   }
 
@@ -1105,11 +1135,9 @@ const relationCopy = {
 };
 
 const serviceAlternates = (page) => [
-  `<link rel="alternate" hreflang="zh-Hant" href="${serviceUrl(page, locales[0])}">`,
-  `<link rel="alternate" hreflang="zh-Hans" href="${serviceUrl(page, locales[1])}">`,
-  `<link rel="alternate" hreflang="en" href="${serviceUrl(page, locales[2])}">`,
-  `<link rel="alternate" hreflang="x-default" href="${serviceUrl(page, rootLocale)}">`
-].join("\n  ");
+  ...localizedServiceLocales(page).map((locale) => [locale.htmlLang, serviceUrl(page, locale)]),
+  ["x-default", serviceUrl(page, rootLocale)]
+];
 
 const serviceDecisionGuide = (page, locale) => {
   const ui = serviceUi[locale.key];
@@ -1130,6 +1158,7 @@ const serviceFaqQuestions = (page, locale) => {
 };
 
 const serviceFaq = (page, locale) => {
+  if (locale.key === "ja") return tiktokJa.faq;
   const ui = serviceUi[locale.key];
   const [fitQuestion, deliverablesQuestion, prepareQuestion] = serviceFaqQuestions(page, locale);
   return [
@@ -1153,6 +1182,7 @@ const buildServiceSchema = (page, locale) => {
   const ui = serviceUi[locale.key];
   const url = serviceUrl(page, locale);
   const faqs = serviceFaq(page, locale);
+  const homeUrl = locale.key === "ja" ? locales[2].url : locale.url;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -1163,7 +1193,7 @@ const buildServiceSchema = (page, locale) => {
         name: page.name[locale.key],
         provider: { "@id": `${baseUrl}#organization` },
         serviceType: page.name.en,
-        areaServed: ["United States", "Japan", "South Korea", "Southeast Asia", "Taiwan"],
+        areaServed: locale.key === "ja" ? ["Taiwan"] : ["United States", "Japan", "South Korea", "Southeast Asia", "Taiwan"],
         description: page.description[locale.key],
         url
       },
@@ -1180,8 +1210,8 @@ const buildServiceSchema = (page, locale) => {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: ui.home, item: locale.url },
-          { "@type": "ListItem", position: 2, name: ui.services, item: `${locale.url}#services` },
+          { "@type": "ListItem", position: 1, name: ui.home, item: homeUrl },
+          { "@type": "ListItem", position: 2, name: ui.services, item: `${homeUrl}#services` },
           { "@type": "ListItem", position: 3, name: page.name[locale.key], item: url }
         ]
       }
@@ -1293,24 +1323,58 @@ const serviceProductModule = (page, locale, prefix) => {
   return `    <section class="faq"><div class="wrap"><h2>${escapeHtml(title)}</h2><div class="grid"><article class="card"><h3>${escapeHtml(cardTitle)}</h3><p>${escapeHtml(body)}</p><p style="margin-top:18px"><a class="button" href="${prefix}${productPath}" data-track-event="service_to_product_click" data-track-location="service-product-module" data-service-name="${escapeAttr(page.slug)}" data-product-name="${escapeAttr(product)}">${escapeHtml(label)}</a></p></article></div></div></section>`;
 };
 
+const tiktokResources = [
+  ["https://ads.tiktok.com/resources/help/article/placements-available-locations", "TikTok Ads Manager：各市場可用投放地區（英文）", "TikTok Ads Manager：各市场可用投放地区（英文）", "TikTok Ads Manager: available markets by account region"],
+  ["https://ads.tiktok.com/resources/help/article/spark-ads?lang=en", "Spark Ads：貼文使用與創作者授權（英文）", "Spark Ads：帖子使用与达人授权（英文）", "Spark Ads: post use and creator authorization"],
+  ["https://ads.tiktok.com/resources/help/article/tiktok-one-policies?lang=en", "TikTok One：創作者合作規範與商業內容揭露（英文）", "TikTok One：达人合作规范与商业内容披露（英文）", "TikTok One: collaboration policies and commercial disclosure"],
+  ["https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality?lang=zh-Hant-TW", "TikTok 廣告政策：廣告格式與登陸頁面（繁中）", "TikTok 广告政策：广告格式与落地页（繁中）", "TikTok Ads Policy: ad formats and landing pages (Traditional Chinese)"]
+];
+
 const renderServicePage = (page, locale) => {
   const ui = serviceUi[locale.key];
+  const japanese = locale.key === "ja";
   const url = serviceUrl(page, locale);
+  const shareImage = page.slug === tiktokSlug ? "web-assets/og-zhenguocool-project-board.webp" : socialShareImage;
   const prefix = serviceRelativePrefix(locale);
+  const contactHref = japanese ? "/en/#contact-form" : `${prefix}#contact-form`;
+  const contactAttrs = (location) => japanese ? 'hreflang="en"' : `data-track-event="service_cta_click" data-track-location="${location}"`;
+  const overview = japanese ? tiktokJa.overview : [translations[locale.key].whyThreeTitle, translations[locale.key].whyThreeBody];
   const faqs = serviceFaq(page, locale);
   const decisionGuide = serviceDecisionGuide(page, locale);
-  const comparison = serviceComparison(page, locale);
-  const relatedStudies = relatedCaseStudies(page);
+  const comparison = japanese ? null : serviceComparison(page, locale);
+  const relatedStudies = japanese ? [] : relatedCaseStudies(page);
   const productModule = serviceProductModule(page, locale, prefix);
   const serviceProductArea = productModule
     ? `${relatedStudies.length ? "\n" : "\n\n"}${productModule}${relatedStudies.length ? "\n" : ""}`
     : "\n";
-  const secondaryHref = relatedStudies.length ? "#case-studies" : `${prefix}#cases`;
-  const steps = serviceWorkflowSteps(page, locale).map(([step, body]) => `<article class="card"><h3>${escapeHtml(step)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
+  const secondaryHref = japanese ? "/ja/insights/" : relatedStudies.length ? "#case-studies" : `${prefix}#cases`;
+  const workflow = japanese ? tiktokJa.steps : serviceWorkflowSteps(page, locale);
+  const steps = workflow.map(([step, body]) => `<article class="card"><h3>${escapeHtml(step)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const faqCards = faqs.map(([question, answer]) => `<article class="card"><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("\n          ");
   const guideCards = decisionGuide.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const detailCards = (page.detailCards?.[locale.key] || []).map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
+  const tiktokResourcesSection = page.slug === tiktokSlug ? `
+    <section id="official-tiktok-resources">
+      <div class="wrap">
+        <div class="card">
+          <h2>${{ "zh-Hant": "台灣企劃可查的 TikTok 官方資源", "zh-Hans": "台湾企划可查的 TikTok 官方资源", en: "Official TikTok resources for Taiwan campaigns", ja: tiktokJa.resourceTitle }[locale.key]}</h2>
+          <ul>
+            ${tiktokResources.map(([url, traditional, simplified, english], index) => `<li><a href="${escapeAttr(url)}">${escapeHtml({ "zh-Hant": traditional, "zh-Hans": simplified, en: english, ja: tiktokJa.resourceLabels[index] }[locale.key])}</a></li>`).join("\n            ")}
+          </ul>
+        </div>
+      </div>
+    </section>` : "";
   const caseCards = relatedStudies.map((study) => `<article class="card"><h3>${escapeHtml(study.title[locale.key])}</h3><p>${escapeHtml(study.summary[locale.key])}</p><p style="margin-top:16px"><a class="button" href="${prefix}cases/${study.slug}/">${escapeHtml(caseUi[locale.key].readCase)}</a></p></article>`).join("\n          ");
+  const header = japanese ? `<header>
+    <div class="wrap nav">
+      <a class="brand" href="/en/" hreflang="en"><span>${escapeHtml(locale.label)}</span><small>${escapeHtml(ui.home)}</small></a>
+      <nav class="nav-links" aria-label="サイト案内">
+        <a href="/ja/insights/">実務ガイド</a>
+        <a href="/ja/tools/instagram-insights-passive/">データ分析ツール</a>
+        <a class="nav-cta" href="${contactHref}" hreflang="en">${escapeHtml(ui.ctaPrimary)}</a>
+      </nav>
+    </div>
+  </header>` : renderSubpageHeader(locale, prefix, { subtitle: ui.brandSmall, ctaHref: contactHref, ctaLabel: ui.ctaPrimary, active: "services" });
   return `<!DOCTYPE html>
 <html lang="${locale.htmlLang}">
 <head>
@@ -1319,13 +1383,13 @@ const renderServicePage = (page, locale) => {
   <meta name="description" content="${escapeAttr(page.description[locale.key])}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${url}">
-  ${serviceAlternates(page)}
+  ${serviceAlternates(page).map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${href}">`).join("\n  ")}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${escapeAttr(locale.label)}">
   <meta property="og:title" content="${escapeAttr(page.title[locale.key])}">
   <meta property="og:description" content="${escapeAttr(page.description[locale.key])}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${baseUrl}${socialShareImage}">
+  <meta property="og:image" content="${baseUrl}${shareImage}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(page.title[locale.key])}">
   <meta name="twitter:description" content="${escapeAttr(page.description[locale.key])}">
@@ -1339,7 +1403,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
   </style>
 </head>
 <body>
-  ${renderSubpageHeader(locale, prefix, { subtitle: ui.brandSmall, ctaHref: `${prefix}#contact-form`, ctaLabel: ui.ctaPrimary, active: "services" })}
+  ${header}
   <main>
     <section class="hero">
       <div class="wrap">
@@ -1347,7 +1411,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
         <h1>${escapeHtml(page.title[locale.key])}</h1>
         <p>${escapeHtml(page.intro[locale.key])}</p>
         <div class="actions">
-          <a class="button primary" href="${prefix}#contact-form" data-track-event="service_cta_click" data-track-location="hero">${escapeHtml(ui.ctaPrimary)}</a>
+          <a class="button primary" href="${contactHref}" ${contactAttrs("hero")}>${escapeHtml(ui.ctaPrimary)}</a>
           <a class="button" href="${secondaryHref}">${escapeHtml(ui.ctaSecondary)}</a>
         </div>
       </div>
@@ -1357,7 +1421,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
         <h2>${escapeHtml(ui.overviewTitle)}</h2>
         <div class="grid">
           <article class="card"><h3>${escapeHtml(page.name[locale.key])}</h3><p>${escapeHtml(page.description[locale.key])}</p></article>
-          <article class="card"><h3>${escapeHtml(translations[locale.key].whyThreeTitle)}</h3><p>${escapeHtml(translations[locale.key].whyThreeBody)}</p></article>
+          <article class="card"><h3>${escapeHtml(overview[0])}</h3><p>${escapeHtml(overview[1])}</p></article>
         </div>
       </div>
     </section>
@@ -1368,7 +1432,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
           ${guideCards}
         </div>
       </div>
-    </section>${detailCards ? `
+    </section>${tiktokResourcesSection}${detailCards ? `
     <section class="service-details">
       <div class="wrap">
         <h2>${escapeHtml(page.detailTitle[locale.key])}</h2>
@@ -1414,7 +1478,7 @@ ${comparison ? `<section class="service-comparison">
         <h2>${escapeHtml(ui.ctaTitle)}</h2>
         <p>${escapeHtml(ui.ctaBody)}</p>
         <div class="actions">
-          <a class="button primary" href="${prefix}#contact-form" data-track-event="service_cta_click" data-track-location="final">${escapeHtml(ui.ctaPrimary)}</a>
+          <a class="button primary" href="${contactHref}" ${contactAttrs("final")}>${escapeHtml(ui.ctaPrimary)}</a>
           <a class="button" href="${secondaryHref}">${escapeHtml(ui.ctaSecondary)}</a>
         </div>
       </div>
@@ -2025,7 +2089,7 @@ for (const page of servicePages) {
   const rootDir = path.join(root, "services", page.slug);
   fs.mkdirSync(rootDir, { recursive: true });
   fs.writeFileSync(path.join(rootDir, "index.html"), renderServicePage(page, rootLocale));
-  for (const locale of locales) {
+  for (const locale of localizedServiceLocales(page)) {
     const dir = path.join(root, locale.dir, "services", page.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), renderServicePage(page, locale));
@@ -2070,23 +2134,8 @@ for (const locale of locales) {
 }
 
 const sitemapItems = [...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
-sitemapItems.push({
-  loc: baseUrl,
-  priority: "1.0",
-  alternates: [
-    ...locales.map((locale) => [locale.htmlLang, locale.url]),
-    ["x-default", baseUrl]
-  ]
-});
-for (const locale of locales) {
-  sitemapItems.push({
-    loc: locale.url,
-    priority: "0.9",
-    alternates: [
-      ...locales.map((altLocale) => [altLocale.htmlLang, altLocale.url]),
-      ["x-default", baseUrl]
-    ]
-  });
+for (const locale of allLocales) {
+  sitemapItems.push({ loc: locale.url, priority: locale.isRoot ? "1.0" : "0.9", alternates: homeAlternates });
 }
 const careerSitemapAlternates = [
   ["zh-Hant", careerUrl(locales[0])],
@@ -2096,12 +2145,9 @@ const careerSitemapAlternates = [
 ];
 for (const locale of allLocales) sitemapItems.push({ loc: careerUrl(locale), priority: locale.isRoot ? "0.65" : "0.6", alternates: careerSitemapAlternates });
 for (const page of servicePages) {
-  const alternates = [
-    ...locales.map((locale) => [locale.htmlLang, serviceUrl(page, locale)]),
-    ["x-default", serviceUrl(page, rootLocale)]
-  ];
+  const alternates = serviceAlternates(page);
   sitemapItems.push({ loc: serviceUrl(page, rootLocale), priority: "0.86", alternates });
-  for (const locale of locales) {
+  for (const locale of localizedServiceLocales(page)) {
     sitemapItems.push({ loc: serviceUrl(page, locale), priority: "0.82", alternates });
   }
 }
@@ -2189,4 +2235,4 @@ fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}sitemap.xml\n`;
 fs.writeFileSync(path.join(root, "robots.txt"), robots);
 
-console.log(`Built ${locales.length} locale pages, ${servicePages.length * allLocales.length} service pages, ${caseStudies.length * allLocales.length} case pages, ${seoPhaseOnePages.length * seoLocales.length} phase-one SEO pages, thank-you pages, sitemap.xml, robots.txt, and shared GA4 tracking`);
+console.log(`Built ${locales.length} locale pages, ${servicePages.reduce((count, page) => count + 1 + localizedServiceLocales(page).length, 0)} service pages, ${caseStudies.length * allLocales.length} case pages, ${seoPhaseOnePages.length * seoLocales.length} phase-one SEO pages, thank-you pages, sitemap.xml, robots.txt, and shared GA4 tracking`);

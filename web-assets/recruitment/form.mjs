@@ -1,7 +1,12 @@
 import {fields,validate,policyVersion} from './contract.mjs';
 const $=s=>document.querySelector(s),form=$('#creator-form'),button=form.querySelector('[type=submit]'),status=$('#form-status');
 const menu=$('#recruit-menu');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));$('#recruit-nav').classList.toggle('open',open);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');$('#recruit-nav').classList.remove('open');}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||menu.getAttribute('aria-expanded')!=='true')return;
+ menu.setAttribute('aria-expanded','false');
+ $('#recruit-nav').classList.remove('open');
+ menu.focus();
+});
 let config,widget,token='',busy=false,submitted=false,requestId=crypto.randomUUID(),startedTracking=false,lastFailure='';
 const track=(name)=>{if(typeof window.zgTrack==='function')void window.zgTrack(name,{form_id:'tw_creator_recruitment'});};
 form.addEventListener('input',()=>{if(!startedTracking){startedTracking=true;track('recruitment_form_start');}});

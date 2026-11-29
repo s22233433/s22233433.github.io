@@ -7,12 +7,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const slug = "taiwan-influencer-marketing";
 const baseline = {
-  "index.html": "8d6f41da18c6653576182c6533b02cb100913e9e9300f6c3ed83383ecb850cbe",
-  "zh-tw/index.html": "465d4d1ca7582ae0ac4e2794e971979e884a7fc30bf3e3e504c7a72f451f5532",
-  "zh-cn/index.html": "fee7812b164ee16a0a21e6c273d051dd6b0f921a4d1701a4d92b941abf896851",
-  "en/index.html": "578f853d0c3eeb8a2601073d8c665400e5ffca51c45bce15df28eebfc6d6a29e"
+  "index.html": "6b55060bf8d517f81921c6f24f7a56612860cf01018533c1ed70b6b9fc4d59db",
+  "zh-tw/index.html": "3f62d703a5c598196f169162c2333140375ebb75f7f1927306f7720d6cbdccce",
+  "zh-cn/index.html": "d6eb6162d33b805811400a3d30dd81bfe7c67ddb078ecbb4bdd05d31af9e14de",
+  "en/index.html": "429639beaf483bffc340a9e8ea71fe23ee94b4bd465d99a54b0a397b3d2216d1"
 };
-// Approved V2 homepage hashes.
+// V2 homepage hashes after the A3-Part 1 source and generated output update.
 for (const [file, hash] of Object.entries(baseline)) {
   assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, `${file} must remain unchanged`);
 }
@@ -44,4 +44,4 @@ for (const prefix of ["", "zh-cn/", "en/"]) {
   assert.ok(!html.includes("korea-kol-goodme"), "Do not present Korean audience work as Taiwan proof");
   assert.equal((html.match(/data-track-location="taiwan-service-case"/g) || []).length, 2);
 }
-console.log("Taiwan market contract: pass (3 routes, 4 unchanged homepages, contextual links and real form anchors)");
+console.log("Taiwan market contract: pass (3 routes, 4 pinned V2 homepages, contextual links and real form anchors)");

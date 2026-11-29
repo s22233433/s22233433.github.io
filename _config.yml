@@ -1,0 +1,13 @@
+# Exclude internal test, tooling, docs, and worker source files from GitHub Pages (Jekyll) builds
+exclude:
+  - tests
+  - tools
+  - docs
+  - workers
+  - artifacts
+  - migrations
+  - .wrangler
+  - .github
+  - wrangler.toml
+  - .assetsignore
+  - README.md
