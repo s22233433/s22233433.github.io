@@ -47,7 +47,7 @@ function update(){
  box.append(make('p',note+d.mix.who+(d.license?'':' 媒體預留僅用於自有素材。'),'tc-small'));
 }
 function readText(){
- const t=el.brief.value.normalize('NFKC').replaceAll(',','').replaceAll('，','').trim();
+ const t=el.brief.value.normalize('NFKC').replace(/(\d),(?=\d{3}(?:[^0-9]|$))/g,'$1').trim();
  if(!t){el.brief.focus();$('tc-note').textContent='可直接選擇下方條件，或先寫一句想推廣的內容。';return}
  const changed=[];
  function assign(k,rules){

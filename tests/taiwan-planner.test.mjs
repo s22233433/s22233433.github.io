@@ -23,7 +23,12 @@ test('bounded non-personalized AI requests and daily allowance',async()=>{
  assert.equal((await post(valid,'https://example.com')).status,403);
  for(const bad of [{email:'a@example.com'},{sector:'__proto__'},{area:98},{goal:'anything'},{style:-1},{area:[]},{channel:'0'}])assert.equal((await post({...valid,...bad})).status,400);
  assert.equal(calls,0);
- for(let i=1;i<=32;i++)assert.equal((await (await post(valid)).json()).ideas.length,3);
+ for(let i=1;i<=32;i++){
+  const ideas=(await (await post(valid)).json()).ideas;
+  assert.equal(ideas.length,3);
+  assert.match(ideas[0],/在櫃檯.*開場口白/);
+  assert.match(ideas[2],/最近分店的地圖/);
+ }
  assert.equal((await post(valid)).status,429);assert.equal(calls,32);
  assert.equal(readIdeas({response:'<script>bad</script>'}),null);
  db.close()
