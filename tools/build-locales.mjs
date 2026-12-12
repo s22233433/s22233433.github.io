@@ -1,3 +1,5 @@
+import { twCopy, stripTw, decorateHome, addService } from './tw-campaign.mjs';
+import { writeSeasonal } from './tw-seasonal.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { seoEvidence, seoPhaseOnePages } from "./seo-phase-one-content.mjs";
@@ -13,7 +15,7 @@ const analyticsAssetVersion = "20260811-1";
 const sourcePath = path.join(root, "index.html");
 const baseUrl = "https://zhenguocool.com/";
 const socialShareImage = "web-assets/og-zhenguocool-campaign-plan.webp";
-const source = fs.readFileSync(sourcePath, "utf8");
+const source = stripTw(fs.readFileSync(sourcePath, "utf8"));
 
 const rootLocale = { key: "zh-Hant", dir: "", htmlLang: "zh-Hant", url: baseUrl, label: "榛菓行銷", isRoot: true };
 const locales = [
@@ -977,7 +979,10 @@ const setLanguageLinks = (html, locale, isRoot = false) => html
 const renderHomePage = (locale, isRoot = false) => {
   const translation = translations[locale.key];
   if (!translation) throw new Error(`Missing copy for ${locale.key}`);
-  const copy = locale.dir === "zh-tw" ? { ...translation, ...taiwanHomeMeta } : translation;
+  const copy = locale.key === "zh-Hant" ? { ...translation, ...twCopy,
+    metaTitle: isRoot ? "榛菓行銷｜台灣 KOL、KOC 網紅合作與行銷預算試算" : "台灣網紅行銷｜新品上市、門市導客與產品實測｜榛菓行銷",
+    metaDescription: isRoot ? "榛菓行銷協助台灣品牌挑選 KOL 與 KOC，規劃短影音、門市體驗和新品推廣。免費試算預算，帶著企劃詢問人選與執行報價。" : "想在台灣推新品、帶動門市來客或安排產品實測？查看在地案例、免費比較三種預算配置，取得 KOL／KOC 合作方向與短影音題材。"
+  } : translation;
 
   let html = source;
   html = html
@@ -1023,7 +1028,7 @@ const renderHomePage = (locale, isRoot = false) => {
       .replace(/(src|href)="web-assets\//g, '$1="../web-assets/')
       .replace(/srcset="web-assets\/home-modern-liming-640\.webp 640w, web-assets\/home-modern-liming-1200\.webp 1200w"/g, 'srcset="../web-assets/home-modern-liming-640.webp 640w, ../web-assets/home-modern-liming-1200.webp 1200w"');
   }
-  return html;
+  return locale.key === "zh-Hant" ? decorateHome(html) : html;
 };
 
 const serviceUrl = (page, locale) => locale.isRoot
@@ -2090,11 +2095,11 @@ for (const locale of locales) {
 for (const page of servicePages) {
   const rootDir = path.join(root, "services", page.slug);
   fs.mkdirSync(rootDir, { recursive: true });
-  fs.writeFileSync(path.join(rootDir, "index.html"), renderServicePage(page, rootLocale));
+  fs.writeFileSync(path.join(rootDir, "index.html"), addService(renderServicePage(page, rootLocale), page.slug, rootLocale));
   for (const locale of localizedServiceLocales(page)) {
     const dir = path.join(root, locale.dir, "services", page.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), renderServicePage(page, locale));
+    fs.writeFileSync(path.join(dir, "index.html"), addService(renderServicePage(page, locale), page.slug, locale));
   }
 }
 
@@ -2116,7 +2121,7 @@ for (const page of seoPhaseOnePages) {
       ? path.join(root, directory, page.slug)
       : path.join(root, locale.dir, directory, page.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), renderSeoPage(page, locale));
+    fs.writeFileSync(path.join(dir, "index.html"), addService(renderSeoPage(page, locale), page.slug, locale));
   }
 }
 
@@ -2135,7 +2140,7 @@ for (const locale of locales) {
   fs.writeFileSync(path.join(dir, "index.html"), renderThankYouPage(locale));
 }
 
-const sitemapItems = [...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
+const sitemapItems = [...writeSeasonal(fs, path, root, analyticsAssetVersion), ...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
 for (const locale of allLocales) {
   sitemapItems.push({ loc: locale.url, priority: locale.isRoot ? "1.0" : "0.9", alternates: homeAlternates });
 }

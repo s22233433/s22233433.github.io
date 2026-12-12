@@ -7,12 +7,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const slug = "taiwan-influencer-marketing";
 const baseline = {
-  "index.html": "458beeaf27c3a323dd8a929c922af3b9a2af0af2d01926c3570af3b823d3c6e7",
-  "zh-tw/index.html": "5361fb0ea800d49048f0e727e7156d52318384fc44be3cd234044e2bca550480",
+  "index.html": "57af735bef1c7a54b83873fe76ca278549f16a3f965d27594f71f3f6a0580e99",
+  "zh-tw/index.html": "c904806ed90ea0dabadec5c1585b59e039ad66deb7907bf7e9367c351b5cc351",
   "zh-cn/index.html": "073a0e2b546abf97a70a56df18f6efe5b764bdf66d2e18223436562a88424363",
   "en/index.html": "dd94a748fd278786433a578395e765d1c1db99f32caa21c971523bc50efa247b"
 };
-// Accepted Plan B homepage output from commit 64b0f2d.
+// Traditional Chinese acquisition pages, original Plan B pricing and unchanged EN/ZH-CN pages.
 for (const [file, hash] of Object.entries(baseline)) {
   assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, `${file} must remain unchanged`);
 }

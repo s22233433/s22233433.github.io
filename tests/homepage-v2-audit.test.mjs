@@ -839,6 +839,10 @@ test("Chromium at 320px and 390px: rendered assets, menus, denied storage and si
       await email.fill("invalid@example");
       assert.equal(await email.evaluate((el) => el.validity.patternMismatch), true);
       await email.fill("test@example.com");
+      if (route === "/" || route === "/zh-tw/") {
+        assert.equal(await target.inputValue(), "台灣");
+        await target.selectOption({index:0});
+      }
       assert.equal(await target.evaluate((el) => el.validity.valueMissing), true);
       const before = contactPosts;
       await submit.click();

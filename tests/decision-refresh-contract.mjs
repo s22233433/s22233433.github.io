@@ -4,7 +4,8 @@ import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
-const baseline='a4edbe2531c183658a1d7f45dca8a6274745a232';
+// Compare metadata and existing destinations with the last live site before the TW planner.
+const baseline='0c5faf0ce4465af1fc2931801419b5b3f251b024';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const old=f=>execFileSync('git',['show',`${baseline}:${f}`],{cwd:root,encoding:'utf8'});
 const cases=['camay-curling-iron','liming-weiquan-cheer','korea-kol-goodme'];
@@ -39,7 +40,12 @@ for(const f of targets){
   assert.match(html,/"dateModified": "2026-09-06"/);
  }
 }
-for(const f of ['index.html','zh-tw/index.html','zh-cn/index.html','en/index.html','web-assets/analytics.js','web-assets/analytics-config.js'])assert.equal(read(f),old(f),`Frozen ${f}`);
+// The new homepages have exact output checks in taiwan-market-contract.mjs.
+for(const f of ['index.html','zh-tw/index.html']){
+ const price=html=>html.match(/<section id="pricing">[\s\S]*?<\/section>/)?.[0];
+ assert.ok(price(read(f)));assert.equal(price(read(f)),price(old(f)),'Preserve Plan B prices');
+}
+for(const f of ['zh-cn/index.html','en/index.html','web-assets/analytics.js','web-assets/analytics-config.js'])assert.equal(read(f),old(f),`Frozen ${f}`);
 // Public tools now add their own explicitly tested routes; preserve every prior URL block.
 for(const block of old('sitemap.xml').match(/  <url>[\s\S]*?<\/url>/g))assert.ok(read('sitemap.xml').includes(block),'Preserve existing sitemap entries');
 // Clipboard success and denied-permission fallback both preserve the original text.

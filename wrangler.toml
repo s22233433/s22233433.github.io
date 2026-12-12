@@ -36,3 +36,9 @@ service = "zhenguocool-creator-recruitment"
 [[env.production.services]]
 binding = "CREATOR_RECRUITMENT"
 service = "zhenguocool-creator-recruitment"
+
+[ai]
+binding = "AI"
+
+[env.production.ai]
+binding = "AI"
