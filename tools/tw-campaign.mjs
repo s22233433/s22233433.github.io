@@ -101,5 +101,5 @@ export function serviceModule(slug){
 }
 export function addService(html,slug,locale){
  if(locale.key!=='zh-Hant'||!campaignServices[slug])return html;
- return html.replace('</head>',`<link rel="stylesheet" href="${asset}planner.css"></head>`).replace(/(<section class="hero">[\s\S]*?<\/section>)/,m=>m+serviceModule(slug));
+ return html.replace('<link rel="stylesheet" href="/web-assets/subpage.css">',m=>`<link rel="stylesheet" href="${asset}planner.css">`+m).replace(/(<section class="hero">[\s\S]*?<\/section>)/,m=>m+serviceModule(slug));
 }

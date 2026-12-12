@@ -1,3 +1,4 @@
+import {subpageAssets, serviceHeading} from './subpage-layout.mjs';
 import {sectors} from '../web-assets/tw-campaign/catalog.js';
 import {serviceModule} from './tw-campaign.mjs';
 const angles = {
@@ -16,7 +17,7 @@ const angles = {
    ask:'請先準備主推盒型、企業客製條件、可配送地區與最後接單日。若還沒確定走企業或家庭客群，可以先比較兩版內容方向。',related:'/insights/taiwan-influencer-campaign-brief-checklist/',text:'品牌需求準備清單'
  }
 };
-export function writeSeasonal(fs,path,root,version){
+export function writeSeasonal(fs,path,root,version,header){
  return Object.entries(angles).map(([id,a])=>{
  const s=sectors[id],loc=`https://zhenguocool.com/services/${s.slug}/`;
  const dir=path.join(root,'services',s.slug);
@@ -28,13 +29,13 @@ export function writeSeasonal(fs,path,root,version){
 <meta property="og:title" content="${s.title}｜榛菓行銷"><meta property="og:description" content="${a.intro}"><meta property="og:type" content="website"><meta property="og:url" content="${loc}"><meta property="og:image" content="https://zhenguocool.com/web-assets/og-zhenguocool-campaign-plan.webp">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="stylesheet" href="/web-assets/tw-campaign/planner.css">
-<script src="/web-assets/analytics-config.js?v=${version}" defer></script><script src="/web-assets/analytics.js?v=${version}" defer></script></head>
-<body class="tc-season"><header><nav class="wrap"><a href="/zh-tw/">榛菓行銷</a><a href="/zh-tw/#contact-form" data-track-event="service_cta_click" data-track-location="nav">詢問合作 ↗</a></nav></header>
-<main><section class="tc-cover"><div class="wrap"><div class="tc-eyebrow">TAIWAN　/　${s.name}</div><h1>${s.title}</h1><p>${a.intro}</p><a class="tc-primary" href="/zh-tw/?industry=${id}&amp;goal=${id==='drink'?'store':'launch'}#tw-plan" data-track-event="tw_planner_click" data-track-location="hero">規劃我的合作預算 →</a></div></section>
+<script src="/web-assets/analytics-config.js?v=${version}" defer></script><script src="/web-assets/analytics.js?v=${version}" defer></script>${subpageAssets}</head>
+<body class="tc-season">${header}
+<main><section class="tc-cover"><div class="wrap"><div class="tc-eyebrow">TAIWAN　/　${s.name}</div><h1>${serviceHeading(s.title)}</h1><p>${a.intro}</p><a class="tc-primary" href="/zh-tw/?industry=${id}&amp;goal=${id==='drink'?'store':'launch'}#tw-plan" data-track-event="tw_planner_click" data-track-location="hero">規劃我的合作預算 →</a></div></section>
 <section class="wrap tc-steps"><h2>合作如何安排？</h2>${a.steps.map(([title,body],i)=>`<article><h3>0${i+1}　${title}</h3><p>${body}</p></article>`).join('')}</section>
 ${serviceModule(s.slug)}
 <section class="wrap tc-steps"><h2>開始前要準備什麼？</h2><p>${a.ask}</p><a class="tc-primary" href="/zh-tw/?industry=${id}#contact-form" data-track-event="service_cta_click" data-track-location="final">詢問合作時程 →</a><p><a href="${a.related}">${a.text}</a>　·　<a href="/services/food-influencer-marketing/">食品行銷服務</a></p></section></main>
-<footer class="wrap">© 榛菓行銷有限公司　ZhenguoCool</footer></body></html>`);
+<footer class="wrap">© 2026 榛菓行銷 / ZhenguoCool. All Rights Reserved.</footer></body></html>`);
  return {loc,priority:'0.78',alternates:[]};
  });
 }

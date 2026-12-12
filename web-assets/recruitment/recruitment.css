@@ -6,3 +6,44 @@
 @media(max-width:1100px){.recruit-page #recruit-menu{display:block;background:transparent;border:1px solid #b6bdb7;border-radius:4px;padding:9px 13px;font:inherit;color:#14213d}.recruit-page header .nav{position:relative;min-height:70px;flex-direction:row;align-items:center}.recruit-page header #recruit-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fbfaf6;padding:20px;box-shadow:0 16px 25px #0002}.recruit-page header #recruit-nav.open{display:block}.recruit-page header nav{display:flex;flex-wrap:wrap;gap:20px}.recruit-page .lang-switch{margin-top:18px}.recruit-page .lang-switch a{display:block!important}.studio-ring{width:330px;height:330px}.resource-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.recruit-page section{padding:54px 0}.recruit-page .wrap{width:calc(100% - 36px)}.recruit-page .recruit-hero{padding:48px 0 35px}.hero-grid,.split{grid-template-columns:1fr;gap:30px}.recruit-page h1{font-size:clamp(46px,12vw,72px)}.recruit-page .hero-copy h2{font-size:23px}.recruit-actions{gap:15px}.recruit-button{padding:16px 18px}.studio-art{min-height:400px}.studio-phone{width:205px;margin-top:20px;min-height:335px;padding:12px}.studio-phone svg{height:180px}.studio-ring{width:280px;height:280px;top:0}.studio-caption{font-size:12px}.creator-grid{grid-template-columns:1fr;gap:12px;margin-top:24px}.creator-card{padding:22px}.creator-card>span{margin-bottom:12px}.creator-card:last-child{grid-column:auto}.eligibility{grid-template-columns:1fr;gap:5px}.resource-grid{gap:20px}.resource-grid article{padding-top:15px}.resource-mark{margin-bottom:12px}.recruit-timeline{grid-template-columns:1fr;gap:0}.recruit-timeline li{display:flex;align-items:center;gap:22px;padding:18px 0}.recruit-timeline b{font-size:30px;margin:0}.recruit-fields{grid-template-columns:1fr}.recruit-page form{padding:24px 18px}.form-section>legend{font-size:20px}.choice-options label{font-size:13px!important}.review-banner{justify-content:flex-start;gap:3px}.form-heading h2 br{display:none}.faq-section summary{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Shared brand navigation with the campaign illustration kept intact. */
+.recruit-page{--night:#171917;--soft:#fff9eb;--accent:#f1ca67;--dim:#d0d4c7}
+.recruit-page header,.recruit-page footer{background:var(--night);border-color:#50554a;color:var(--soft);backdrop-filter:none}
+.recruit-page header .nav{min-height:76px;padding-block:0;align-items:center}
+.recruit-page header .brand,.recruit-page header nav a{color:var(--soft);text-decoration:none}
+.recruit-page header .brand{font-size:22px;line-height:1.18;letter-spacing:-.03em}
+.recruit-page header .brand small{color:var(--dim);font-size:11px;font-weight:500;letter-spacing:.04em}
+.recruit-page header nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:650;color:var(--dim)}
+.recruit-page header nav .nav-cta,.recruit-page .recruit-button{border-radius:7px;background:var(--accent);color:var(--night);justify-content:center}
+.recruit-page header nav .nav-cta:hover,.recruit-page .recruit-button:hover{background:#ffdd86;color:var(--night)}
+.recruit-page header .lang-switch{background:#252822;border:1px solid #50554a;border-radius:7px}
+.recruit-page header .lang-switch a{color:var(--soft);padding:13px 10px}
+.recruit-page header .lang-switch a:hover{color:var(--accent)}
+.recruit-page .recruit-hero{background:radial-gradient(ellipse at 85% 25%,#31483c 0,transparent 58%),var(--night)}
+.recruit-page h1,.recruit-page h2{text-wrap:balance;line-height:1.24}
+.recruit-page :is(input,select,textarea):not([type=checkbox],[type=radio]){font-size:16px}
+.recruit-page .studio-ring{width:min(98%,410px);height:auto;aspect-ratio:1}
+.recruit-page footer [data-creator-recruitment-entry]{max-width:1160px;width:calc(100% - 40px);margin:10px auto 0;font-size:13px}
+.recruit-page footer a{color:var(--dim)}
+@media(max-width:1100px){
+ .recruit-page header .nav{min-height:68px}
+ .recruit-page #recruit-menu{min-height:44px;border-color:#50554a;color:var(--soft);border-radius:7px;background:#252822;padding:0 14px;font-size:14px;font-weight:650;line-height:1.4}
+ .recruit-page header #recruit-nav{padding:15px;background:#252822;border:1px solid #50554a;max-height:calc(100dvh - 84px);overflow:auto;border-radius:0 0 12px 12px}
+ .recruit-page header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .recruit-page header nav a{padding:8px 12px;line-height:1.45;white-space:normal}
+ .recruit-page header nav .nav-cta{grid-column:1/-1}
+}
+@media(max-width:900px){
+ .recruit-page .hero-grid,.recruit-page .split{grid-template-columns:minmax(0,1fr);gap:28px}
+ .recruit-page .studio-art{width:min(100%,480px);justify-self:center}
+ .recruit-page h1{font-size:clamp(37px,10.5vw,62px)}
+ .recruit-page header .brand{font-size:20px}
+}
+@media(max-width:370px){
+ .recruit-page header .brand small{display:none}
+ .recruit-page .studio-phone{transform:rotate(4deg)}
+}
+.recruit-page .nav .brand{min-height:44px;justify-content:center}
+.recruit-page .studio-ring{transform:translateX(-50%);width:min(96%,410px)}
+@media(max-width:1100px){.recruit-page .recruit-hero{padding-block:42px 36px}}

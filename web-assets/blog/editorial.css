@@ -71,3 +71,62 @@ main [hidden]{display:none!important}
 .site-header :focus-visible{outline-color:var(--gold)}
 .categories button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--gold);font-weight:750}
 @media(max-width:600px){.site-header{width:100%;padding:14px 18px}}
+
+/* Journal navigation follows the marketing site's type and touch rhythm. */
+.site-header{min-height:76px;padding:10px max(18px,calc((100% - 1160px)/2));gap:14px}
+.site-header .wordmark{font-size:22px;letter-spacing:-.02em;line-height:1.16}
+.site-header .wordmark small{letter-spacing:.12em;font:500 10px/1.3 Menlo,monospace}
+.site-header .header-links{flex-direction:row;align-items:center;gap:24px;min-width:0}
+.site-header .header-links nav{gap:18px;max-width:none;align-items:center}
+.site-header .header-links a,.site-header .blog-language span{display:inline-flex;min-height:44px;align-items:center;justify-content:center;line-height:1.35;text-decoration:none}
+.site-header .header-links .blog-language{border:1px solid var(--night-edge);border-radius:7px;padding:2px;gap:2px;flex-wrap:nowrap}
+.site-header .blog-language :is(a,span){padding-inline:10px;min-height:40px;border-radius:5px;font-size:13px;white-space:nowrap}
+.site-header .blog-language [aria-current]{background:var(--gold);color:var(--night);font-weight:750}
+.site-header .blog-language a:hover{color:var(--gold);background:#30342e}
+.article-heading :is(p,h1),.journal-intro :is(p,h1),.post-card h2{text-wrap:pretty;overflow-wrap:anywhere}
+.article-heading h1,.journal-intro h1,.post-card h2{text-wrap:balance}
+.locale-ja .article-heading h1,.locale-ja .journal-intro h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.38;line-break:strict}
+.locale-zh-CN .article-heading h1,.locale-zh-CN .journal-intro h1{font-family:"Songti SC","Noto Serif SC",serif}
+.hybrid-wordmark small{color:#505a46}
+.bar{background:#91a084}
+@media(max-width:850px){
+  .site-header{flex-wrap:wrap;align-items:center;padding-block:13px 8px;gap:6px}
+  .site-header .wordmark{font-size:21px}
+  .site-header .wordmark small{display:none}
+  .site-header .header-links{width:100%;gap:8px;justify-content:space-between;flex-wrap:wrap}
+  .site-header .header-links nav{gap:12px;font-size:13px}
+  .site-header .header-links nav:first-child{max-width:none}
+  .site-header .header-links .blog-language{gap:1px;padding:1px}
+  .site-header .header-links .blog-language :is(a,span){min-width:34px;padding-inline:5px;min-height:36px}
+  .site-header .header-links nav:first-child a{min-height:38px}
+  .article-heading h1{font-size:clamp(29px,8vw,42px);line-height:1.32}
+  .locale-en .article-heading h1{line-height:1.16}
+  .article-heading .eyebrow{line-height:1.6}
+  .article-heading :is(p,.meta){overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .site-header .header-links nav:first-child{gap:10px;font-size:12px}
+  .site-header .header-links .blog-language{max-width:100%}
+  .site-header .header-links .blog-language :is(a,span){font-size:12px}
+}
+@media(max-width:365px){
+  .site-header{position:relative}
+  .site-header .header-links{gap:4px}
+}
+.site-header .wordmark{display:grid;grid-template-columns:max-content max-content;align-content:center;min-height:40px}
+.site-header .wordmark small{grid-column:1/-1}
+.contents a{display:flex;align-items:center;min-height:35px;line-height:1.5;padding-block:6px}
+.bar span{color:var(--ink);background:var(--paper)}
+@media(max-width:600px){
+ .site-header .wordmark{min-height:32px}
+ .site-header .header-links{column-gap:10px}
+ .site-header .header-links .blog-language{margin-left:auto}
+}
+@media(max-width:365px){
+ .site-header{padding:8px 16px 9px}
+ .site-header .header-links nav:first-child{gap:8px}
+ .site-header .header-links .blog-language{gap:0}
+ .site-header .header-links .blog-language :is(a,span){min-width:30px;min-height:34px;padding-inline:4px}
+}
+.locale-en .site-header .wordmark>span{margin-inline-start:.2em}
+.site-footer nav a{display:inline-flex;align-items:center;min-height:40px}

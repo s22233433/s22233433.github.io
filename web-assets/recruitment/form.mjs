@@ -2,10 +2,13 @@ import {fields,validate,isSocialUrl,policyVersion} from './contract.mjs';
 const $=s=>document.querySelector(s),form=$('#creator-form'),button=form.querySelector('[type=submit]'),status=$('#form-status');
 const retry=$('#retry-config');
 const menu=$('#recruit-menu');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));$('#recruit-nav').classList.toggle('open',open);});
+const closeMenu=()=>{menu.setAttribute('aria-expanded','false');$('#recruit-nav').classList.remove('open');};
+document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('header a'))closeMenu()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))closeMenu()});
+matchMedia('(max-width:1100px)').addEventListener('change',closeMenu);
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||menu.getAttribute('aria-expanded')!=='true')return;
- menu.setAttribute('aria-expanded','false');
- $('#recruit-nav').classList.remove('open');
+ closeMenu();
  menu.focus();
 });
 let config,widget,token='',busy=false,submitted=false,requestId=crypto.randomUUID(),startedTracking=false,lastFailure='';

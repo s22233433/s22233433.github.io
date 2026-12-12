@@ -689,3 +689,31 @@ footer {
   .image-card,
   .prompt-shell { box-shadow: none; break-inside: avoid; }
 }
+
+/* Match the public site while leaving teaching illustrations and print content intact. */
+@media screen {
+  .course-page {
+    --ink:#182d26;--muted:#47594e;--paper:#f7f4eb;--panel:#fffdf7;--panel-soft:#e9eee4;
+    --line:#d9d4c5;--blue:#345947;--blue-strong:#244f3b;--lavender:#ede9dd;
+    --lavender-strong:#486d53;--radius:12px;--shadow:0 12px 36px rgba(23,25,23,.06);
+    background:var(--paper);line-height:1.75;
+  }
+  .course-page::before,.course-page header::after{display:none}
+  .course-page .course-progress{background:#d9d4c5}
+  .course-page .course-progress span{background:#395c4b}
+  .course-page main{padding-top:22px}
+  .course-page header{border-radius:14px;color:#fff9eb;background:#171917;border-color:#50554a;align-items:center}
+  .course-page header .kicker{color:#f1ca67;font-size:13px;letter-spacing:.1em}
+  .course-page header :is(.intro,div>p:not(.kicker)){color:#d0d4c7}
+  .course-page header h1{font:700 clamp(31px,4.2vw,56px)/1.25 "Songti TC","Noto Serif TC",serif;text-wrap:balance}
+  .course-page header :is(.hero-visual,.hero-figure,figure){color:var(--ink)}
+  .course-page :is(p,li,figcaption,.course-overview span){word-break:normal;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+  .course-page h2,.course-page h3{line-height:1.34;text-wrap:balance}
+  .course-page .summary-card{background:#edf1e8}
+  .tools-index .card,.course-page .lesson-nav a{border-color:var(--line);background:var(--panel)}
+  .tools-index .card:hover,.course-page .lesson-nav a:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+  .tools-index .card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .tools-index .card .tag{align-self:flex-start;margin-top:auto}
+  .tools-index .card p{font-weight:500;line-height:1.72}
+  .course-page .tag{border-radius:6px}
+}

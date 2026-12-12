@@ -1,3 +1,4 @@
+import {subpageAssets, serviceHeading, languageNav} from './subpage-layout.mjs';
 import { twCopy, stripTw, decorateHome, addService } from './tw-campaign.mjs';
 import { writeSeasonal } from './tw-seasonal.mjs';
 import fs from "node:fs";
@@ -748,7 +749,7 @@ const serviceUi = {
     home: "首頁",
     services: "服務",
     brandSmall: "海內外創作者行銷專案團隊",
-    eyebrow: "Creator Marketing Project Management",
+    eyebrow: "創作者行銷服務",
     overviewTitle: "服務介紹",
     decisionTitle: "合作判斷與交付",
     decisionFitTitle: "這個服務適合什麼情況？",
@@ -772,7 +773,7 @@ const serviceUi = {
     home: "首页",
     services: "服务",
     brandSmall: "海内外创作者营销项目团队",
-    eyebrow: "Creator Marketing Project Management",
+    eyebrow: "创作者营销服务",
     overviewTitle: "服务介绍",
     decisionTitle: "合作判断与交付",
     decisionFitTitle: "这项服务适合什么情况？",
@@ -1243,7 +1244,7 @@ const renderSubpageHeader = (locale, prefix, { subtitle, ctaHref, ctaLabel, ctaA
         <a href="${homeHref}#services"${ariaCur("services")}>${escapeHtml(nav.services)}</a>
         <a href="${homeHref}#cases"${ariaCur("cases")}>${escapeHtml(nav.cases)}</a>
         <a href="${insightsHref}"${ariaCur("guides")}>${escapeHtml(nav.guides)}</a>
-        <a href="/tools/">${escapeHtml(nav.products)}</a>
+        <a href="/tools/" hreflang="zh-Hant">${escapeHtml(nav.products)}${locale.key === "en" ? " (ZH)" : locale.key === "zh-Hans" ? "（繁中）" : ""}</a>
         <a href="${careersHref}"${ariaCur("careers")}>${escapeHtml(nav.careers)}</a>
         <a class="nav-cta" href="${ctaHref}"${ctaAttrs}>${escapeHtml(ctaLabel)}</a>
       </nav>
@@ -1407,6 +1408,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
   </script>
   <style>${serviceCss}
   </style>
+  ${subpageAssets}
 </head>
 <body>
   ${header}
@@ -1414,7 +1416,7 @@ ${JSON.stringify(buildServiceSchema(page, locale), null, 2)}
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow">${escapeHtml(ui.eyebrow)}</span>
-        <h1>${escapeHtml(page.title[locale.key])}</h1>
+        <h1>${serviceHeading(escapeHtml(page.title[locale.key]))}</h1>
         <p>${escapeHtml(page.intro[locale.key])}</p>
         <div class="actions">
           <a class="button primary" href="${contactHref}" ${contactAttrs("hero")}>${escapeHtml(ui.ctaPrimary)}</a>
@@ -1490,7 +1492,7 @@ ${comparison ? `<section class="service-comparison">
       </div>
     </section>
   </main>
-  <footer><div class="wrap">© 2026 ${escapeHtml(locale.label)} / ZHENGUOCool. All Rights Reserved.</div></footer>
+  <footer><div class="wrap">${languageNav(locale,localizedServiceLocales(page),target=>serviceUrl(page,target))}<p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
 </body>
 </html>
 `;
@@ -1599,6 +1601,7 @@ ${JSON.stringify(buildCaseSchema(study, locale), null, 2)}
     .case-image { width:100%; max-width:760px; margin-top:32px; border:1px solid var(--night-edge); border-radius:8px; background:var(--night-raised); }
     .case-summary { max-width:780px; color:var(--night-muted); font-size:clamp(16px, 1.55vw, 20px); }${caseDetailCss}${decisionCss}
   </style>
+  ${subpageAssets}
 </head>
 <body>
   ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: `${prefix}#contact-form`, ctaLabel: ui.cta, active: "cases" })}
@@ -1627,7 +1630,7 @@ ${JSON.stringify(buildCaseSchema(study, locale), null, 2)}
       </div>
     </section>
   </main>
-  <footer><div class="wrap">© 2026 ${escapeHtml(locale.label)} / ZHENGUOCool. All Rights Reserved.</div></footer>
+  <footer><div class="wrap">${languageNav(locale,locales,target=>caseStudyUrl(study,target))}<p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
 </body>
 </html>
 `;
@@ -1678,7 +1681,7 @@ const serviceWorkflowSteps = (page, locale) => {
   const simplified = locale.key === "zh-Hans";
   return [
     [simplified ? "需求与市场" : "需求與市場", `${simplified ? "确认" : "確認"}${name}${simplified ? "的市场、受众、产品限制与需决定的目标。" : "的市場、受眾、產品限制與需要決定的目標。"}`],
-    [simplified ? "创作者筛选" : "創作者篩選", `${simplified ? "比较" : "比較"}受众语境、近期内容与${simplified ? "执行" : "執行"}${simplified ? "配合度，避免只看粉丝数。" : "配合度，避免只看粉絲數。"}`],
+    [simplified ? "创作者筛选" : "創作者篩選", simplified ? "比较受众特点、近期内容与执行配合度，避免只看粉丝数。" : "比較受眾特性、近期內容與執行配合度，避免只看粉絲數。"],
     [simplified ? "条款与素材" : "條件與素材", `${simplified ? "在制作前锁定" : "在製作前鎖定"}${simplified ? "形式、排期、寄样、审核点与使用权。" : "形式、時程、寄樣、審稿點與使用權。"}`],
     [simplified ? "发布确认" : "發布確認", `${simplified ? "核对" : "核對"}${simplified ? "约定说法、标示、成品与上线链接。" : "約定說法、標示、成品與上線連結。"}`],
     [simplified ? "结案判断" : "結案判斷", `${simplified ? "整理" : "整理"}${simplified ? "上刊、权利状态和下一轮要调整的方向。" : "上刊、權利狀態與下一輪要調整的方向。"}`]
@@ -1819,15 +1822,16 @@ ${JSON.stringify(seoPageSchema(page, locale), null, 2)}
     .evidence-meta { margin-top:14px !important; padding-top:12px; border-top:1px solid var(--line); color:var(--muted) !important; font-size:13px; line-height:1.55; }
     @media (max-width:760px) { .core-module { padding:48px 0; } .timeline { grid-template-columns:1fr; } .timeline-item { min-height:0; display:grid; grid-template-columns:52px 1fr; gap:10px; } .timeline-item h3 { margin-top:2px; } }${isTaiwan || isPricingGuide ? decisionCss : ""}
   </style>
+  ${subpageAssets}
 </head>
 <body>
   ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: contactHref, ctaLabel: copy.cta, ctaAttrs: ` data-track-event="${eventName}" data-track-location="nav"`, active: page.kind === "article" ? "guides" : "services", current: "location" })}
   <main>
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">${page.kind === "article" ? "DECISION GUIDE" : "CAMPAIGN SERVICE"}</span>
+        <span class="eyebrow">${page.kind === "article" ? {"zh-Hant":"行銷決策指南","zh-Hans":"营销决策指南",en:"Decision guide"}[locale.key] : {"zh-Hant":"行銷專案服務","zh-Hans":"营销项目服务",en:"Campaign service"}[locale.key]}</span>
         <h1>${escapeHtml(copy.h1)}</h1>
-        <div class="answer"><strong>${escapeHtml(ui.answer)}：</strong>${escapeHtml(copy.answer)}</div>${updatedLine}
+        <div class="answer"><strong>${escapeHtml(ui.answer)}${locale.key === "en" ? ":" : "："}</strong>${escapeHtml(copy.answer)}</div>${updatedLine}
         <div class="actions"><a class="button primary" href="${contactHref}" data-track-event="${eventName}" data-track-location="hero">${escapeHtml(copy.cta)}</a></div>
       </div>
     </section>
@@ -1846,7 +1850,7 @@ ${JSON.stringify(seoPageSchema(page, locale), null, 2)}
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><nav class="language-links" aria-label="${escapeAttr(ui.navigation)}">${seoLanguageLinks(page, locale)}</nav><p>© 2026 ${escapeHtml(locale.label)} / ZHENGUOCool. All Rights Reserved.</p></div></footer>
+  <footer><div class="wrap"><nav class="language-links" aria-label="${escapeAttr(ui.navigation)}">${seoLanguageLinks(page, locale)}</nav><p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
 </body>
 </html>
 `;
@@ -1856,7 +1860,7 @@ const careerCopy = {
   "zh-Hant": {
     title: "加入榛菓 Cool｜創作者行銷人才庫",
     description: "加入榛菓 Cool 人才庫。若你關心創作者合作、內容判讀、專案執行或 SEO 營運，留下背景與作品集；有合適合作機會時我們會主動聯繫。",
-    eyebrow: "JOIN ZHENGUOCOOL",
+    eyebrow: "加入榛菓行銷",
     h1: "加入榛菓 Cool 人才庫",
     intro: "我們把創作者合作當成需要判斷、協作與交付的專案。這不是一份公開職缺清單；若你的經驗與未來專案相符，我們會主動聯繫進一步交流。",
     heroCta: "留下人才資料",
@@ -1878,7 +1882,7 @@ const careerCopy = {
   "zh-Hans": {
     title: "加入榛菓 Cool｜创作者营销人才库",
     description: "加入榛菓 Cool 人才库。若你关注创作者合作、内容判断、项目执行或 SEO 运营，留下背景与作品集；有合适机会时我们会联系你。",
-    eyebrow: "JOIN ZHENGUOCOOL",
+    eyebrow: "加入榛果营销",
     h1: "加入榛菓 Cool 人才库",
     intro: "我们将创作者合作视为需要判断、协作与交付的项目。这不是公开职位清单；若你的经验与未来项目相符，我们会主动联系进一步交流。",
     heroCta: "留下人才资料",
@@ -1943,7 +1947,7 @@ const renderCareersPage = (locale) => {
   const directions = copy.directions.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const steps = copy.process.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const faqs = copy.faqs.map(([title, body]) => `<article class="card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
-  const careerLanguageLocales = locale.dir === "zh-tw" ? locales : seoLocales;
+  const careerLanguageLocales = locales;
   const languageLinks = careerLanguageLocales.map((target) => `<a href="${careerUrl(target)}" data-lang-link="${target.key}"${target.key === locale.key ? ' aria-current="page"' : ""}>${target.key === "zh-Hant" ? "繁中" : target.key === "zh-Hans" ? "简中" : "EN"}</a>`).join(" ");
   const scriptCopy = JSON.stringify({ fileError: copy.fileError, success: copy.success, error: copy.error });
   return `<!DOCTYPE html>
@@ -1991,6 +1995,7 @@ ${JSON.stringify(buildCareerSchema(locale), null, 2)}
     .language-links a[aria-current="page"] { color:var(--ink); font-weight:900; text-decoration:underline; text-underline-offset:4px; }
     @media (max-width:760px) { .career-form { padding:20px; } .career-form .form-grid { grid-template-columns:1fr; } }
   </style>
+  ${subpageAssets}
 </head>
 <body>
   ${renderSubpageHeader(locale, prefix, { subtitle: serviceUi[locale.key].brandSmall, ctaHref: "#career-form", ctaLabel: copy.heroCta, ctaAttrs: ' data-track-event="contact_click" data-track-location="careers-nav"', active: "careers", current: "location" })}
@@ -2012,7 +2017,7 @@ ${JSON.stringify(buildCareerSchema(locale), null, 2)}
     <section class="faq"><div class="wrap"><h2>${escapeHtml(copy.faqTitle)}</h2><div class="grid">${faqs}</div></div></section>
     <section><div class="wrap"><h2>${escapeHtml(copy.relatedTitle)}</h2><div class="actions"><a class="button" href="${prefix}services/kol-marketing/" data-track-event="service_cta_click" data-track-location="careers-related-service" data-service-name="kol-marketing">${escapeHtml(copy.serviceCta)}</a><a class="button" href="${prefix}cases/korea-kol-goodme/" data-track-event="case_study_click" data-track-location="careers-related-case">${escapeHtml(copy.caseCta)}</a><a class="button" href="${prefix}#contact-form" data-track-event="contact_click" data-track-location="careers-related-contact">${escapeHtml(copy.contactCta)}</a></div></div></section>
   </main>
-  <footer><div class="wrap"><nav class="language-links" aria-label="${escapeAttr(copy.h1)}">${languageLinks}</nav><p>© 2026 ${escapeHtml(locale.label)} / ZHENGUOCool. All Rights Reserved.</p></div></footer>
+  <footer><div class="wrap"><nav class="language-links" aria-label="${escapeAttr(copy.h1)}">${languageLinks}</nav><p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
   <script>
     (() => {
       const form = document.querySelector(".career-form");
@@ -2074,11 +2079,12 @@ const renderThankYouPage = (locale) => {
   <script src="${prefix}web-assets/analytics-config.js?v=${analyticsAssetVersion}" defer></script>
   <script src="${prefix}web-assets/analytics.js?v=${analyticsAssetVersion}" defer></script>
   <style>${serviceCss}</style>
+  ${subpageAssets}
 </head>
 <body>
   ${renderSubpageHeader(locale, prefix, { subtitle: serviceUi[locale.key].brandSmall, ctaHref: prefix, ctaLabel: copy.cta })}
   <main><section class="hero"><div class="wrap"><span class="eyebrow">ZHENGUOCOOL</span><h1>${escapeHtml(copy.title)}</h1><p>${escapeHtml(copy.body)}</p><div class="actions"><a class="button primary" href="${prefix}">${escapeHtml(copy.cta)}</a></div></div></section></main>
-  <footer><div class="wrap"><p>© 2026 ${escapeHtml(locale.label)} / ZHENGUOCool. All Rights Reserved.</p></div></footer>
+  <footer><div class="wrap"><p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
 </body>
 </html>
 `;
@@ -2140,7 +2146,8 @@ for (const locale of locales) {
   fs.writeFileSync(path.join(dir, "index.html"), renderThankYouPage(locale));
 }
 
-const sitemapItems = [...writeSeasonal(fs, path, root, analyticsAssetVersion), ...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
+const sitemapItems = [...writeSeasonal(fs, path, root, analyticsAssetVersion,
+  renderSubpageHeader(locales[0], '../../', { subtitle: twCopy.brandSmall, ctaHref: '/zh-tw/#contact-form', ctaLabel:'詢問合作', active:'services', ctaAttrs:' data-track-event="service_cta_click" data-track-location="nav"' })), ...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
 for (const locale of allLocales) {
   sitemapItems.push({ loc: locale.url, priority: locale.isRoot ? "1.0" : "0.9", alternates: homeAlternates });
 }
