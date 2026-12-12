@@ -102,7 +102,7 @@ assert.ok(tool.body.includes('data-quotation-template="general"'));
 assert.ok(tool.styles.includes('#tool-workspace'));
 assert.ok(tool.styles.includes('thead{display:table-header-group}'));
 assert.ok(tool.styles.includes('page-break-inside:avoid'));
-assert.ok(!tool.body.includes('82120000080572'));
+assert.doesNotMatch(tool.body, /(?:^|\D)\d{12,18}(?!\d)/);
 assert.ok(!tool.body.includes('榛菓行銷有限公司'));
 
 const clientSource = await readFile(new URL('../web-assets/public-tools/quotation.mjs', import.meta.url), 'utf8');

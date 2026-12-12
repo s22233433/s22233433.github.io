@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+body{margin:0;line-height:1.75}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:23px}
+a{color:inherit;text-underline-offset:5px;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.skip{position:absolute;top:-100px;left:12px;z-index:40;background:var(--surface);padding:10px}
+.skip:focus{top:10px}
+.hero{background-image:repeating-radial-gradient(ellipse at 100% 0,transparent 0 33px,#f1ca6716 34px 35px,transparent 36px 66px);background-size:38vw 200px;background-repeat:no-repeat;background-position:top right}
+.resource-intro{display:grid;grid-template-columns:1.4fr 1fr;gap:7%;align-items:center}
+.eyebrow,.num,.resource-intro nav span,.download span{font:600 13px/1.5 Menlo,monospace;color:var(--gold)}
+h1{margin:16px 0}
+.hero p,.talk p{color:var(--night-muted)}
+.resource-intro nav a{display:grid;grid-template-columns:40px 1fr 30px;align-items:center;min-height:65px;border-block-start:1px solid var(--night-edge);font-weight:650;font-size:19px}
+.resource-intro nav a:last-child{border-bottom:1px solid var(--night-edge)}
+.resource-intro nav b{text-align:right;color:var(--gold)}
+.resource-intro nav a:hover{color:var(--gold)}
+.actions,.reading-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.actions{margin-top:24px}
+.button,.download{display:flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid #959c90}
+.primary{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.button:hover{border-color:var(--chalk)}.primary:hover{background:#ffda81}
+.workbook,.abroad,.talk{padding-block:clamp(36px,5vw,70px)}
+.workbook{padding-bottom:0}
+.book-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 32px;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.book-head p{font-size:14px}
+.workbook p,.abroad p{color:var(--muted);max-width:610px;margin-top:6px}
+.workbook article{display:grid;grid-template-columns:55px 1fr 260px;gap:20px;align-items:baseline;padding-block:32px;border-bottom:1px solid var(--line)}
+.num{font:32px Georgia,serif;color:var(--teal)}
+.reading-links{margin-top:10px}
+.reading-links a,footer a{display:inline-flex;align-items:center;min-height:42px;font-size:15px;font-weight:650;text-decoration:underline;color:var(--teal)}
+.download{justify-content:space-between;gap:10px;font-size:16px;font-weight:650;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.download:hover{border-color:var(--teal);background:#eef0e5}
+.download span{color:var(--teal);white-space:nowrap}
+.talk{color:var(--chalk);background:var(--forest)}
+.talk p{margin-top:12px}
+.talk :focus-visible{outline-color:var(--gold)}
+@media(max-width:900px){
+ .resource-intro{grid-template-columns:1fr;gap:30px}
+ .resource-intro nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+ .resource-intro nav a{font-size:16px;grid-template-columns:32px 1fr auto;min-height:53px}
+ .resource-intro nav a:last-child{border-bottom:0}
+ .workbook article{grid-template-columns:40px 1fr;gap:12px}
+ .download{grid-column:2;max-width:360px}
+}
+@media(max-width:530px){
+ .resource-intro nav{column-gap:14px}
+ .resource-intro nav a{font-size:14px;grid-template-columns:24px 1fr auto}
+ .resource-intro nav span{font-size:11px}
+ .actions .button{width:100%}
+ .reading-links{gap:2px 18px}
+ .workbook article{grid-template-columns:29px 1fr;padding-block:24px}
+ .num{font-size:23px}
+ .download{grid-column:1/-1;max-width:none}
+}
+@media(max-width:360px){.resource-intro nav b{display:none}}

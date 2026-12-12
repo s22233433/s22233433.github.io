@@ -41,8 +41,8 @@
   <meta name="twitter:description" content="榛果营销协助品牌完成海内外 KOL/KOC 合作，包含创作者筛选、合作洽谈、寄样、脚本方向、内容审核、发布追踪与结案整理。">
   <meta name="twitter:image" content="https://zhenguocool.com/web-assets/og-zhenguocool-campaign-plan.webp">
   <title>榛果营销 | 海内外 KOL/KOC 营销执行团队</title>
-  <script src="../web-assets/analytics-config.js?v=20260811-1" defer></script>
-  <script src="../web-assets/analytics.js?v=20260811-1" defer></script>
+  <script src="../web-assets/analytics-config.js?v=20261213-1" defer></script>
+  <script src="../web-assets/analytics.js?v=20261213-1" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json" id="structured-data">
 {
@@ -2988,16 +2988,56 @@
 
     const filterButtons = document.querySelectorAll("[data-case-filter]");
     const caseItems = document.querySelectorAll("[data-case-tags]");
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.caseFilter;
-        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        caseItems.forEach((item) => {
-          const tags = (item.dataset.caseTags || "").split(" ");
-          item.hidden = filter !== "all" && !tags.includes(filter);
-        });
-      });
+    const caseSearch = document.getElementById("tc-find");
+    const caseCount = document.getElementById("tc-count");
+    const caseMore = document.createElement("button");
+    caseMore.type = "button";
+    caseMore.className = "button secondary case-more";
+    caseMore.setAttribute("aria-controls", "case-featured case-gallery");
+    const gallery = document.querySelector(".case-grid");
+    gallery.id = "case-gallery";
+    document.querySelector(".featured-cases").id = "case-featured";
+    gallery.after(caseMore);
+    const reportCases = (expanded = false) => {
+      const filter = document.querySelector('[data-case-filter][aria-pressed="true"]').dataset.caseFilter;
+      const q = caseSearch?.value.trim().toLowerCase() || "";
+      const matches = [...caseItems].filter(item =>
+        (filter === "all" || item.dataset.caseTags.split(" ").includes(filter)) &&
+        (!q || item.textContent.toLowerCase().includes(q)));
+      // Feature three complete, varied case studies. Filter and search always use all examples.
+      const curated = matches.filter(item => item.querySelector(".case-link"));
+      const canExpand = filter === "all" && !q && curated.length > 0 && matches.length > curated.length;
+      const visible = new Set(canExpand && !expanded ? curated : matches);
+      caseItems.forEach(item => item.hidden = !visible.has(item));
+      for (const grid of [gallery, document.getElementById("case-featured")]) {
+        grid.hidden = !grid.querySelector("[data-case-tags]:not([hidden])");
+      }
+      caseMore.hidden = !canExpand;
+      caseMore.setAttribute("aria-expanded", String(expanded));
+      const total = matches.length;
+      caseMore.textContent = currentLocale === "en" ? (expanded ? "Show featured cases" : "Show all " + total + " cases")
+        : currentLocale === "zh-Hans" ? (expanded ? "收起案例" : "查看全部 " + total + " 个案例")
+        : (expanded ? "收合案例" : "查看全部 " + total + " 個案例");
+      if (caseCount) caseCount.textContent = total ? (visible.size < total ? "精選 " + visible.size + " ／ " : "") + total + " 個案例" : "找不到符合的案例，請清除搜尋或切換分類。";
+    };
+    const selectCases = filter => {
+      filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.caseFilter === filter)));
+      reportCases();
+    };
+    filterButtons.forEach(button => button.addEventListener("click", () => selectCases(button.dataset.caseFilter)));
+    caseSearch?.addEventListener("input", () => reportCases());
+    caseMore.addEventListener("click", () => {
+      const expand = caseMore.getAttribute("aria-expanded") !== "true";
+      reportCases(expand);
+      document.getElementById("cases").scrollIntoView({behavior:"instant"});
     });
+    document.querySelector('.hero a[data-i18n="heroSecondary"]').addEventListener("click", () => {
+      if (!caseSearch) return;
+      const industry = document.getElementById("tc-sector").value;
+      caseSearch.value = "";
+      selectCases(({food:"food",drink:"food",appliance:"appliance",beauty:"beauty",game:"game"})[industry] || "all");
+    });
+    reportCases();
 
     const planner = document.querySelector("[data-planner]");
     const plannerTitle = document.querySelector("[data-planner-title]");
@@ -3046,6 +3086,9 @@
         const field = leadForm.elements.namedItem(key);
         if (field) field.value = params.get(key) || "";
       });
+      const marketSelect = leadForm.elements.namedItem("target_market");
+      const suggestedMarket = new Map([["jp","日本"],["kr","韓國"],["global",pageCopy.formMarketOther]]).get(params.get("market"));
+      if (!marketSelect.value && suggestedMarket) marketSelect.value = suggestedMarket;
       const landingPage = leadForm.elements.namedItem("landing_page");
       if (landingPage) landingPage.value = window.location.href;
 

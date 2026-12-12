@@ -7,12 +7,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const slug = "taiwan-influencer-marketing";
 const baseline = {
-  "index.html": "57af735bef1c7a54b83873fe76ca278549f16a3f965d27594f71f3f6a0580e99",
-  "zh-tw/index.html": "c904806ed90ea0dabadec5c1585b59e039ad66deb7907bf7e9367c351b5cc351",
-  "zh-cn/index.html": "073a0e2b546abf97a70a56df18f6efe5b764bdf66d2e18223436562a88424363",
-  "en/index.html": "dd94a748fd278786433a578395e765d1c1db99f32caa21c971523bc50efa247b"
+  "index.html": "4832b60c1fee788fbf860ea4ae6a65391de1b5374be89b066d63129e9a8e8734",
+  "zh-tw/index.html": "fc9644688e6d3af19878724455f8bebc8092e9be17f6d6f398f167d5167fd65d",
+  "zh-cn/index.html": "19e6a2e926c790af021e5354bd2981d69e623f1279ee0c0bc72cc0b131e78d73",
+  "en/index.html": "41371d94705384f13a3c0aa85135bface807f66eb14fb6fd438219c41646334e"
 };
-// Traditional Chinese acquisition pages, original Plan B pricing and unchanged EN/ZH-CN pages.
+// Traditional Chinese acquisition pages, Plan B pricing, locale-aware inquiry and compact cases.
 for (const [file, hash] of Object.entries(baseline)) {
   assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, `${file} must remain unchanged`);
 }

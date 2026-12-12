@@ -1,7 +1,8 @@
 export const enNews = {
   'youtube-auto-dubbing-review': {
-    title: 'After YouTube’s Auto-Dubbing Update: Check the Voice Before Publishing',
-    description: 'Starting from YouTube’s 2026 auto-dubbing update, use a short spoken script to check proper names, numbers, negations, and tone—and leave a listening checklist before publishing.',
+    modified: '2026-12-13',
+    title: 'YouTube Auto-Dubbing Review Checklist',
+    description: 'Check a dubbed video against its original audio. Flag changes to names, numbers, negatives and tone before approving the new language track.',
     category: 'Practical notes',
     coverAlt: 'A microphone, headphones, blank notebook, and pencil on a desk, evoking a fictional pre-publication voice-checking scene.',
     caption: 'AI-generated fictional scene illustration | Listen carefully to every line before deciding whether to publish; not an actual YouTube Studio screen or account data.',
@@ -25,8 +26,9 @@ export const enNews = {
     }
   },
   'edits-mobile-video-workflow': {
-    title: 'Edits’ One-Year Update: Break a Talking-Head Script into Easy-to-Edit Footage',
-    description: 'What creative ideas emerge from Edits’ first anniversary? Starting with the teleprompter and footage organization, practice filming a talking-head segment in three shots, then use one checklist to review captions, sound, and cuts.',
+    modified: '2026-12-13',
+    title: 'How to Film a Three-Shot Reel in Edits',
+    description: 'Break a 30-second script into three shots. Use a desk fan as a practical example, then check the audio, captions and pacing before export.',
     category: 'Content studies',
     coverAlt: 'A phone, tripod, ceramic cup, and blank storyboard cards arranged on a desk, evoking a fictional shoot for breaking a talking-head segment into editable shots.',
     caption: 'AI-generated fictional scene illustration | Turn one sentence into one editable clip first; not an actual Edits project, interface, or account screenshot.',
@@ -50,8 +52,9 @@ export const enNews = {
     }
   },
   'tiktok-search-topic-workshop': {
-    title: 'Choosing Topics Through TikTok’s 2026 Trends: Turn Popular Searches into Questions You Can Answer',
-    description: 'Starting with TikTok Next 2026’s search-and-discovery observations, use a commuter bag as an example to turn vague popular topics into specific questions, evidence shots, and a reusable topic-planning sheet.',
+    modified: '2026-12-13',
+    title: 'TikTok Search: From Query to Video',
+    description: 'Turn a broad search for a commuter bag into a specific question. Choose shots that show the answer and reuse the planning worksheet for your next video.',
     category: 'Social observations',
     coverAlt: 'A commuter shoulder bag, umbrella, and notebook on a wooden table by a window, evoking a fictional scene for turning search questions into short-video topics.',
     caption: 'AI-generated fictional scene illustration | Start with one everyday question and look for evidence; not actual TikTok search data, account information, or post screenshots.',

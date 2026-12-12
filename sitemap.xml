@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://zhenguocool.com/tools/brand-marketing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://zhenguocool.com/services/taiwan-drink-launch/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.78</priority>
@@ -20,7 +26,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/taiwan-kol-quote-budget-breakdown/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zhenguocool.com/insights/taiwan-kol-quote-budget-breakdown/" />
@@ -30,7 +36,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/meta-partnership-ad-code-permissions/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zhenguocool.com/insights/meta-partnership-ad-code-permissions/" />
@@ -40,48 +46,85 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/japan-kol-contract-tax-workflow/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/kol-brief-preproduction-delivery-review/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/kol-koc-campaign-tiers-measurement/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/influencer-content-license-expiry/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/kol-seeding-vs-paid-collaboration-guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/short-video-reels-tiktok-youtube-shorts-compare/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/influencer-campaign-close-report-kpi-guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/annual-marketing-budget/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/new-product-launch-plan/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/overseas-market-selection/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/overseas-market-entry-costs/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/ad-creative-fatigue/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zhenguocool.com/insights/ecommerce-revenue-growth/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/reading-social-comment-signals/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/reading-social-comment-signals/" />
@@ -91,6 +134,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/beverage-content-storytelling/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-content-storytelling/" />
@@ -100,6 +144,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/creator-view-distribution-notes/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/creator-view-distribution-notes/" />
@@ -109,6 +154,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/youtube-auto-dubbing-review/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/youtube-auto-dubbing-review/" />
@@ -118,6 +164,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/edits-mobile-video-workflow/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/edits-mobile-video-workflow/" />
@@ -127,6 +174,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/tiktok-search-topic-workshop/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/tiktok-search-topic-workshop/" />
@@ -146,6 +194,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/reading-social-comment-signals/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/reading-social-comment-signals/" />
@@ -155,6 +204,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/beverage-content-storytelling/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-content-storytelling/" />
@@ -164,6 +214,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/creator-view-distribution-notes/</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/creator-view-distribution-notes/" />
@@ -173,6 +224,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/youtube-auto-dubbing-review/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/youtube-auto-dubbing-review/" />
@@ -182,6 +234,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/edits-mobile-video-workflow/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/edits-mobile-video-workflow/" />
@@ -191,6 +244,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/tiktok-search-topic-workshop/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/tiktok-search-topic-workshop/" />
@@ -239,6 +293,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/reading-social-comment-signals/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/reading-social-comment-signals/" />
@@ -248,6 +303,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/beverage-content-storytelling/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-content-storytelling/" />
@@ -257,6 +313,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/creator-view-distribution-notes/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/creator-view-distribution-notes/" />
@@ -266,6 +323,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/youtube-auto-dubbing-review/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/youtube-auto-dubbing-review/" />
@@ -275,6 +333,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/edits-mobile-video-workflow/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/edits-mobile-video-workflow/" />
@@ -284,6 +343,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/tiktok-search-topic-workshop/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/tiktok-search-topic-workshop/" />
@@ -1453,6 +1513,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/taiwan-influencer-marketing-costs-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-marketing-costs-2026/" />
@@ -1462,6 +1523,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/taiwan-influencer-marketing-costs-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-marketing-costs-2026/" />
@@ -1471,6 +1533,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/taiwan-influencer-marketing-costs-2026/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-marketing-costs-2026/" />
@@ -1480,6 +1543,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/how-to-choose-influencer-marketing-agency/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/how-to-choose-influencer-marketing-agency/" />
@@ -1489,6 +1553,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/how-to-choose-influencer-marketing-agency/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/how-to-choose-influencer-marketing-agency/" />
@@ -1498,6 +1563,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/how-to-choose-influencer-marketing-agency/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/how-to-choose-influencer-marketing-agency/" />
@@ -1507,6 +1573,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/japan-influencer-marketing-guide-article/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/japan-influencer-marketing-guide-article/" />
@@ -1516,6 +1583,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/japan-influencer-marketing-guide-article/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/japan-influencer-marketing-guide-article/" />
@@ -1525,6 +1593,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/japan-influencer-marketing-guide-article/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/japan-influencer-marketing-guide-article/" />
@@ -1534,6 +1603,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/beverage-kol-marketing-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-kol-marketing-guide/" />
@@ -1543,6 +1613,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/beverage-kol-marketing-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-kol-marketing-guide/" />
@@ -1552,6 +1623,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/beverage-kol-marketing-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/beverage-kol-marketing-guide/" />
@@ -1561,6 +1633,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/taiwan-kol-koc-selection-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-kol-koc-selection-guide/" />
@@ -1570,6 +1643,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/taiwan-kol-koc-selection-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-kol-koc-selection-guide/" />
@@ -1579,6 +1653,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/taiwan-kol-koc-selection-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-kol-koc-selection-guide/" />
@@ -1588,6 +1663,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/china-brands-taiwan-influencer-marketing/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/china-brands-taiwan-influencer-marketing/" />
@@ -1597,6 +1673,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/china-brands-taiwan-influencer-marketing/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/china-brands-taiwan-influencer-marketing/" />
@@ -1606,6 +1683,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/china-brands-taiwan-influencer-marketing/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/china-brands-taiwan-influencer-marketing/" />
@@ -1615,6 +1693,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/insights/taiwan-influencer-campaign-brief-checklist/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-campaign-brief-checklist/" />
@@ -1624,6 +1703,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/zh-cn/insights/taiwan-influencer-campaign-brief-checklist/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-campaign-brief-checklist/" />
@@ -1633,6 +1713,7 @@
   </url>
   <url>
     <loc>https://zhenguocool.com/en/insights/taiwan-influencer-campaign-brief-checklist/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.76</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://zhenguocool.com/insights/taiwan-influencer-campaign-brief-checklist/" />

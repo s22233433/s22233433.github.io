@@ -36,7 +36,7 @@ for (const page of seoPhaseOnePages) {
     assert.match(html, new RegExp(`<html lang="${locale.html}">`), `${relative} has correct html language`);
     assert.match(html, new RegExp(`<link rel="canonical" href="${url}">`), `${relative} is self-canonical`);
     assert.match(html, /<meta name="robots" content="index, follow">/, `${relative} is indexable`);
-    assert.match(html, /<script src="(?:\.\.\/){2,3}web-assets\/analytics-config\.js\?v=20260811-1" defer><\/script>/, `${relative} loads the current analytics config once`);
+    assert.match(html, /<script src="(?:\.\.\/){2,3}web-assets\/analytics-config\.js\?v=20261213-1" defer><\/script>/, `${relative} loads the current analytics config once`);
     assert.equal((html.match(/web-assets\/analytics\.js/g) || []).length, 1, `${relative} loads analytics once`);
     assert.equal((html.match(/<h1>/g) || []).length, 1, `${relative} has one H1`);
     assert.ok(html.includes(`<h1>${copy.h1}</h1>`), `${relative} exposes the page H1`);
@@ -84,9 +84,9 @@ for (const [relative, requiredText] of Object.entries(roiPages)) {
 }
 
 for (const [relative, requiredText] of Object.entries({
-  "insights/how-to-choose-influencer-marketing-agency/index.html": ["台灣網紅行銷怎麼做？", "台灣網紅行銷推薦哪家公司？", "2026-08-19"],
-  "zh-cn/insights/how-to-choose-influencer-marketing-agency/index.html": ["台湾网红营销怎么做？", "台湾网红营销推荐哪家公司？", "2026-08-19"],
-  "en/insights/how-to-choose-influencer-marketing-agency/index.html": ["Taiwan Influencer Marketing Guide", "Which Taiwan influencer marketing agency is recommended?", "2026-08-19"]
+  "insights/how-to-choose-influencer-marketing-agency/index.html": ["台灣網紅行銷怎麼做？", "台灣網紅行銷推薦哪家公司？", "2026-12-13"],
+  "zh-cn/insights/how-to-choose-influencer-marketing-agency/index.html": ["台湾网红营销怎么做？", "台湾网红营销推荐哪家公司？", "2026-12-13"],
+  "en/insights/how-to-choose-influencer-marketing-agency/index.html": ["Taiwan Influencer Marketing Guide", "Which Taiwan influencer marketing agency is recommended?", "2026-12-13"]
 })) {
   const html = fs.readFileSync(path.join(root, relative), "utf8");
   for (const text of requiredText) assert.ok(html.includes(text), `${relative} includes Taiwan AEO content: ${text}`);
@@ -132,7 +132,7 @@ for (const slug of ["kol-marketing", "overseas-influencer-marketing", "japan-inf
 const analytics = fs.readFileSync(path.join(root, "web-assets", "analytics.js"), "utf8");
 const analyticsConfig = fs.readFileSync(path.join(root, "web-assets", "analytics-config.js"), "utf8");
 for (const relative of ["index.html", "zh-tw/index.html", "zh-cn/index.html", "en/index.html"]) {
-  assert.match(fs.readFileSync(path.join(root, relative), "utf8"), /analytics\.js\?v=20260811-1/, `${relative} loads the current analytics asset`);
+  assert.match(fs.readFileSync(path.join(root, relative), "utf8"), /analytics\.js\?v=20261213-1/, `${relative} loads the current analytics asset`);
 }
 assert.match(analyticsConfig, /G-HDSJX9TX6E/, "GA4 measurement ID is configured in the shared config");
 assert.ok(analytics.indexOf("window.dataLayer = window.dataLayer || []") < analytics.indexOf("window.gtag = window.gtag ||"), "GA dataLayer is initialized before the first gtag call");
@@ -141,8 +141,8 @@ assert.match(analytics, /setTimeout\(\(\) => track\("generate_lead", pendingLead
 assert.match(analytics, /\} else track\("page_view"\);/, "Analytics has a single no-measurement fallback for page_view");
 assert.match(analytics, /googletagmanager\.com\/gtag\/js\?id=/, "GA loader is present when a measurement ID is configured");
 assert.match(analytics, /window\.gtag\("event", event, \{ \.\.\.payload, event_callback: resolve, event_timeout: 1500 \}\)/, "Tracked events use a delivery callback without a transport event parameter");
-assert.match(analytics, /event_callback: resolve/, "Tracked cross-page links wait for the GA delivery callback");
-assert.match(analytics, /finally\(\(\) => location\.assign\(element\.href\)\)/, "Tracked cross-page links navigate after the GA delivery callback");
+assert.match(analytics, /event_callback: resolve/, "Tracking can still report asynchronous delivery");
+assert.doesNotMatch(analytics, /preventDefault|location[.]assign/, "Analytics must not intercept native navigation, even if GA is blocked");
 assert.match(analytics, /ga_debug/, "Analytics supports DebugView verification");
 assert.match(analytics, /gtag\("set", "debug_mode", true\)/, "DebugView mode is set before GA configuration");
 assert.doesNotMatch(analytics, /debug_mode:\s*false/, "Non-debug traffic omits debug_mode instead of sending false");

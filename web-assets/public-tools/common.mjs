@@ -6,7 +6,7 @@ function send(name,details){if(window.zgTrack)return window.zgTrack(name,details
 window.zgToolEvent=(name,details={})=>{if(!events.has(name))return Promise.resolve();return send(name,{tool_id:id,tool_version:version,...(formats.has(details.format)?{output_format:details.format}:{})});};
 let started=false;function start(){if(!started){started=true;window.zgToolEvent('tool_start');}}
 const workspace=document.querySelector('#tool-workspace');workspace?.addEventListener('input',start);workspace?.addEventListener('click',e=>{if(e.target.closest('button'))start();});
-document.querySelectorAll('[data-tool-link]').forEach(a=>a.addEventListener('click',async e=>{const delivery=window.zgToolEvent(a.dataset.toolLink);if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();await Promise.race([delivery,new Promise(r=>setTimeout(r,1600))]);location.assign(a.href);}));
+document.querySelectorAll('[data-tool-link]').forEach(a=>a.addEventListener('click',()=>window.zgToolEvent(a.dataset.toolLink)));
 window.addEventListener('load',()=>{for(const [name,data] of queue.splice(0))window.zgTrack?.(name,data);},{once:true});
 const form=document.querySelector('#tool-feedback-form');
 if(form){

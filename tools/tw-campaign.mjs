@@ -54,7 +54,7 @@ const plan=`<section id="tw-plan" class="tc" aria-labelledby="tc-title">
  <div id="tc-industries"><h3>看同產業怎麼做</h3><div class="tc-links">${choices.map(([,s])=>`<a href="/services/${s.slug}/" data-track-event="tw_industry_click" data-track-location="planner">${s.name} <span>↗</span></a>`).join('')}</div></div>
 </div></section>`;
 const resources=`<section class="tc" id="tw-resources"><div class="wrap">
-<div class="tc-intro"><div><div class="tc-eyebrow">02　/　BRAND RESOURCES</div><h2>品牌行銷工具箱</h2></div><p>準備找創作者合作？用自己的帳號數據做初步檢查，或下載範本，整理團隊討論需要的資訊。</p></div>
+<div class="tc-intro"><div><div class="tc-eyebrow">02　/　BRAND RESOURCES</div><h2>品牌行銷工具箱</h2></div><p>準備找創作者合作？用自己的帳號數據做初步檢查，或下載範本，整理團隊討論需要的資訊。<a class="tc-hub" href="/tools/brand-marketing/" data-track-event="product_click" data-track-location="home-toolkit">查看品牌採購指南與工具 →</a></p></div>
 <details id="tw-health"><summary>免費 Instagram 社群健檢</summary>
 <p>取同一期間、同類型的近期貼文，填寫下列數據。無須登入或連接帳號，資料只在瀏覽器計算。</p>
 <div class="tc-check">${['貼文篇數','總觸及次數','總互動次數','前期每篇平均觸及（選填）'].map((label,i)=>`<label>${label}<input id="tc-n${i}" type="number" min="${i<2?1:0}" max="999999999" step="1" inputmode="numeric" placeholder="${['12','36000','1800','2800'][i]}"></label>`).join('')}</div>
@@ -84,7 +84,8 @@ export function decorateHome(html) {
           <img src="/web-assets/home-case-popochacha.webp" width="930" height="600" fetchpriority="high" decoding="async" alt="頂呱呱 POPOCHACHA 新品短影音">
           <div class="home-hero-caption"><strong>${sectors.food.story}</strong><span>${sectors.food.proof}</span></div>
         </a>`);
- insert('</head>',`<link rel="stylesheet" href="${asset}planner.css"><script type="module" src="${asset}planner.js"></script>`);
+ insert('</head>',`<link rel="stylesheet" href="${asset}planner.css"><script type="module" src="${asset}planner.js?v=20261213-1"></script>`);
+ insert('<a href="/tools/" data-track-event="product_click" data-track-location="nav"', '<a href="/tools/brand-marketing/" data-track-event="product_click" data-track-location="home-resources">品牌工具箱</a>');
  insert('<h1>', '<div class="tc-eyebrow">TAIWAN　/　KOL &amp; KOC</div>');
  insert('<div class="hero-actions">',homeCases);
  insert('<a class="button primary" href="#contact-form" data-track-event="quote_request_click" data-track-location="hero"',shortcuts);

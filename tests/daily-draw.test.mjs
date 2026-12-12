@@ -20,7 +20,7 @@ assert.equal(PRESETS.taipei.items.length,23);assert.equal(PRESETS.taichung.items
 assert.match(summaryText({title:'測試',round:1,mode:'groups',groups:[['甲'],['乙']]}),/第 2 組\n乙/);
 assert.equal(submission({tool_id:'daily-draw',version:'1.0.0',locale:'zh-TW',type:'question',request_id:crypto.randomUUID(),title:'測試',body:'測試',public_opt_in:false}).tool_id,'daily-draw');
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),before=p=>execFileSync('git',['show','99d1c194f6fb12070ec4412b222af07e2d96c160:'+p],{encoding:'utf8'});
-for(const slug of ['quotation-generator','email-signature-generator','qr-code-generator','script-word-counter','social-image-tool'])for(const suffix of ['','updates/']){const p='tools/'+slug+'/'+suffix+'index.html';assert.equal(read(p),before(p),'prior tool changed '+p);}
+for(const slug of ['quotation-generator','email-signature-generator','qr-code-generator','script-word-counter','social-image-tool'])for(const suffix of ['','updates/']){const p='tools/'+slug+'/'+suffix+'index.html';assert.equal(read(p),before(p).replaceAll('20260811-1','20261213-1').replace('common.mjs?v=20260908-3','common.mjs?v=20261213-1'),'prior tool changed '+p);}
 const h=read('tools/daily-draw/index.html');assert.match(h,/2026-09-09/);assert.match(h,/EntertainmentApplication/);assert.match(h,/id="draw-options"/);assert.match(h,/data-tool-id="daily-draw"/);assert.ok(!read('web-assets/public-tools/daily-draw.mjs').match(/localStorage|sessionStorage|fetch\(/));
 console.log('PASS: daily draw normalization, unbiased rejection, no-repeat exhaustion, balanced groups, presets, feedback ID, and prior tool byte freeze');
 assert.equal((h.match(/<ul class="help-sources">/g)||[]).length,1);

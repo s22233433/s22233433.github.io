@@ -7,18 +7,20 @@ import { seoPhaseOnePages } from '../tools/seo-phase-one-content.mjs';
 const root=path.resolve(import.meta.dirname,'..'),base='https://zhenguocool.com';
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const old=file=>execFileSync('git',['show',`8a592deca4477920850d6bd732172a19c67bba25:${file}`],{cwd:root,encoding:'utf8'});
-for(const file of ['index.html','zh-tw/index.html','zh-cn/index.html','en/index.html','web-assets/analytics.js','web-assets/analytics-config.js'])assert.equal(read(file),old(file),`${file} is frozen`);
+for(const file of ['web-assets/analytics-config.js'])assert.equal(read(file),old(file),`${file} is frozen`);
 for(const locale of blogLocales)for(const p of seoPhaseOnePages.filter(p=>p.kind==='article')){
  const file=`${locale.prefix}insights/${p.slug}/index.html`;
  const label=locale.key==='en'?'All articles｜ZhenguoCool Journal':locale.key==='zh-CN'?'全部文章｜榛果笔记':'全部文章｜榛菓筆記';
  const added=`\n          <a class="button" href="${indexHref(locale)}" data-track-event="article_index_click" data-track-location="guide-blog-index">${label}</a>`;
  assert.equal(read(file).split(added).length,2);
- // Require the same published guide content, permitting only the new UI label and punctuation.
- const guideBody=s=>s.match(/<main>[\s\S]*?<\/main>/)[0]
-   .replace(/<span class="eyebrow">(?:行銷決策指南|营销决策指南|Decision guide)<\/span>/,'<span class="eyebrow">DECISION GUIDE</span>')
-   .replace(/<span class="eyebrow">(?:比較合作範圍|比较合作范围|Compare the scope)<\/span>/,'<span class="eyebrow">COMPARE THE SCOPE</span>')
-   .replace('<strong>Direct answer:</strong>','<strong>Direct answer：</strong>');
- assert.equal(guideBody(read(file)),guideBody(old(file)),file+' guide content');
+ // Retain the original article and canonical identity when refreshing examples.
+ const prior=old(file), current=read(file);
+ for (const re of [/<h1>.*?<\/h1>/, /<link rel="canonical"[^>]+>/, /"datePublished": "[^"]+"/]) {
+  assert.ok(prior.match(re), file);assert.equal(current.match(re)?.[0],prior.match(re)[0],file);
+ }
+ assert.ok(current.includes('"dateModified": "2026-12-13"'),file);
+ assert.ok(current.includes(p.copy[locale.dataKey].sections.at(-1)[0]),file);
+
 }
 assert.equal(views.reduce((a,b)=>a+b,0),50000);assert.equal(mean,5000);assert.equal(median,2300);
 assert.deepEqual([...posts].sort(newestFirst).map(p=>p.number),['06','05','04','03','02','01']);
@@ -63,5 +65,5 @@ for(const locale of blogLocales){
  }
 }
 const locs=read('sitemap.xml').match(/<loc>[^<]+<\/loc>/g),prior=old('sitemap.xml').match(/<loc>[^<]+<\/loc>/g);
-assert.equal(new Set(locs).size,locs.length);assert.deepEqual(locs,prior,'Keep all published page URLs and their order');
-console.log('PASS: 21 localized journal routes, complete translations, reciprocal language links, correct ordering, share assets and frozen homepages/GA');
+assert.equal(new Set(locs).size,locs.length);assert.deepEqual(locs.filter(x=>prior.includes(x)),prior,'Keep all published page URLs and their order');
+console.log('PASS: 21 localized journal routes, complete translations, reciprocal language links, correct ordering, share assets and preserved canonical URLs');

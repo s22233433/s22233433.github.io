@@ -21,8 +21,9 @@ const median = (views[4] + views[5]) / 2;
 
 export const enCore = {
   'reading-social-comment-signals': {
-    title: 'Lots of comments—does that mean the content works? Reading the different signals in engagement',
-    description: 'From giveaway instructions and generic praise to product questions and usage experiences, practice reading comments in context instead of treating engagement volume as direct purchase intent.',
+    modified: '2026-12-13',
+    title: 'How to Read Social Media Comments',
+    description: 'Sort giveaway replies, product questions and first-hand experiences. Use a sample of comments to decide what to test in your next campaign.',
     category: 'Social observations',
     coverAlt: 'A phone, notebook, sheets of paper, and pencil in natural window light, evoking the pause of reading and organizing what you see.',
     caption: 'AI-generated scene illustration | Pause, then organize the signals you can actually see. Not real private messages or work records.',
@@ -52,8 +53,9 @@ export const enCore = {
     }
   },
   'beverage-content-storytelling': {
-    title: 'The same drink, but why does one person shoot it like an ad while another makes it feel like everyday life?',
-    description: 'Using a fictional drink and a six-panel storyboard, compare product-led and situation-led narrative starting points, and observe how shots, captions, and information work together.',
+    modified: '2026-12-13',
+    title: 'Two Ways to Film a Beverage Ad',
+    description: 'Compare a product close-up with a scene from everyday life. A six-shot tea storyboard shows how each opening changes the story, camera angles and captions.',
     category: 'Content studies',
     coverAlt: 'A translucent amber iced tea on a wooden table by a window, with a blurred streetscape behind it, evoking an everyday story.',
     caption: 'AI-generated scene illustration | The same drink, a different starting point. Not a real product, shoot, or collaboration case.',
@@ -85,8 +87,9 @@ export const enCore = {
     }
   },
   'creator-view-distribution-notes': {
-    title: 'Beyond average views: use one table to understand the ups and downs in a creator’s recent content',
-    description: 'Using ten synthetic post records, calculate the mean and median views, then use a bar chart to see how a high view count changes the summary numbers.',
+    modified: '2026-12-13',
+    title: 'Creator Views: Mean or Median?',
+    description: 'See how one viral video changes average views across ten posts. Check the median and the full distribution before shortlisting a creator.',
     category: 'Practical notes',
     coverAlt: 'Olive paper strips of different lengths arranged on a sheet, with one longer brick-red strip, as a visual metaphor for variation in values.',
     caption: 'AI-generated concept illustration | The paper strips are only a visual metaphor for a distribution, not actual values; see the table and chart below for exact data.',

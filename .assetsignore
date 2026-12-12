@@ -1,4 +1,5 @@
 # Exclude internal test, build script, docs, and worker source files from Cloudflare Pages deployment
+mytools/quote-generator/
 tests/
 tools/*.mjs
 docs/

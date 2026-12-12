@@ -46,7 +46,9 @@ const wave11Routes = [
   "short-video-reels-tiktok-youtube-shorts-compare",
   "influencer-campaign-close-report-kpi-guide"
 ].map((slug) => insights + slug + "/");
-const traditionalRoutes = [...campaignRoutes, ...wave11Routes];
+const brandRoutes = ["annual-marketing-budget", "new-product-launch-plan", "overseas-market-selection",
+  "overseas-market-entry-costs", "ad-creative-fatigue", "ecommerce-revenue-growth"].map(slug=>insights + slug + "/");
+const traditionalRoutes = [...campaignRoutes, ...wave11Routes, ...brandRoutes];
 const marketGroups = [
   "taiwan-kol-quote-budget-breakdown",
   "meta-partnership-ads-creator-licensing"
@@ -335,13 +337,16 @@ test("page metadata, structured data, links, images, accessibility and disclosur
         const [article] = articles;
         const [, heading] = html.match(/<h1>([\s\S]*?)<\/h1>/);
         const date = select("time")[0]?.datetime;
+        const changed = traditionalRoutes.includes(route) ? "2026-12-13" : date;
+        assert.equal(date,brandRoutes.includes(route) ? "2026-12-13" : "2026-11-29",route);
+        assert.equal(select("time").at(-1).datetime, changed, route);
         assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
         assert.ok(blocks.some(([, block]) => block.includes(`<loc>${url}</loc>`) &&
-          block.includes(`<lastmod>${date}</lastmod>`)), route);
+          block.includes(`<lastmod>${changed}</lastmod>`)), route);
         assert.deepEqual(
           [article.url, article.mainEntityOfPage, article.headline, article.description, article.image,
             article.inLanguage, article.datePublished, article.dateModified, article.author?.["@type"], article.publisher?.["@type"]],
-          [url, url, plain(heading), description, meta("og:image"), articleLanguage, date, date, "Organization", "Organization"], route
+          [url, url, plain(heading), description, meta("og:image"), articleLanguage, date, changed, "Organization", "Organization"], route
         );
         assert.equal(graph.filter((node) => node["@type"] === "FAQPage").length, 1, route);
         assert.equal(faq.url, url, route);
@@ -354,7 +359,9 @@ test("page metadata, structured data, links, images, accessibility and disclosur
         assert.deepEqual(faq.mainEntity, visibleFaq, route);
         const hrefs = select("a").map((node) => node.href);
         const companyHome = lang === "zh-TW" ? "/" : "/en/";
-        for (const required of [companyHome, companyHome + "#contact-form", index]) {
+        const formPath=lang === "zh-TW" ? "/zh-tw/" + (route===standaloneJapanGuide ? "?market=jp" : route.startsWith("/insights/overseas-") ? "?market=global" : "") : companyHome;
+        assert.match(html,/data-track-event="article_cta_click" data-track-location="guide-contact"/);
+        for (const required of [companyHome, formPath + "#contact-form", index]) {
           assert.ok(hrefs.includes(required), `${route}: ${required}`);
         }
         assert.ok(hrefs.some((href) => href?.startsWith(companyHome + "services/")), route);

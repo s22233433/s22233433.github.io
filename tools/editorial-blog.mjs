@@ -1,3 +1,5 @@
+import { brandPlanningGuides } from './brand-planning-guides.mjs';
+import { brandGrowthGuides } from './brand-growth-guides.mjs';
 import { livestreamGuide } from './livestream-creator-guide.mjs';
 import { creatorCampaignGuides } from './creator-campaign-guides.mjs';
 import { b2bCampaignGuides } from './b2b-campaign-guides.mjs';
@@ -218,7 +220,7 @@ export function renderCover(post,locale=blogLocales[0],eager=false) {
   const copy=post.cover||coverCopy[post.slug],ui=locale.ui;
   return `<div class="hybrid-cover"><img src="${asset(post)}" width="1600" height="840" alt="${esc(post.coverAlt)}" ${eager?'fetchpriority="high"':'loading="lazy"'}><div class="hybrid-wordmark" aria-hidden="true">${esc(ui.site)}<small>${esc(copy.category)}</small></div><p class="hybrid-headline">${copy.headline.map(line=>`<span>${esc(line)}</span>`).join('')}</p><p class="hybrid-sub">${copy.sub.map(esc).join('<br>')}</p><div class="hybrid-vector" aria-hidden="true">${copy.svg}</div><span class="hybrid-label first" aria-hidden="true">${esc(copy.labels[0])}</span><span class="hybrid-label second" aria-hidden="true">${esc(copy.labels[1])}</span><small class="hybrid-signature" aria-hidden="true">ZHENGUOCOOL</small><small class="hybrid-edition" aria-hidden="true">FIELD NOTES</small></div>`;
 }
-const readLink=(url,text,location='blog-related')=>`<a href="${esc(url)}" data-track-event="article_index_click" data-track-location="${location}">${text}<span aria-hidden="true"> ↗</span></a>`;
+const readLink=(url,text,location='blog-related',event='article_index_click')=>`<a href="${esc(url)}" data-track-event="${event}" data-track-location="${location}">${text}<span aria-hidden="true"> ↗</span></a>`;
 const indexLocales = [...blogLocales, japaneseGuideLocale];
 const guideShareImage = '/web-assets/og-zhenguocool-project-board.webp';
 const defaultShareImage = '/web-assets/og-zhenguocool-campaign-plan.webp';
@@ -234,12 +236,12 @@ function shell({title,description,url,image=defaultShareImage,body,schema,analyt
   const languages=versions.map(([l,route,lang=l.key])=>l.key===locale.key?`<span aria-current="page" lang="${lang}">${l.label}</span>`:`<a href="${route}" lang="${lang}" data-lang-link="${lang}" ${slug?'':'data-blog-language'}>${l.label}</a>`).join('');
   const graph=[...[].concat(schema),{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:ui.company,item:base+home},{'@type':'ListItem',position:2,name:ui.site,item:base+index},...(slug?[{'@type':'ListItem',position:3,name:title,item:url}]:[])]}];
   return `<!DOCTYPE html>
-<html lang="${htmlLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}">${hreflangs(versions).map(([lang,url])=>`<link rel="alternate" hreflang="${lang}" href="${url}">`).join('')}<title>${esc(pageTitle || title + '｜' + ui.site)}</title><link rel="icon" href="/web-assets/icons/favicon-32x32.png"><link rel="stylesheet" href="/web-assets/blog/editorial.css?v=20260906-5"><meta property="og:type" content="${slug?'article':'website'}"><meta property="og:locale" content="${locale.og}"><meta property="og:site_name" content="${esc(ui.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${base}${image}"><script src="/web-assets/analytics-config.js?v=${analyticsVersion}" defer></script><script src="/web-assets/analytics.js?v=${analyticsVersion}" defer></script>${slug||locale.key==='ja'?'':'<script src="/web-assets/blog/filters.js?v=20260906-1" defer></script>'}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script></head>
+<html lang="${htmlLang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}">${hreflangs(versions).map(([lang,url])=>`<link rel="alternate" hreflang="${lang}" href="${url}">`).join('')}<title>${esc(pageTitle || title + '｜' + ui.site)}</title><link rel="icon" href="/web-assets/icons/favicon-32x32.png"><link rel="stylesheet" href="/web-assets/blog/editorial.css?v=20261213-1"><meta property="og:type" content="${slug?'article':'website'}"><meta property="og:locale" content="${locale.og}"><meta property="og:site_name" content="${esc(ui.site)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${base}${image}"><script src="/web-assets/analytics-config.js?v=${analyticsVersion}" defer></script><script src="/web-assets/analytics.js?v=${analyticsVersion}" defer></script>${slug||locale.key==='ja'?'':'<script src="/web-assets/blog/filters.js?v=20260906-1" defer></script>'}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script></head>
 <body class="locale-${locale.key}"><a class="skip" href="#main">${esc(ui.skip)}</a><header class="site-header"><a class="wordmark" href="${index}">${esc(ui.brand)}<span>${esc(ui.brandSuffix)}</span><small>ZHENGUOCOOL JOURNAL</small></a><div class="header-links"><nav aria-label="${esc(ui.nav)}"><a href="${index}">${esc(ui.all)}</a><a href="${home}">${esc(ui.home)} ↗</a></nav>${versions.length?`<nav class="blog-language" aria-label="${esc(ui.languages)}">${languages}</nav>`:''}</div></header><main id="main">${body}</main><footer class="site-footer"><div><strong>${esc(ui.site)}</strong><p>${esc(ui.footer)}</p></div><nav aria-label="${esc(ui.nav)}"><a href="${index}">${esc(ui.all)}</a><a href="${home}">${esc(ui.company)}</a></nav><small>© 2026 ZhenguoCool · ${esc(ui.rights)}</small></footer></body></html>
 `;
 }
 const campaignGuideUi = {
-  'zh-TW': { faq: '常見問題', contact: '討論合作需求', contactPath: '/#contact-form', contactLabel: '填寫榛菓合作洽詢表單' },
+  'zh-TW': { faq: '常見問題', contact: '討論合作需求', contactPath: '/zh-tw/#contact-form', contactLabel: '填寫榛菓合作洽詢表單' },
   en: { faq: 'Frequently asked questions', contact: 'Discuss your Taiwan campaign', contactPath: '/en/#contact-form', contactLabel: 'Send a campaign brief' },
   ja: { faq: 'よくある質問', contact: '台湾での施策について相談する', contactPath: '/en/#contact-form', contactLabel: 'お問い合わせフォーム（英語）' }
 };
@@ -251,7 +253,8 @@ const campaignVersions = group => [
 const marketGuidesFor = locale => taiwanMarketGuides.map(group => ({ slug: group.slug, ...group[locale.key] }));
 const traditionalCampaignGuides = [
   ...creatorCampaignGuides,
-  ...b2bCampaignGuides.map(guide => ({ ...guide, image: guideShareImage }))
+  ...b2bCampaignGuides.map(guide => ({ ...guide, image: guideShareImage })),
+  ...brandPlanningGuides, ...brandGrowthGuides
 ];
 
 function writeCampaignGuide(root, guide, locale, analyticsVersion) {
@@ -265,19 +268,33 @@ function writeCampaignGuide(root, guide, locale, analyticsVersion) {
   const index = indexHref(locale);
   const guidePath = href(guide, locale);
   const url = base + guidePath;
-  const date = '2026-11-29';
+  const date = guide.date || '2026-11-29';
+  const modified = guide.modified || date;
+  const refreshed = modified !== date ? ` · 更新於 <time datetime="${modified}">${modified}</time>` : '';
+  const resource = locale.key === 'zh-TW' ? readLink('/tools/brand-marketing/', '查看預算試算與採購範本', 'guide-toolkit', 'article_cta_click') : '';
+  const inquiry = guide.slug.startsWith('japan-') ? '/zh-tw/?market=jp#contact-form'
+    : guide.slug.startsWith('overseas-') ? '/zh-tw/?market=global#contact-form' : labels.contactPath;
+  const action = {
+    'annual-marketing-budget':['/zh-tw/#tw-plan','試分一檔合作的預算'],
+    'new-product-launch-plan':['/tools/brand-marketing/#brief','下載新品合作需求範本'],
+    'overseas-market-selection':['/insights/overseas-market-entry-costs/','已選好市場？試算第一批成本'],
+    'overseas-market-entry-costs':['/tools/brand-marketing/#budget','下載預算拆分表'],
+    'ad-creative-fatigue':['/tools/brand-marketing/#rights','下載素材審稿與授權表'],
+    'ecommerce-revenue-growth':['/tools/brand-marketing/#results','下載成效回收表']
+  }[guide.slug];
+  const shortcut = action ? `<div class="guide-shortcut">${readLink(...action, 'guide-action', 'article_cta_click')}</div>` : '';
   const contents = guide.sections.map(([id, heading]) => `<a href="#${id}">${esc(heading)}</a>`).join('');
   const chapters = guide.sections.map(([id, heading, html]) => section(id, esc(heading), html)).join('\n');
   const faq = guide.faq.map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('\n');
-  const body = `<article><header class="article-heading"><h1>${esc(guide.title)}</h1><p class="dek">${esc(guide.description)}</p><p class="byline">${esc(ui.author)} · <time datetime="${date}">${date}</time></p></header>
+  const body = `<article><header class="article-heading"><h1>${esc(guide.title)}</h1><p class="dek">${esc(guide.description)}</p><p class="byline">${esc(ui.author)} · <time datetime="${date}">${date}</time>${refreshed}</p>${shortcut}</header>
 <div class="reading"><nav class="contents" aria-label="${esc(ui.contents)}"><span>${esc(ui.contents)}</span>${contents}<a href="#faq">${esc(labels.faq)}</a></nav>
 ${chapters}
 ${section('faq', esc(labels.faq), faq)}
-<section class="related"><h2>${esc(labels.contact)}</h2><p>${esc(guide.contact)}</p>${readLink(...guide.service)}${readLink(labels.contactPath, esc(labels.contactLabel), 'guide-contact')}${readLink(index, esc(ui.back))}</section></div></article>`;
+<section class="related"><h2>${esc(labels.contact)}</h2><p>${esc(guide.contact)}</p>${readLink(inquiry, esc(labels.contactLabel), 'guide-contact', 'article_cta_click')}${resource}${readLink(...guide.service, 'guide-service', 'article_cta_click')}${readLink(index, esc(ui.back))}</section></div></article>`;
   const article = {
     '@type': 'Article', headline: guide.title, description: guide.description, url, mainEntityOfPage: url,
     image: base + image, inLanguage: htmlLang,
-    datePublished: date, dateModified: date,
+    datePublished: date, dateModified: modified,
     author: { '@type': 'Organization', name: ui.author, url: base + index },
     publisher: { '@type': 'Organization', name: ui.company, url: base + '/' }
   };
@@ -293,9 +310,26 @@ ${section('faq', esc(labels.faq), faq)}
     title: guide.title, description: guide.description, url, image, body, schema: [article, faqPage],
     analyticsVersion, locale, slug: guide.slug, htmlLang, pageTitle, versions
   }));
-  return { loc: url, priority: '0.7', lastmod: date, alternates: hreflangs(versions), noAlternatePadding: !versions.length };
+  return { loc: url, priority: '0.7', lastmod: modified, alternates: hreflangs(versions), noAlternatePadding: !versions.length };
 }
 
+// Each journal topic gets one relevant practice page and a localized brief entry.
+const fieldNotes = {
+ 'reading-social-comment-signals': ['taiwan-kol-koc-selection-guide','用受眾留言評估合作人選','用受众留言评估合作人选','Assess creator fit using audience comments'],
+ 'beverage-content-storytelling': ['beverage-kol-marketing-guide','規劃門市試飲與拍攝','规划门店试饮与拍摄','Plan a beverage tasting and store visit'],
+ 'creator-view-distribution-notes': ['taiwan-kol-koc-selection-guide','比較候選人的內容表現','比较候选人的内容表现','Compare shortlisted creators'],
+ 'youtube-auto-dubbing-review': ['japan-influencer-marketing-guide-article','安排日本市場的在地審稿','安排日本市场的本地审稿','Plan a local review for Japan'],
+ 'edits-mobile-video-workflow': ['taiwan-influencer-campaign-brief-checklist','整理拍攝需求與授權條件','整理拍摄需求与授权条件','Prepare a production and licensing brief'],
+ 'tiktok-search-topic-workshop': ['how-to-choose-influencer-marketing-agency','從選題走到創作者合作','从选题走到创作者合作','Turn a video topic into a creator campaign']
+};
+function noteNext(post,locale){
+ const map=fieldNotes[post.slug];
+ if(!map)return '';
+ const index=blogLocales.indexOf(locale);
+ const item=readLink(indexHref(locale)+map[0]+'/',map[index+1],'note-guide');
+ const label=['討論品牌合作','讨论品牌合作','Discuss a creator campaign'][index];
+ return item+readLink('/'+(locale.prefix||'zh-tw/')+'#contact-form',label,'note-contact','article_cta_click');
+}
 const renderGuideIndex = (ui, guideLinks) => `<section class="guide-index" id="guides"><div class="section-label"><h2>${esc(ui.guides)}</h2><span>${String(guideLinks.length).padStart(2,'0')} GUIDES</span></div><p>${esc(ui.guideIntro)}</p><ol>${guideLinks.map(([url,title],i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${readLink(url,esc(title),'blog-guide-index')}</li>`).join('')}</ol></section>`;
 
 export function buildEditorialBlog(root,oldPages,analyticsVersion) {
@@ -343,15 +377,15 @@ export function buildEditorialBlog(root,oldPages,analyticsVersion) {
       const relatedSlugs=original.related||originalPosts.filter(p=>p.slug!==post.slug).slice(0,2).map(p=>p.slug);
       const related=relatedSlugs.map(slug=>translated.find(p=>p.slug===slug)).filter(Boolean);
       const url=base+href(post,locale),date=post.published||published;
-      const body=`<article><header class="article-heading"><p class="eyebrow">FIELD NOTES / ${post.number} <span>${esc(post.category)}</span></p><h1>${esc(post.title)}</h1><p class="dek">${esc(post.description)}</p><p class="byline">${esc(ui.author)} <span>·</span> <time datetime="${date}">${date.replaceAll('-','.')}</time></p></header><figure class="cover">${renderCover(post,locale,true)}<figcaption>${esc(post.caption)}</figcaption></figure><div class="reading"><nav class="contents" aria-label="${esc(ui.contents)}"><span>${esc(ui.contents)}</span>${post.toc.map(([id,title])=>`<a href="#${id}">${esc(title)}</a>`).join('')}</nav>${post.body}<section class="related"><p class="eyebrow">KEEP READING</p><h2>${esc(ui.related)}</h2>${related.map(p=>readLink(href(p,locale),esc(p.title))).join('')}${showLivestreamGuide&&post.slug==='tiktok-search-topic-workshop'?readLink(guidePath,esc(guide.title)):''}${readLink(index,esc(ui.back))}</section></div></article>`;
+      const body=`<article><header class="article-heading"><p class="eyebrow">FIELD NOTES / ${post.number} <span>${esc(post.category)}</span></p><h1>${esc(post.title)}</h1><p class="dek">${esc(post.description)}</p><p class="byline">${esc(ui.author)} <span>·</span> <time datetime="${date}">${date.replaceAll('-','.')}</time></p></header><figure class="cover">${renderCover(post,locale,true)}<figcaption>${esc(post.caption)}</figcaption></figure><div class="reading"><nav class="contents" aria-label="${esc(ui.contents)}"><span>${esc(ui.contents)}</span>${post.toc.map(([id,title])=>`<a href="#${id}">${esc(title)}</a>`).join('')}</nav>${post.body}<section class="related"><p class="eyebrow">KEEP READING</p><h2>${esc(ui.related)}</h2>${noteNext(post,locale)}${related.map(p=>readLink(href(p,locale),esc(p.title))).join('')}${showLivestreamGuide&&post.slug==='tiktok-search-topic-workshop'?readLink(guidePath,esc(guide.title)):''}${readLink(index,esc(ui.back))}</section></div></article>`;
       const html=shell({title:post.title,description:post.description,url,image:shareAsset(post,locale),body,analyticsVersion,locale,slug:post.slug,schema:{'@type':'BlogPosting',headline:post.title,description:post.description,url,mainEntityOfPage:url,image:base+shareAsset(post,locale),datePublished:date,dateModified:post.modified||date,inLanguage:locale.key,author:{'@type':'Organization',name:ui.author,url:base+index},publisher:{'@type':'Organization',name:ui.company,url:base+'/'+locale.prefix}}});
       const dir=path.join(root,locale.prefix,'insights',post.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
-      entries.push({loc:url,priority:'0.7',alternates:alternates(post.slug)});
+      entries.push({loc:url,priority:'0.7',lastmod:post.modified||date,alternates:alternates(post.slug)});
     }
     const displayPosts=[...translated].sort(newestFirst);
     const cards=displayPosts.map(post=>`<article class="post-card" id="note-${post.number}" data-article-category="${post.categoryId}"><a class="cover-link" href="${href(post,locale)}" data-track-event="article_index_click" data-track-location="blog-index" aria-label="${esc(ui.read+': '+post.title)}">${renderCover(post,locale)}</a><p class="eyebrow">${esc(post.category)} <span>NO. ${post.number}</span></p><h2>${readLink(href(post,locale),esc(post.title),'blog-index')}</h2><p>${esc(post.description)}</p><time datetime="${post.published||published}">${(post.published||published).replaceAll('-','.')}</time></article>`).join('');
     const buttons=Object.entries(ui.categories).map(([key,label])=>`<button type="button" data-category="${key}" aria-pressed="${key==='all'}" data-track-event="article_filter_click" data-track-location="blog-filter-${key}">${esc(label)}</button>`).join('');
-    const body=`<div data-blog-index data-articles-unit="${esc(ui.articlesUnit)}" data-guides-unit="${esc(ui.guidesUnit)}"><div class="journal-intro"><p class="eyebrow">OBSERVATIONS, STORIES &amp; PRACTICE</p><h1>${esc(ui.intro[0])}<br><em>${esc(ui.intro[1])}</em></h1><div class="intro-bottom"><p>${ui.subtitle.map(esc).join('<br>')}</p><span class="edition">${esc(ui.site)}<br>VOL. 01 / 2026</span></div></div><nav class="categories" aria-label="${esc(ui.categories.all)}">${buttons}</nav><p class="filter-status" data-filter-status aria-live="polite">${displayPosts.length} ${esc(ui.articlesUnit)} · ${guideCount} ${esc(ui.guidesUnit)}</p><noscript><p class="filter-status">${esc(ui.noJs)}</p></noscript><section class="latest" aria-label="${esc(ui.latest)}"><div class="section-label"><h2>${esc(ui.latest)}</h2><span><b data-visible-count>${String(posts.length).padStart(2,'0')}</b> / ${esc(ui.order)}</span></div><div class="post-grid">${cards}</div></section>${renderGuideIndex(ui, guideLinks)}</div>`;
+    const body=`<div data-blog-index data-articles-unit="${esc(ui.articlesUnit)}" data-guides-unit="${esc(ui.guidesUnit)}"><div class="journal-intro"><p class="eyebrow">OBSERVATIONS, STORIES &amp; PRACTICE</p><h1>${esc(ui.intro[0])}<br><em>${esc(ui.intro[1])}</em></h1><div class="intro-bottom"><p>${ui.subtitle.map(esc).join('<br>')}</p><span class="edition">${esc(ui.site)}<br>VOL. 01 / 2026</span></div></div>${locale.key==='zh-TW'?'<div class="brand-journal"><a href="/tools/brand-marketing/" data-track-event="article_cta_click" data-track-location="journal-toolkit">品牌行銷工具箱 ↗</a><a href="/insights/annual-marketing-budget/">年度預算</a><a href="/insights/new-product-launch-plan/">新品上市</a><a href="/insights/overseas-market-selection/">品牌出海</a></div>':''}<nav class="categories" aria-label="${esc(ui.categories.all)}">${buttons}</nav><p class="filter-status" data-filter-status aria-live="polite">${displayPosts.length} ${esc(ui.articlesUnit)} · ${guideCount} ${esc(ui.guidesUnit)}</p><noscript><p class="filter-status">${esc(ui.noJs)}</p></noscript><section class="latest" aria-label="${esc(ui.latest)}"><div class="section-label"><h2>${esc(ui.latest)}</h2><span><b data-visible-count>${String(posts.length).padStart(2,'0')}</b> / ${esc(ui.order)}</span></div><div class="post-grid">${cards}</div></section>${renderGuideIndex(ui, guideLinks)}</div>`;
     const dir=path.join(root,locale.prefix,'insights');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),shell({title:ui.indexTitle,description:ui.indexDescription,url:base+index,image:guideShareImage,body,analyticsVersion,locale,schema:{'@type':'CollectionPage',name:ui.site,url:base+index,inLanguage:locale.key,hasPart:[...displayPosts.map(p=>({'@type':'BlogPosting',headline:p.title,url:base+href(p,locale)})),...campaignGuides.map(p=>({'@type':'Article',headline:p.title,url:base+href(p,locale)}))]}}));
     entries.push({loc:base+index,priority:'0.7',alternates:alternates('')});
   }

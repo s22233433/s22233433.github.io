@@ -130,3 +130,33 @@ main [hidden]{display:none!important}
 }
 .locale-en .site-header .wordmark>span{margin-inline-start:.2em}
 .site-footer nav a{display:inline-flex;align-items:center;min-height:40px}
+
+/* Keep chapter headings below the sticky journal bar, including wrapped locale options. */
+html{scroll-padding-top:0}
+#main,.reading [id],.guide-index[id],.post-card[id]{scroll-margin-top:100px}
+@media(max-width:850px){#main,.reading [id],.guide-index[id],.post-card[id]{scroll-margin-top:126px}}
+@media(max-width:420px){#main,.reading [id],.guide-index[id],.post-card[id]{scroll-margin-top:150px}}
+@media(max-width:365px){#main,.reading [id],.guide-index[id],.post-card[id]{scroll-margin-top:16px}}
+.brand-journal{width:min(1120px,calc(100% - 48px));display:flex;flex-wrap:wrap;gap:0 24px;margin:0 auto 22px}
+.brand-journal a{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--ink);text-underline-offset:5px}
+.brand-journal a:first-child{color:var(--red)}
+.reading .table-scroll{margin-block:20px 28px;max-width:100%;overflow-x:auto}
+.reading table{width:100%;min-width:540px;border-collapse:collapse;font-size:16px;line-height:1.65}
+.reading table th,.reading table td{padding:12px 14px;vertical-align:top;text-align:left;white-space:normal;overflow-wrap:break-word;border-bottom:1px solid var(--line)}
+.reading table thead th{background:var(--night);color:var(--chalk)}
+.reading table caption{padding:12px 14px;font-weight:700;text-align:left}
+.reading .chapter li+li{margin-top:8px}
+.reading .chapter>ul,.reading .chapter>ol{padding-inline-start:1.45em}
+.related a:is([data-track-location="guide-contact"],[data-track-location="note-contact"]){background:var(--night);color:var(--gold);padding:15px 20px;margin:12px 0;border-radius:6px;font-weight:700}
+.related a:is([data-track-location="guide-contact"],[data-track-location="note-contact"]):hover{background:#31493b}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guide-shortcut{margin-top:18px}
+.guide-shortcut a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 17px;border-radius:6px;background:#1c3a31;color:#fff9eb;font:650 15px/1.55 "PingFang TC","Microsoft JhengHei",sans-serif;text-decoration:none}
+.guide-shortcut a:hover{background:#355845;color:white}
+@media(max-width:610px){
+ .locale-zh-TW .reading .chapter .table-scroll::before{content:"表格可左右滑動 →";display:block;padding:9px 14px;font-size:13px;font-weight:600;color:#395c4b;background:#efecdf}
+ .locale-zh-TW .reading .chapter .table-scroll table{min-width:560px}
+ .reading .chapter .table-scroll{margin-inline:0}
+ .reading .contents{gap:2px 14px}
+ .reading .contents a{min-height:42px;font-size:14px}
+}

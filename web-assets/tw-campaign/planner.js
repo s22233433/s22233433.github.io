@@ -13,7 +13,7 @@ const names=['創作與發布','專案執行','素材授權','媒體預留'];
 const scenarios=['launch','store','test'];
 const key=(table,x,fallback)=>Object.hasOwn(table,x)?x:fallback;
 const scroll=node=>node.scrollIntoView({block:'start',behavior:'instant'});
-let mode=1, aiCopy='', requestId=0, lastBrief='',lastTopic='', health='';
+let mode=1, aiCopy='', requestId=0, lastTopic='', health='';
 const make=(tag,value,cls)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;if(cls)x.className=cls;return x};
 function snapshot(){
  const sector=el.sector.value, goal=el.goal.value,amount=el.amount.valueAsNumber,license=+el.rights.value;
@@ -21,6 +21,7 @@ function snapshot(){
    s:sectors[sector],g:purposes[goal],mix:strategies[mode],...allocate(amount,mode,license)};
 }
 function changeStory(id){
+ select('.hero [data-i18n="heroSecondary"]').textContent=id==='gift'?'查看精選案例':id==='drink'?'看餐飲案例':'看同產業案例';
  const s=sectors[id], card=select('.home-hero-case'), img=card.querySelector('img');
  img.removeAttribute('srcset');img.removeAttribute('sizes');img.width=s.picture==='game'?1776:930;img.height=s.picture==='game'?1340:600;img.src=photo(s);img.alt=s.story;
  card.href='/services/'+s.slug+'/';card.querySelector('strong').textContent=s.story;
@@ -103,16 +104,40 @@ for(const k of ['contact_name','messaging_id','product_category','budget_range',
 optional.append(grid);field('message').closest('label').before(optional);
 if(!field('target_market').value)field('target_market').value='台灣';
 const applied=make('p',null,'tc-attached');applied.hidden=true;form.querySelector('h3').after(applied);
+const attachments=new Map();
+const namesByType={plan:'企劃',case:'案例',health:'健檢'};
+const attachedControls=make('div',null,'tc-remove');
+field('message').closest('label').after(attachedControls);
+function syncAttachments(){
+ const input=field('message');
+ attachedControls.replaceChildren();
+ for(const [kind,fragment] of attachments){
+  if(!input.value.includes(fragment)){attachments.delete(kind);continue}
+  const remove=make('button','移除'+namesByType[kind]);
+  remove.type='button';
+  remove.onclick=()=>{
+   input.value=input.value.replace(fragment,'').trim();
+   attachments.delete(kind);
+   syncAttachments();
+   applied.textContent='已移除'+namesByType[kind]+'摘要，請確認補充需求及預算欄位。';
+   input.focus();
+  };
+  attachedControls.append(remove);
+ }
+}
+field('message').addEventListener('input',syncAttachments);
 function attach(text,kind){
  const input=field('message'),existing=input.value;
- const before=lastBrief&&existing.includes(lastBrief)?existing.replace(lastBrief,'').trim():existing.trim();
+ // Replace only an intact summary of the same type. Keep hand edits and other attachments.
+ const previous=attachments.get(kind);
+ const before=previous?existing.replace(previous,'').trim():existing.trim();
  const value=[text,before].filter(Boolean).join('\n\n');
  if(value.length>input.maxLength){applied.textContent='合併後超過 4,000 字，請先精簡補充需求。原文已保留。';applied.hidden=false;scroll(form);return}
- input.value=value;lastBrief=text;
+ input.value=value;attachments.set(kind,text);syncAttachments();
  if(kind==='plan'){
   const d=snapshot();const category=field('product_category');if(!category.value||category.value===lastTopic){category.value=d.s.name;lastTopic=d.s.name}
   field('cooperation_goal').value=d.g.field;field('budget_range').selectedIndex=budgetBand(d.amount)+1;
-  field('target_market').value='台灣';
+  if (!field('target_market').value) field('target_market').value='台灣';
  }
  applied.textContent='已帶入'+(kind==='plan'?'台灣企劃與預算':kind==='case'?'參考案例':'健檢結果')+'，可在下方修改。填寫品牌名稱和工作 Email 後再送出。';applied.hidden=false;
  track('tw_attach',{brief_type:kind});location.hash='contact-form';scroll($('contact-form'));
@@ -126,22 +151,13 @@ function healthCheck(){
  $('tc-health-result').textContent=health;$('tc-health-apply').hidden=false;track('tw_health_view');
 }
 function cases(){
- const cards=[...document.querySelectorAll('[data-case-tags]')],filters=[...document.querySelectorAll('[data-case-filter]')];
- const input=$('tc-find');
- function show(){
-  const f=filters.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.caseFilter||'all';
-  const q=input.value.trim().toLowerCase();
-  cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.caseTags.split(' ').includes(f))||!c.textContent.toLowerCase().includes(q));
-  const count=cards.filter(c=>!c.hidden).length;$('tc-count').textContent=count?count+' 個案例':'找不到符合的案例，請清除搜尋或切換分類。';
- }
- input.oninput=show;filters.forEach(b=>b.addEventListener('click',show));
+ const cards=document.querySelectorAll('[data-case-tags]');
  for(const c of cards){
   const title=c.querySelector('h3')?.textContent?.trim()||'';
   const b=make('button','我想做類似的合作 →','tc-case');
   b.type='button';b.onclick=()=>attach('【案例詢問】想了解「'+title+'」的合作方式，請協助評估人選、檔期與預算。','case');
   (c.querySelector('.featured-copy')||c.querySelector('dl')?.parentElement||c).append(b);
  }
- show();
 }
 picks.forEach((p,i)=>p.addEventListener('click',()=>{el.sector.value=p.dataset.scene;el.goal.value=scenarios[i];changeStory(el.sector.value);update();track('tw_goal_select',{campaign_goal:scenarios[i]})}));
 modes.forEach((m,i)=>m.onclick=()=>{mode=i;update();track('tw_budget_compare',{plan_type:mode})});
@@ -153,4 +169,11 @@ $('tc-download').onclick=()=>{const url=URL.createObjectURL(new Blob(['\ufeff',b
 document.querySelectorAll('[data-file]').forEach(a=>a.addEventListener('click',()=>track('tw_template_download',{resource:a.dataset.file})));
 el.sector.value=key(sectors,browserParams.get('industry'),'food');el.goal.value=key(purposes,browserParams.get('goal'),'launch');
 if(browserParams.has('industry')&&!field('product_category').value){lastTopic=el.sector.selectedOptions[0].textContent;field('product_category').value=lastTopic}
-changeStory(el.sector.value);update();cases();
+function openHealth(){
+ if(location.hash==='#tw-health'){
+  $('tw-health').open=true;
+  scroll($('tw-health'));
+ }
+}
+window.addEventListener('hashchange',openHealth);
+changeStory(el.sector.value);update();cases();openHealth();

@@ -246,3 +246,17 @@ body :is(p,li,dd) { text-wrap:pretty; }
   html:lang(en) .hero .hero-actions > .button { width:100%; }
 }
 header .nav .brand{min-height:44px;align-content:center;justify-content:center}
+
+/* Keep the full set of case studies in HTML for non-scripted readers. */
+#cases [hidden]{display:none!important}
+#cases .case-more{display:flex;margin:28px auto 0;background:var(--night-raised);color:var(--chalk);border-color:var(--night-edge);cursor:pointer}
+#cases .case-more:hover{color:var(--gold)}
+#cases .case-grid:not(:has(>article:not([hidden]) ~ article:not([hidden]))){grid-template-columns:minmax(0,560px)}
+#cases .featured-cases:not(:has(>article:not([hidden]) ~ article:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+#cases .featured-cases:has(>article:not([hidden])) + .case-grid{margin-top:22px}
+@media(min-width:921px){
+ #cases .featured-cases:not(:has(>article:not([hidden]) ~ article:not([hidden]))) .featured-case{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #cases .case-grid:has(>article:not([hidden]) ~ article:not([hidden])):not(:has(>article:not([hidden]) ~ article:not([hidden]) ~ article:not([hidden]))){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#top{scroll-margin-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -30,7 +30,7 @@ for (const [locale, file, canonical, caseUrl] of guideLocales) {
   assert.match(html, /"@type": "FAQPage"/, `${locale} guide has FAQ schema`);
   assert.match(html, /"@type": "BreadcrumbList"/, `${locale} guide has breadcrumb schema`);
   assert.match(html, /"datePublished": "2026-07-29"/, `${locale} guide records its actual publication date`);
-  assert.match(html, /"dateModified": "2026-07-29"/, `${locale} guide records its actual modification date`);
+  assert.match(html, /"dateModified": "2026-12-13"/, `${locale} guide records its actual modification date`);
   assert.ok(html.includes(`href="${caseUrl}" data-track-event="case_study_click" data-track-location="beverage-guide-case"`), `${locale} guide links the Goodme case`);
   for (const slug of ["food-influencer-marketing", "kol-marketing", "korea-influencer-marketing"]) assert.ok(html.includes(`/services/${slug}/`), `${locale} guide links ${slug}`);
 }

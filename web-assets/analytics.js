@@ -92,26 +92,20 @@
     if (!(event.target instanceof Element)) return;
     const element = event.target.closest("[data-track-event], [data-lang-link]");
     if (!element) return;
-    let tracked = null;
+    // Native navigation must never depend on a tag loading or acknowledging an event.
     if (element.dataset.langLink) {
       if (debugMode && element instanceof HTMLAnchorElement) {
         const destination = new URL(element.href, location.href);
         destination.searchParams.set(debugKey, "1");
         element.href = destination.href;
       }
-      tracked = track("language_switch", { from_locale: localeValue(document.documentElement.lang), to_locale: localeValue(element.dataset.langLink), target_url: element instanceof HTMLAnchorElement ? new URL(element.href, location.href).href : location.href });
+      track("language_switch", { from_locale: localeValue(document.documentElement.lang), to_locale: localeValue(element.dataset.langLink), target_url: element instanceof HTMLAnchorElement ? new URL(element.href, location.href).href : location.href });
     }
-    if (element.dataset.trackEvent) tracked = track(element.dataset.trackEvent, {
+    if (element.dataset.trackEvent) track(element.dataset.trackEvent, {
       cta_location: element.dataset.trackLocation || "content",
       target_url: element instanceof HTMLAnchorElement ? new URL(element.href, location.href).href : location.href,
       ...(element.dataset.productName ? { product_name: element.dataset.productName } : {}),
       ...(element.dataset.serviceName ? { service_name: element.dataset.serviceName } : {})
     });
-    if (!(element instanceof HTMLAnchorElement) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || element.target === "_blank") return;
-    const destination = new URL(element.href, location.href);
-    const isSameDocument = destination.origin === location.origin && destination.pathname === location.pathname && destination.search === location.search;
-    if (isSameDocument) return;
-    event.preventDefault();
-    (tracked || Promise.resolve()).finally(() => location.assign(element.href));
   });
 })();

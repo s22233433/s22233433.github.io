@@ -116,3 +116,6 @@ body:not(.passive-page) .hero .button:not(.secondary){background:#b2271d;border-
 .data-table{overflow-x:auto}
 .site-nav .brand{display:grid;align-content:center;min-height:44px}
 @media(max-width:1100px){.data-table [role=row]{min-width:760px}}
+.product-hub .brand-entry{display:flex;align-items:center;flex-wrap:wrap;gap:6px 28px;padding:16px 0;margin:0 0 22px;border-block:1px solid var(--line)}
+.product-hub .brand-entry a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.product-hub .brand-entry a:first-child{padding:10px 16px;color:var(--v2-gold,#f1ca67);background:var(--v2-night,#171917);border-radius:6px;text-decoration:none}

@@ -1,3 +1,4 @@
+import {buildResources} from './brand-resources.mjs';
 import {subpageAssets, serviceHeading, languageNav} from './subpage-layout.mjs';
 import { twCopy, stripTw, decorateHome, addService } from './tw-campaign.mjs';
 import { writeSeasonal } from './tw-seasonal.mjs';
@@ -12,7 +13,7 @@ import { tiktokJa } from "./tiktok-service-ja.mjs";
 import { caseHero, caseDecisions, caseHandover, taiwanDecisionModules, pricingDecisionModules, historicalPricing, decisionCss } from "./decision-page-modules.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const analyticsAssetVersion = "20260811-1";
+const analyticsAssetVersion = "20261213-1";
 const sourcePath = path.join(root, "index.html");
 const baseUrl = "https://zhenguocool.com/";
 const socialShareImage = "web-assets/og-zhenguocool-campaign-plan.webp";
@@ -1233,7 +1234,7 @@ const subpageNavUi = {
 
 const renderSubpageHeader = (locale, prefix, { subtitle, ctaHref, ctaLabel, ctaAttrs = "", active = "", current = "page" }) => {
   const nav = subpageNavUi[locale.key];
-  const homeHref = locale.isRoot ? "/" : `/${locale.dir}/`;
+  const homeHref = homePath(locale);
   const insightsHref = locale.key === "zh-Hant" ? "/insights/" : `/${locale.dir}/insights/`;
   const careersHref = locale.isRoot ? "/careers/" : `/${locale.dir}/careers/`;
   const ariaCur = (key) => active === key ? ` aria-current="${current}"` : "";
@@ -1243,7 +1244,7 @@ const renderSubpageHeader = (locale, prefix, { subtitle, ctaHref, ctaLabel, ctaA
       <nav class="nav-links" aria-label="${escapeAttr(nav.navAria)}">
         <a href="${homeHref}#services"${ariaCur("services")}>${escapeHtml(nav.services)}</a>
         <a href="${homeHref}#cases"${ariaCur("cases")}>${escapeHtml(nav.cases)}</a>
-        <a href="${insightsHref}"${ariaCur("guides")}>${escapeHtml(nav.guides)}</a>
+        <a href="${insightsHref}"${ariaCur("guides")}>${escapeHtml(nav.guides)}</a>${locale.key === "zh-Hant" ? '<a href="/tools/brand-marketing/" data-track-event="product_click" data-track-location="subnav-resources">品牌工具箱</a>' : ""}
         <a href="/tools/" hreflang="zh-Hant">${escapeHtml(nav.products)}${locale.key === "en" ? " (ZH)" : locale.key === "zh-Hans" ? "（繁中）" : ""}</a>
         <a href="${careersHref}"${ariaCur("careers")}>${escapeHtml(nav.careers)}</a>
         <a class="nav-cta" href="${ctaHref}"${ctaAttrs}>${escapeHtml(ctaLabel)}</a>
@@ -1337,13 +1338,19 @@ const tiktokResources = [
   ["https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality?lang=zh-Hant-TW", "TikTok 廣告政策：廣告格式與登陸頁面（繁中）", "TikTok 广告政策：广告格式与落地页（繁中）", "TikTok Ads Policy: ad formats and landing pages (Traditional Chinese)"]
 ];
 
+// Use an explicit locale: / may follow a previously saved browser preference.
+const homePath = locale => `/${locale.dir || "zh-tw"}/`;
+const contactUrl = (locale, slug = "") => {
+  const market = slug.startsWith("japan-") ? "jp" : slug.startsWith("korea-") ? "kr" : slug.startsWith("overseas-") ? "global" : "";
+  return homePath(locale) + (market ? "?market=" + market : "") + "#contact-form";
+};
 const renderServicePage = (page, locale) => {
   const ui = serviceUi[locale.key];
   const japanese = locale.key === "ja";
   const url = serviceUrl(page, locale);
   const shareImage = page.slug === tiktokSlug ? "web-assets/og-zhenguocool-project-board.webp" : socialShareImage;
   const prefix = serviceRelativePrefix(locale);
-  const contactHref = japanese ? "/en/#contact-form" : `${prefix}#contact-form`;
+  const contactHref = japanese ? "/en/#contact-form" : contactUrl(locale, page.slug);
   const contactAttrs = (location) => japanese ? 'hreflang="en"' : `data-track-event="service_cta_click" data-track-location="${location}"`;
   const overview = japanese ? tiktokJa.overview : [translations[locale.key].whyThreeTitle, translations[locale.key].whyThreeBody];
   const faqs = serviceFaq(page, locale);
@@ -1354,7 +1361,7 @@ const renderServicePage = (page, locale) => {
   const serviceProductArea = productModule
     ? `${relatedStudies.length ? "\n" : "\n\n"}${productModule}${relatedStudies.length ? "\n" : ""}`
     : "\n";
-  const secondaryHref = japanese ? "/ja/insights/" : relatedStudies.length ? "#case-studies" : `${prefix}#cases`;
+  const secondaryHref = japanese ? "/ja/insights/" : relatedStudies.length ? "#case-studies" : `${homePath(locale)}#cases`;
   const workflow = japanese ? tiktokJa.steps : serviceWorkflowSteps(page, locale);
   const steps = workflow.map(([step, body]) => `<article class="card"><h3>${escapeHtml(step)}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const faqCards = faqs.map(([question, answer]) => `<article class="card"><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("\n          ");
@@ -1371,7 +1378,7 @@ const renderServicePage = (page, locale) => {
         </div>
       </div>
     </section>` : "";
-  const caseCards = relatedStudies.map((study) => `<article class="card"><h3>${escapeHtml(study.title[locale.key])}</h3><p>${escapeHtml(study.summary[locale.key])}</p><p style="margin-top:16px"><a class="button" href="${prefix}cases/${study.slug}/">${escapeHtml(caseUi[locale.key].readCase)}</a></p></article>`).join("\n          ");
+  const caseCards = relatedStudies.map((study) => `<article class="card"><h3>${escapeHtml(study.title[locale.key])}</h3><p>${escapeHtml(study.summary[locale.key])}</p><p style="margin-top:16px"><a class="button" href="${locale.isRoot ? "/" : homePath(locale)}cases/${study.slug}/">${escapeHtml(caseUi[locale.key].readCase)}</a></p></article>`).join("\n          ");
   const header = japanese ? `<header>
     <div class="wrap nav">
       <a class="brand" href="/en/" hreflang="en"><span>${escapeHtml(locale.label)}</span><small>${escapeHtml(ui.home)}</small></a>
@@ -1454,7 +1461,7 @@ ${comparison ? `<section class="service-comparison">
         <div class="card">
           <h2>${escapeHtml(comparison.title)}</h2>
           <p>${escapeHtml(comparison.body)}</p>
-          <p style="margin-top:18px"><a class="button" href="${prefix}services/${comparison.page.slug}/">${escapeHtml(comparison.page.name[locale.key])}</a></p>
+          <p style="margin-top:18px"><a class="button" href="${locale.isRoot ? "/" : homePath(locale)}services/${comparison.page.slug}/">${escapeHtml(comparison.page.name[locale.key])}</a></p>
         </div>
       </div>
     </section>` : ""}
@@ -1536,7 +1543,7 @@ const renderCasePage = (study, locale) => {
   const assetPrefix = locale.isRoot ? "../../" : "../../../";
   const sections = study.content[locale.key].map((body, index) => `<article class="card"><h3>${escapeHtml(ui.labels[index])}</h3><p>${escapeHtml(body)}</p></article>`).join("\n          ");
   const serviceLinks = study.relatedServices.map((slug) => servicePages.find((page) => page.slug === slug)).filter(Boolean)
-    .map((page) => `<a class="button" href="${prefix}services/${page.slug}/">${escapeHtml(page.name[locale.key])}</a>`).join("\n          ")
+    .map((page) => `<a class="button" href="${locale.isRoot ? "/" : homePath(locale)}services/${page.slug}/">${escapeHtml(page.name[locale.key])}</a>`).join("\n          ")
     + (["camay-curling-iron", "liming-weiquan-cheer"].includes(study.slug)
       ? `\n          <a class="button" href="${seoPageUrl(seoPhaseOnePages.find((page) => page.slug === "taiwan-influencer-marketing"), locale)}" data-track-event="service_cta_click" data-track-location="case-taiwan-service" data-service-name="taiwan-influencer-marketing">${escapeHtml(seoPhaseOnePages.find((page) => page.slug === "taiwan-influencer-marketing").copy[locale.key].h1)}</a>` : "");
   const detail = study.detail?.[locale.key];
@@ -1604,7 +1611,7 @@ ${JSON.stringify(buildCaseSchema(study, locale), null, 2)}
   ${subpageAssets}
 </head>
 <body>
-  ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: `${prefix}#contact-form`, ctaLabel: ui.cta, active: "cases" })}
+  ${renderSubpageHeader(locale, prefix, { subtitle: serviceCopy.brandSmall, ctaHref: contactUrl(locale), ctaLabel: ui.cta, active: "cases" })}
   <main>
     <section class="hero">
       <div class="wrap">
@@ -1626,7 +1633,7 @@ ${JSON.stringify(buildCaseSchema(study, locale), null, 2)}
       <div class="wrap">
         <h2>${escapeHtml(ui.ctaTitle)}</h2>
         <p>${escapeHtml(ui.ctaBody)}</p>
-        <div class="actions"><a class="button primary" href="${prefix}#contact-form" data-track-event="case_study_click" data-track-location="case-cta">${escapeHtml(ui.cta)}</a></div>
+        <div class="actions"><a class="button primary" href="${contactUrl(locale)}" data-track-event="case_study_click" data-track-location="case-cta">${escapeHtml(ui.cta)}</a></div>
       </div>
     </section>
   </main>
@@ -1725,6 +1732,23 @@ const seoLanguageLinks = (page, locale) => seoLocales.map((target) => {
   return `<a href="${seoPageUrl(page, target)}" data-lang-link="${target.key}"${current}>${escapeHtml(target.key === "zh-Hant" ? "繁中" : target.key === "zh-Hans" ? "简中" : "EN")}</a>`;
 }).join(" ");
 
+const annual = ["annual-marketing-budget", "從全年預算拆出單一檔期"];
+const launch = ["new-product-launch-plan", "新品上市前四週準備清單"];
+const abroad = [["overseas-market-selection", "出海第一站怎麼選"], ["overseas-market-entry-costs", "試算海外市場進入成本"]];
+const contextualGuides = {
+  "taiwan-influencer-marketing-costs-2026": [annual],
+  "how-to-choose-influencer-marketing-agency": [annual],
+  "japan-influencer-marketing-guide-article": abroad,
+  "beverage-kol-marketing-guide": [launch],
+  "taiwan-influencer-campaign-brief-checklist": [launch],
+  "taiwan-kol-koc-selection-guide": [["ad-creative-fatigue", "廣告素材疲乏，如何判斷要不要換人拍"]],
+  "china-brands-taiwan-influencer-marketing": [["ecommerce-revenue-growth", "從流量拆解電商營收"]],
+  "taiwan-influencer-marketing": [launch],
+  "influencer-marketing-agency": [annual],
+  "influencer-marketing-costs": [annual],
+  "overseas-influencer-marketing-guide": abroad,
+  "japan-influencer-marketing-guide": abroad
+};
 const renderSeoPage = (page, locale) => {
   const copy = page.copy[locale.key];
   const ui = seoPageUi[locale.key];
@@ -1734,7 +1758,7 @@ const renderSeoPage = (page, locale) => {
   const prefix = seoRelativePrefix(locale);
   const isTaiwan = page.slug === "taiwan-influencer-marketing";
   const isPricingGuide = page.slug === "taiwan-influencer-marketing-costs-2026";
-  const contactHref = isTaiwan ? `${locale.isRoot ? `${baseUrl}zh-tw/` : locale.url}#lead-form` : `${prefix}#contact-form`;
+  const contactHref = isTaiwan ? `${locale.isRoot ? `${baseUrl}zh-tw/` : locale.url}#lead-form` : contactUrl(locale, page.slug);
   const evidenceCard = (key) => {
     const entry = seoEvidence[key];
     if (!entry) return "";
@@ -1760,7 +1784,9 @@ const renderSeoPage = (page, locale) => {
       : `<a class="button" href="${caseStudyUrl(study, locale)}" data-track-event="case_study_click" data-track-location="beverage-guide-case">${escapeHtml(study.title[locale.key])}</a>`).join("\n          ");
   const blogIndexLabel = locale.key === "en" ? "All articles｜ZhenguoCool Journal" : locale.key === "zh-Hans" ? "全部文章｜榛果笔记" : "全部文章｜榛菓筆記";
   const blogIndexLink = page.kind === "article" ? `<a class="button" href="/${locale.isRoot ? "" : locale.dir + "/"}insights/" data-track-event="article_index_click" data-track-location="guide-blog-index">${blogIndexLabel}</a>` : "";
-  const allRelatedLinks = [relatedLinks, relatedServiceLinks, isTaiwan ? "" : relatedCaseLinks, blogIndexLink].filter(Boolean).join("\n          ");
+  const growthLinks = locale.key === "zh-Hant" ? (contextualGuides[page.slug] || [])
+    .map(([slug,label]) => `<a class="button" href="/insights/${slug}/" data-track-event="article_index_click" data-track-location="decision-next">${label} ↗</a>`).join('') : "";
+  const allRelatedLinks = [growthLinks, relatedLinks, relatedServiceLinks, isTaiwan ? "" : relatedCaseLinks, blogIndexLink].filter(Boolean).join("\n          ");
   const taiwanCases = isTaiwan ? `<section class="taiwan-case-proof"><div class="wrap"><h2>${escapeHtml(serviceCopy.caseStudiesTitle)}</h2><div class="grid">${relatedCaseLinks}</div></div></section>` : "";
   const supportModules = isTaiwan ? taiwanDecisionModules(locale) : isPricingGuide ? pricingDecisionModules(locale) : "";
   const notesLabel = isTaiwan
@@ -2015,7 +2041,7 @@ ${JSON.stringify(buildCareerSchema(locale), null, 2)}
       <button class="button primary" type="submit">${escapeHtml(copy.submit)}</button><a href="mailto:hr@zhenguocool.com" data-track-event="contact_click" data-track-location="careers-email">${escapeHtml(copy.emailCta)}</a><p class="form-error" data-career-error hidden></p><p class="form-success" data-career-success hidden></p>
     </form></div></section>
     <section class="faq"><div class="wrap"><h2>${escapeHtml(copy.faqTitle)}</h2><div class="grid">${faqs}</div></div></section>
-    <section><div class="wrap"><h2>${escapeHtml(copy.relatedTitle)}</h2><div class="actions"><a class="button" href="${prefix}services/kol-marketing/" data-track-event="service_cta_click" data-track-location="careers-related-service" data-service-name="kol-marketing">${escapeHtml(copy.serviceCta)}</a><a class="button" href="${prefix}cases/korea-kol-goodme/" data-track-event="case_study_click" data-track-location="careers-related-case">${escapeHtml(copy.caseCta)}</a><a class="button" href="${prefix}#contact-form" data-track-event="contact_click" data-track-location="careers-related-contact">${escapeHtml(copy.contactCta)}</a></div></div></section>
+    <section><div class="wrap"><h2>${escapeHtml(copy.relatedTitle)}</h2><div class="actions"><a class="button" href="${locale.isRoot ? "/" : homePath(locale)}services/kol-marketing/" data-track-event="service_cta_click" data-track-location="careers-related-service" data-service-name="kol-marketing">${escapeHtml(copy.serviceCta)}</a><a class="button" href="${locale.isRoot ? "/" : homePath(locale)}cases/korea-kol-goodme/" data-track-event="case_study_click" data-track-location="careers-related-case">${escapeHtml(copy.caseCta)}</a><a class="button" href="${contactUrl(locale)}" data-track-event="contact_click" data-track-location="careers-related-contact">${escapeHtml(copy.contactCta)}</a></div></div></section>
   </main>
   <footer><div class="wrap"><nav class="language-links" aria-label="${escapeAttr(copy.h1)}">${languageLinks}</nav><p>© 2026 ${escapeHtml(locale.label)} / ZhenguoCool. All Rights Reserved.</p></div></footer>
   <script>
@@ -2146,7 +2172,8 @@ for (const locale of locales) {
   fs.writeFileSync(path.join(dir, "index.html"), renderThankYouPage(locale));
 }
 
-const sitemapItems = [...writeSeasonal(fs, path, root, analyticsAssetVersion,
+const sitemapItems = [buildResources(root, analyticsAssetVersion,
+  renderSubpageHeader(locales[0], '../../', {subtitle:twCopy.brandSmall,ctaHref:'/zh-tw/#contact-form',ctaLabel:'詢問合作',ctaAttrs:' data-track-event="quote_request_click" data-track-location="toolkit-nav"'})), ...writeSeasonal(fs, path, root, analyticsAssetVersion,
   renderSubpageHeader(locales[0], '../../', { subtitle: twCopy.brandSmall, ctaHref: '/zh-tw/#contact-form', ctaLabel:'詢問合作', active:'services', ctaAttrs:' data-track-event="service_cta_click" data-track-location="nav"' })), ...buildEditorialBlog(root, seoPhaseOnePages, analyticsAssetVersion), ...buildPublicTools(root, analyticsAssetVersion), ...buildCreatorRecruitment(root, analyticsAssetVersion)];
 for (const locale of allLocales) {
   sitemapItems.push({ loc: locale.url, priority: locale.isRoot ? "1.0" : "0.9", alternates: homeAlternates });
@@ -2181,7 +2208,7 @@ for (const page of seoPhaseOnePages) {
     ["x-default", seoPageUrl(page, rootLocale)]
   ];
   for (const locale of seoLocales) {
-    sitemapItems.push({ loc: seoPageUrl(page, locale), priority: page.kind === "article" ? "0.76" : "0.84", alternates });
+    sitemapItems.push({ loc: seoPageUrl(page, locale), priority: page.kind === "article" ? "0.76" : "0.84", lastmod: page.kind === "article" ? page.modified : undefined, alternates });
   }
 }
 for (const extraPath of [

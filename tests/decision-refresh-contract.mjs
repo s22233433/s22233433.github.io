@@ -19,7 +19,10 @@ for(const f of targets){
  assert.ok(!html.includes('<form'),'Reuse existing forms, no duplicate forms');
  assert.match(html,/index, follow/);
  for(const script of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
- for(const href of [...before.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]))assert.ok(html.includes(`href="${href}"`),`Existing link retained ${f}: ${href}`);
+ // Preserve links, allowing only the matching locale version of the same destination.
+ const normalize=href=>new URL(href, 'https://zhenguocool.com/'+f).href.replace(/^https:\/\/zhenguocool\.com\/(en|zh-cn|zh-tw)\//,'https://zhenguocool.com/');
+ const links=text=>[...text.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>normalize(m[1]));
+ const current=new Set(links(html));for(const href of links(before))assert.ok(current.has(href),`Existing destination retained ${f}: ${href}`);
  if(f.includes('/cases/')||f.startsWith('cases/')){
   for(const marker of ['case-opening','case-facts','asset-reading','case-reasoning','case-handover','case-boundary'])assert.ok(html.includes(`class="${marker}"`),`${f}: ${marker}`);
   assert.equal((html.match(/<figure\b/g)||[]).length,1);
@@ -37,7 +40,7 @@ for(const f of targets){
   assert.match(html,/<textarea id="quote-checklist" readonly/);
   assert.match(html,/data-track-location="pricing-copy-brief"/);
   assert.match(html,/"datePublished": "2026-07-23"/);
-  assert.match(html,/"dateModified": "2026-09-06"/);
+  assert.match(html,/"dateModified": "2026-12-13"/);
  }
 }
 // The new homepages have exact output checks in taiwan-market-contract.mjs.
@@ -45,9 +48,10 @@ for(const f of ['index.html','zh-tw/index.html']){
  const price=html=>html.match(/<section id="pricing">[\s\S]*?<\/section>/)?.[0];
  assert.ok(price(read(f)));assert.equal(price(read(f)),price(old(f)),'Preserve Plan B prices');
 }
-for(const f of ['zh-cn/index.html','en/index.html','web-assets/analytics.js','web-assets/analytics-config.js'])assert.equal(read(f),old(f),`Frozen ${f}`);
+for(const f of ['web-assets/analytics-config.js'])assert.equal(read(f),old(f),`Frozen ${f}`);
 // Public tools now add their own explicitly tested routes; preserve every prior URL block.
-for(const block of old('sitemap.xml').match(/  <url>[\s\S]*?<\/url>/g))assert.ok(read('sitemap.xml').includes(block),'Preserve existing sitemap entries');
+const stableMap=xml=>xml.replace(/\s*<lastmod>[^<]*<\/lastmod>/g,'');
+for(const block of stableMap(old('sitemap.xml')).match(/  <url>[\s\S]*?<\/url>/g))assert.ok(stableMap(read('sitemap.xml')).includes(block),'Preserve existing sitemap entries');
 // Clipboard success and denied-permission fallback both preserve the original text.
 let click,notice='',selected=false,written='';
 const field={value:'A\nB',focus(){},select(){selected=true;}},button={dataset:{copySuccess:'copied',copyFallback:'select'},addEventListener(type,fn){assert.equal(type,'click');click=fn;}},status={set textContent(v){notice=v;}};
@@ -55,4 +59,4 @@ const document={querySelector:s=>s==='[data-copy-inquiry]'?button:s==='#quote-ch
 const navigator={clipboard:{async writeText(v){written=v;}}};
 vm.runInNewContext(read('web-assets/decision-support.js'),{document,navigator});await click();assert.equal(written,'A\nB');assert.equal(notice,'copied');
 navigator.clipboard.writeText=async()=>{throw Error('denied');};await click();assert.ok(selected);assert.equal(notice,'select');assert.equal(field.value,'A\nB');
-console.log('PASS: 18 decision/case routes, frozen metadata/homepages/GA/sitemap, existing links, explicit samples, history separation and clipboard fallback');
+console.log('PASS: 18 decision/case routes, preserved metadata, pricing, GA config and published sitemap routes, existing links, explicit samples, history separation and clipboard fallback');

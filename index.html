@@ -42,8 +42,8 @@
   <meta name="twitter:description" content="榛菓行銷協助台灣品牌挑選 KOL 與 KOC，規劃短影音、門市體驗和新品推廣。免費試算預算，帶著企劃詢問人選與執行報價。">
   <meta name="twitter:image" content="https://zhenguocool.com/web-assets/og-zhenguocool-campaign-plan.webp">
   <title>榛菓行銷｜台灣 KOL、KOC 網紅合作與行銷預算試算</title>
-  <script src="web-assets/analytics-config.js?v=20260811-1" defer></script>
-  <script src="web-assets/analytics.js?v=20260811-1" defer></script>
+  <script src="web-assets/analytics-config.js?v=20261213-1" defer></script>
+  <script src="web-assets/analytics.js?v=20261213-1" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json" id="structured-data">
 {
@@ -1266,7 +1266,7 @@
   </style>
   <link rel="stylesheet" href="web-assets/home-editorial.css">
   <link rel="stylesheet" href="web-assets/home-modern.css">
-<!--tw:start--><link rel="stylesheet" href="/web-assets/tw-campaign/planner.css"><script type="module" src="/web-assets/tw-campaign/planner.js"></script><!--tw:end--></head>
+<!--tw:start--><link rel="stylesheet" href="/web-assets/tw-campaign/planner.css"><script type="module" src="/web-assets/tw-campaign/planner.js?v=20261213-1"></script><!--tw:end--></head>
 <body>
   <a class="home-skip" href="#top" data-i18n="homeSkip">跳到主要內容</a>
   <header>
@@ -1285,7 +1285,7 @@
           <a href="#process" data-i18n="navProcess">流程</a>
           <a href="#pricing" data-i18n="navPricing">收費</a>
           <a href="#answers" data-i18n="navAnswers">FAQ</a>
-          <a href="/tools/" data-track-event="product_click" data-track-location="nav" data-i18n="navProducts">數據產品</a>
+          <!--tw:start--><a href="/tools/brand-marketing/" data-track-event="product_click" data-track-location="home-resources">品牌工具箱</a><!--tw:end--><a href="/tools/" data-track-event="product_click" data-track-location="nav" data-i18n="navProducts">數據產品</a>
           <a href="https://zhenguocool.com/careers/" data-i18n="navCareers">人才招募</a>
           <a class="nav-cta" href="#contact" data-track-event="contact_click" data-track-location="nav" data-i18n="navContact">詢問合作</a>
         </nav>
@@ -1785,7 +1785,7 @@
     </section>
 
     <!--tw:start--><section class="tc" id="tw-resources"><div class="wrap">
-<div class="tc-intro"><div><div class="tc-eyebrow">02　/　BRAND RESOURCES</div><h2>品牌行銷工具箱</h2></div><p>準備找創作者合作？用自己的帳號數據做初步檢查，或下載範本，整理團隊討論需要的資訊。</p></div>
+<div class="tc-intro"><div><div class="tc-eyebrow">02　/　BRAND RESOURCES</div><h2>品牌行銷工具箱</h2></div><p>準備找創作者合作？用自己的帳號數據做初步檢查，或下載範本，整理團隊討論需要的資訊。<a class="tc-hub" href="/tools/brand-marketing/" data-track-event="product_click" data-track-location="home-toolkit">查看品牌採購指南與工具 →</a></p></div>
 <details id="tw-health"><summary>免費 Instagram 社群健檢</summary>
 <p>取同一期間、同類型的近期貼文，填寫下列數據。無須登入或連接帳號，資料只在瀏覽器計算。</p>
 <div class="tc-check"><label>貼文篇數<input id="tc-n0" type="number" min="1" max="999999999" step="1" inputmode="numeric" placeholder="12"></label><label>總觸及次數<input id="tc-n1" type="number" min="1" max="999999999" step="1" inputmode="numeric" placeholder="36000"></label><label>總互動次數<input id="tc-n2" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="1800"></label><label>前期每篇平均觸及（選填）<input id="tc-n3" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="2800"></label></div>
@@ -3022,16 +3022,56 @@
 
     const filterButtons = document.querySelectorAll("[data-case-filter]");
     const caseItems = document.querySelectorAll("[data-case-tags]");
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.caseFilter;
-        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        caseItems.forEach((item) => {
-          const tags = (item.dataset.caseTags || "").split(" ");
-          item.hidden = filter !== "all" && !tags.includes(filter);
-        });
-      });
+    const caseSearch = document.getElementById("tc-find");
+    const caseCount = document.getElementById("tc-count");
+    const caseMore = document.createElement("button");
+    caseMore.type = "button";
+    caseMore.className = "button secondary case-more";
+    caseMore.setAttribute("aria-controls", "case-featured case-gallery");
+    const gallery = document.querySelector(".case-grid");
+    gallery.id = "case-gallery";
+    document.querySelector(".featured-cases").id = "case-featured";
+    gallery.after(caseMore);
+    const reportCases = (expanded = false) => {
+      const filter = document.querySelector('[data-case-filter][aria-pressed="true"]').dataset.caseFilter;
+      const q = caseSearch?.value.trim().toLowerCase() || "";
+      const matches = [...caseItems].filter(item =>
+        (filter === "all" || item.dataset.caseTags.split(" ").includes(filter)) &&
+        (!q || item.textContent.toLowerCase().includes(q)));
+      // Feature three complete, varied case studies. Filter and search always use all examples.
+      const curated = matches.filter(item => item.querySelector(".case-link"));
+      const canExpand = filter === "all" && !q && curated.length > 0 && matches.length > curated.length;
+      const visible = new Set(canExpand && !expanded ? curated : matches);
+      caseItems.forEach(item => item.hidden = !visible.has(item));
+      for (const grid of [gallery, document.getElementById("case-featured")]) {
+        grid.hidden = !grid.querySelector("[data-case-tags]:not([hidden])");
+      }
+      caseMore.hidden = !canExpand;
+      caseMore.setAttribute("aria-expanded", String(expanded));
+      const total = matches.length;
+      caseMore.textContent = currentLocale === "en" ? (expanded ? "Show featured cases" : "Show all " + total + " cases")
+        : currentLocale === "zh-Hans" ? (expanded ? "收起案例" : "查看全部 " + total + " 个案例")
+        : (expanded ? "收合案例" : "查看全部 " + total + " 個案例");
+      if (caseCount) caseCount.textContent = total ? (visible.size < total ? "精選 " + visible.size + " ／ " : "") + total + " 個案例" : "找不到符合的案例，請清除搜尋或切換分類。";
+    };
+    const selectCases = filter => {
+      filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.caseFilter === filter)));
+      reportCases();
+    };
+    filterButtons.forEach(button => button.addEventListener("click", () => selectCases(button.dataset.caseFilter)));
+    caseSearch?.addEventListener("input", () => reportCases());
+    caseMore.addEventListener("click", () => {
+      const expand = caseMore.getAttribute("aria-expanded") !== "true";
+      reportCases(expand);
+      document.getElementById("cases").scrollIntoView({behavior:"instant"});
     });
+    document.querySelector('.hero a[data-i18n="heroSecondary"]').addEventListener("click", () => {
+      if (!caseSearch) return;
+      const industry = document.getElementById("tc-sector").value;
+      caseSearch.value = "";
+      selectCases(({food:"food",drink:"food",appliance:"appliance",beauty:"beauty",game:"game"})[industry] || "all");
+    });
+    reportCases();
 
     const planner = document.querySelector("[data-planner]");
     const plannerTitle = document.querySelector("[data-planner-title]");
@@ -3080,6 +3120,9 @@
         const field = leadForm.elements.namedItem(key);
         if (field) field.value = params.get(key) || "";
       });
+      const marketSelect = leadForm.elements.namedItem("target_market");
+      const suggestedMarket = new Map([["jp","日本"],["kr","韓國"],["global",pageCopy.formMarketOther]]).get(params.get("market"));
+      if (!marketSelect.value && suggestedMarket) marketSelect.value = suggestedMarket;
       const landingPage = leadForm.elements.namedItem("landing_page");
       if (landingPage) landingPage.value = window.location.href;
 
