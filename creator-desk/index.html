@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Creator Desk | ZhenguoCool</title>
+<link rel="icon" href="/web-assets/icons/favicon-32x32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f2;color:#172e23;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
+header{background:#113424;color:#fff}nav,main{max-width:1040px;margin:auto;padding:0 5%}nav,footer,.top,.row,.switch{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{min-height:68px}nav strong{font-size:19px}a{color:inherit;text-underline-offset:.25em}main{padding-block:44px}
+h1{font:normal clamp(32px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:14px 0}
+h2{font-size:21px;margin:0}p{margin:8px 0 18px;color:#465f52}small,.label{font-size:12px;letter-spacing:.09em;font-weight:600;color:#236747}
+.box{background:white;border:1px solid #d6e1da;border-radius:14px;padding:clamp(16px,4vw,30px);margin:24px 0;box-shadow:0 8px 28px #183d2310}
+.top{flex-wrap:wrap}.switch{padding:3px;background:#edf4ee;border-radius:9px;gap:4px}button,select{font:inherit;font-size:14px;padding:11px 14px;border:1px solid #c1d1c7;border-radius:7px;color:inherit;background:#fff;cursor:pointer}
+button{color:#155134;font-weight:600}button:hover{background:#eef6ee}button[aria-pressed=true],button[type=submit]{background:#206747;color:white;border-color:#206747}
+.switch button{border:0}.note{font-size:14px;padding:14px 16px;background:#f2f6f2;border-left:3px solid #639871;margin:18px 0;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1.55fr 1fr 1fr auto;gap:12px;align-items:end}label{font-size:13px;font-weight:600}select{display:block;margin-top:6px;width:100%;min-width:0}form>*{min-width:0}
+#count{margin:24px 0 5px;font-weight:650}.row{padding:17px 0;border-top:1px solid #dae4db}.row div{min-width:0;overflow-wrap:anywhere;flex:1}.row p{font-size:14px;margin:2px 0}.row button{font-size:13px;padding:7px 10px}
+.stats{display:block;font-size:14px;color:#145436;font-weight:600;margin-top:8px}footer{flex-wrap:wrap;padding-top:23px;margin-top:26px;border-top:1px solid #cbdace;font-size:14px}
+:focus-visible{outline:3px solid #ca8b32;outline-offset:4px}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap;gap:7px}.row div{flex-basis:100%}nav{font-size:13px}main{padding-block:28px}}
+@media(max-width:440px){form{grid-template-columns:1fr}nav strong{font-size:16px}.box{margin:19px 0}.switch{width:100%;gap:0}.switch button{flex:1;padding:10px 6px}footer{display:grid}}
+</style>
+</head>
+<body>
+<header><nav><strong>Creator Desk</strong><a href="/privacy/creator-desk/#english">Privacy &amp; deletion</a></nav></header>
+<main>
+<div class="label">ZHENGUOCOOL &nbsp; / &nbsp; CREATOR PARTNERSHIPS</div>
+<h1>Find similar creators</h1>
+<p>Explore how a campaign planner compares creators for brand partnerships. Choose a reference, change the market or follower range, and inspect a candidate’s audience size and reach.</p>
+<section class="box" aria-labelledby="sample">
+<div class="top"><h2 id="sample">Interactive example</h2><div class="switch"><button id="sampleMode" aria-pressed="true">Example results</button><button id="localMode" aria-pressed="false">Local matching</button></div></div>
+<div class="note" id="info">Fictional sample data only. This walkthrough runs in your browser without a login, credentials or Meta API calls. No input is sent to a server.</div>
+<form id="filters"><label>Reference account<select id="seed"></select></label><label>Creator location<select id="market"><option value="TW">Taiwan</option><option value="JP">Japan</option><option value="">All locations</option></select></label><label>Min. followers<select id="minimum"><option value="0">Any</option><option value="10000">10,000</option><option value="25000">25,000</option><option value="50000">50,000</option></select></label><button type="submit">Find similar</button></form>
+<div id="count" role="status"></div><div id="rows"></div>
+</section>
+<h2>How staff use Instagram data</h2>
+<p>Creator Desk is an internal macOS application for authorized staff at 榛菓行銷有限公司 (ZhenguoCool, Taiwan). Staff verify the connected professional account and use the Instagram Creator Discovery API to request recommendations for partnership campaigns. They can review biographies, follower counts and 14-day reach. Searches do not automatically add creators to a database, send messages or place ads.</p>
+<p>The desktop app requires an eligible brand account and the appropriate Meta permissions. The example above uses fictional records and does not access the private workspace. The local mode compares shared topics and follower counts independently of Instagram.</p>
+<section lang="zh-Hant"><h2>相似網紅搜尋</h2><p>此頁使用虛構資料示範搜尋及查看洞察，不會連接 Meta 或存取內部名單。授權團隊可在 macOS 版核對品牌帳號，依創作者所在市場、參考帳號及粉絲範圍評估合作對象。實際可取得的數據依 Meta 授權與帳號資格而定。</p></section>
+<footer><a href="/privacy/creator-desk/">隱私權政策</a><a href="/privacy/creator-desk/#delete-en">Request data deletion</a><a href="/">ZhenguoCool</a></footer>
+</main>
+<script>
+const records=[
+ ['demo.tw.kitchen','TW',32100,47800,['Food','Home cooking']],
+ ['demo.noodle.notes','TW',42900,63300,['Food','Home cooking']],
+ ['demo.table.tw','TW',35600,52400,['Food','Travel']],
+ ['demo.today.lunch','TW',17600,28100,['Home cooking','Baking']],
+ ['demo.osaka.walk','JP',32500,45000,['Food','Travel']],
+ ['demo.bakery','TW',59100,68100,['Food','Baking']],
+ ['demo.studio.city','TW',40500,31000,['Illustration']]]
+const el=id=>document.getElementById(id)
+const options=el('seed'), form=el('filters'), result=el('rows')
+let local=false
+records.forEach(([n],i)=>options.add(new Option('@'+n,i)))
+const fmt=n=>n.toLocaleString('en-US')
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function show(){
+ const ref=records[+options.value],country=el('market').value,min=+el('minimum').value
+ const matches=records.map(r=>({row:r,common:r[4].filter(t=>ref[4].includes(t)),size:Math.abs(Math.log(r[2]/ref[2]))}))
+  .filter(v=>v.row!==ref&&(!country||v.row[1]===country)&&v.row[2]>=min&&(v.common.length||(local&&v.size<=Math.log(1.25))))
+  .sort((a,b)=>b.common.length-a.common.length||a.size-b.size)
+ result.replaceChildren()
+ el('count').textContent=matches.length?matches.length+' sample '+(matches.length===1?'account':'accounts'):'No sample matches. Try a different reference or location.'
+ for(const {row,common} of matches){
+  const [n,c,f,r,t]=row, box=node('article',''),copy=node('div','')
+  box.className='row'
+  copy.append(node('strong','@'+n),node('p',(c==='TW'?'Taiwan':'Japan')+' · '+t.join(' / ')))
+  box.append(copy)
+  if(local)copy.append(node('p',fmt(f)+' followers · '+(common.length?'Shared topics: '+common.join(', '):'Similar audience size only')))
+  else{
+   const b=node('button','View insights'),info=node('span',fmt(f)+' followers  ·  '+fmt(r)+' accounts reached in 14 days (sample)')
+   b.setAttribute('aria-expanded','false')
+   b.onclick=()=>{const open=!info.isConnected;if(open){info.className='stats';copy.append(info)}else info.remove();b.textContent=open?'Hide insights':'View insights';b.setAttribute('aria-expanded',String(open))}
+   box.append(b)
+  }
+  const use=node('button','Use as reference');use.onclick=()=>{options.value=String(records.indexOf(row));show();options.focus()};box.append(use);result.append(box)
+ }
+}
+form.onsubmit=e=>{e.preventDefault();show()}
+form.onchange=()=>{result.replaceChildren();el('count').textContent='Select Find similar to apply your filters.'}
+function toggle(v){local=v;el('localMode').setAttribute('aria-pressed',String(v));el('sampleMode').setAttribute('aria-pressed',String(!v));show()}
+el('localMode').onclick=()=>toggle(true);el('sampleMode').onclick=()=>toggle(false);show()
+</script>
+</body></html>
